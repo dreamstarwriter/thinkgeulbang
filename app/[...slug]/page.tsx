@@ -1,0 +1,69 @@
+import Link from "next/link";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { Header } from "@/components/header";
+import { Footer } from "@/components/footer";
+import { BookCarousel } from "@/components/book-carousel";
+import { admissions, routes, sections } from "@/content/routes";
+import { metadataFor } from "@/content/metadata";
+import { books, programGroups, programs, resources, site } from "@/content/site";
+
+type Props = {params: Promise<{slug:string[]}>};
+const pathOf = (slug: string[]) => "/" + slug.join("/");
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return routes.map(route => ({slug:route.path.slice(1).split("/")}));
+}
+
+export async function generateMetadata({params}: Props) {
+  const path = pathOf((await params).slug);
+  const route = routes.find(item => item.path === path);
+  if (!route) return {};
+  const summary = [...programs, ...programGroups].find(entry => entry.path === path)?.description ?? resources.find(entry => entry.path === path)?.description ?? route.title + " 안내 · 생각글방 글쓰기연구소";
+  return {...metadataFor(path,route.title + " | " + site.name,summary),robots:{index:false,follow:true}};
+}
+
+export default async function RoutePage({params}: Props) {
+  const path = pathOf((await params).slug);
+  const route = routes.find(item => item.path === path);
+  if (!route) notFound();
+
+  const program = programs.find(item => item.path === path);
+  const programGroup = programGroups.find(item => item.path === path);
+  const resource = resources.find(item => item.path === path);
+  const reading = path === "/reading" || path.startsWith("/reading/");
+  let childLinks = sections.find(item => item.path === path)?.children ?? [];
+  if (path === "/contact") childLinks = admissions.filter(item => item.path !== path);
+  if (path === "/programs") childLinks = programs;
+  if (programGroup) childLinks = programGroup.courses.map(course => programs.find(item => item.path === course)!);
+  const application = program?.applicationUrl;
+  const title = path === "/reading" ? "읽고 쓰는 힘이 성적을 바꿉니다." : route.title;
+
+  return <><Header reading={reading}/><main id="main">
+    <section className="inner-hero"><div className="wrap">
+      <p className="eyebrow">{reading ? "생각글방 독서논술" : site.name}</p><h1>{title}</h1>
+      {path === "/reading" ? <><strong>정독 · 질문 · 토론 · 쓰기</strong><p>초등부터 중등까지 깊이 읽고 스스로 생각하며 자신의 언어로 표현하는 힘을 기릅니다.</p></> :
+        <p>{program?.description ?? programGroup?.description ?? resource?.description ?? (path === "/about" ? site.description : "")}</p>}
+    </div></section>
+    <div className="wrap inner">
+      {program && <section className="route-program">
+        <Image src={"/images/" + program.image + ".png"} alt="" width={360} height={164}/>
+        <div>
+          {program.recruitment && <p>{program.recruitment}</p>}
+          {program.schedule && <p>{program.schedule}</p>}
+          {program.price && <p>{program.price}</p>}
+          {program.curriculum?.length ? <><h2>커리큘럼</h2><ol>{program.curriculum.map(topic => <li key={topic}>{topic}</li>)}</ol></> : null}
+          {application ? <a className="pill filled" href={application}>신청하기</a> : <p className="notice">일정과 신청 경로는 확정 후 안내합니다.</p>}
+        </div>
+      </section>}
+      {resource && (resource.accessUrl ? <a className="pill filled" href={resource.accessUrl}>자료 이용하기</a> : <p className="notice">자료 또는 참여 링크가 등록되면 이곳에서 안내합니다.</p>)}
+      {path === "/book-writing/published" && books.length > 0 && <BookCarousel items={books}/>}
+      {path === "/contact" && (site.contactChannels.length ? <ul>{site.contactChannels.map(item => <li key={item.label}><a href={item.url}>{item.label}</a></li>)}</ul> : <p className="notice">상담 채널 연결을 준비하고 있습니다.</p>)}
+      {path === "/apply" && <p className="notice">프로그램의 신청 링크가 등록되면 과정 페이지에서 안내합니다.</p>}
+      {!program && !resource && !childLinks.length && path !== "/apply" && !(path === "/book-writing/published" && books.length > 0) && <p className="notice">이 페이지의 상세 안내를 준비하고 있습니다.</p>}
+      {childLinks.length > 0 && <div className="route-grid">{childLinks.map(child => <Link className="route-card" href={child.path} key={child.path}>{child.title}</Link>)}</div>}
+      <Link href={reading ? "/reading" : "/"} className="plain-link">{reading ? "독서논술 홈" : "홈페이지"}</Link>
+    </div>
+  </main><Footer reading={reading}/></>;
+}
