@@ -3,9 +3,9 @@ import Link from "next/link";
 import { BookOpen, Lightbulb, Pencil, Users, FileText, NotebookPen, MessageCircle, UserRound } from "lucide-react";
 import type { ReactNode } from "react";
 import { BookCarousel } from "@/components/book-carousel";
-import { Metrics } from "@/components/metrics";
-import { books, programs, resources, site } from "@/content/site";
-import { author, faq, featuredReviews, latestPosts, roadmap, values } from "@/content/home";
+import { books, programs, resources, site, type Program } from "@/content/site";
+import { activityStats } from "@/content/activity-stats";
+import { author, concerns, faq, featuredReviews, latestPosts, roadmap, values } from "@/content/home";
 
 const regular = "/book-writing/regular";
 const freeClass = "/book-writing/free-class";
@@ -41,6 +41,22 @@ export function HeroSection() {
   </section>;
 }
 
+export function ActivityStats() {
+  return <section className="activity-stats" aria-label="2027년 기준 생각글방 활동 실적">
+    <dl className="wrap">{activityStats.map(({ value, label }) => <div key={label}>
+      <dt>{label}</dt><dd>{value}</dd>
+    </div>)}</dl>
+  </section>;
+}
+
+export function EmpathySection() {
+  return <section className="wrap home-band empathy">
+    <Heading label="YOUR STORY">이런 생각을 해본 적 있나요?</Heading>
+    <ul>{concerns.map(concern => <li key={concern}>{concern}</li>)}</ul>
+    <p>특별한 경험이 있어야 작가가 되는 것은 아닙니다. 당신이 살아온 이야기에서 글쓰기는 시작됩니다.</p>
+  </section>;
+}
+
 export function PhilosophySection() {
   const icons = [BookOpen, Lightbulb, Pencil, Users];
   return <section className="value-strip">
@@ -58,16 +74,33 @@ export function PhilosophySection() {
   </section>;
 }
 
+const featuredPaths = [regular, freeClass, "/writing/coauthor"];
+
 export function ProgramSection() {
+  const featuredPrograms = featuredPaths.flatMap(path => {
+    const program = programs.find(item => item.path === path);
+    if (!program) return [];
+    if (path === freeClass) {
+      return [{ ...program, description: "책쓰기의 첫걸음. 내 경험에서 책의 주제를 발견하는 시간" }];
+    }
+    return [program];
+  });
+  const cards: Program[] = [...featuredPrograms, {
+    path: "/writing",
+    title: "브런치, 전자책 글쓰기",
+    image: "ebook",
+    description: "꾸준히 글을 쓰고, 나의 경험과 지식을 콘텐츠와 책으로 완성하는 과정",
+  }];
+
   return <section className="wrap program-section">
     <div className="section-intro"><Heading label="PROGRAM">나에게 맞는 글쓰기 프로그램</Heading>
       <Button href="/programs">전체 프로그램 보기</Button>
     </div>
-    <div className="program-grid">{programs.map(program =>
+    <div className="program-grid">{cards.map(program =>
       <article className={program.path === regular ? "program featured" : "program"} key={program.path}>
-        <Image src={"/images/" + program.image + ".png"} width={360} height={164} alt="" />
+        <Image src={"/images/" + program.image + ".png"} width={360} height={203} alt="" />
         <div className="program-copy">
-          {program.path === regular && <small className="program-label">대표 프로그램</small>}
+          <small className="program-label">{program.path === regular ? "대표 프로그램" : ""}</small>
           <h3><Link href={program.path}>{program.title}</Link></h3><p>{program.description}</p>
           {program.recruitment && <p className="program-label">{program.recruitment}</p>}
           <Link className="detail-link" href={program.path} aria-label={program.title + " 자세히 보기"}>자세히 보기</Link>
@@ -119,13 +152,26 @@ export function ReviewSection() {
 }
 
 export function AuthorSection() {
-  return <section className="wrap home-band home-author">
-    {author.photo && <Image src={author.photo} width={180} height={220} alt={author.name + " 작가"} />}
-    <div><Heading label="ABOUT THE AUTHOR">글쓰기의 여정을 함께하는 {author.name} 작가</Heading>
-      <p>{author.introduction}</p>
-      {author.credentials.length > 0 && <ul>{author.credentials.map(credential => <li key={credential}>{credential}</li>)}</ul>}
-      <div className="actions"><Button href="/about/author">대표 작가 소개</Button>
-        <Button href="/about/lecture">강의 의뢰</Button></div>
+  return <section className="wrap home-author author-profile" aria-labelledby="author-heading">
+    <div className={author.photo ? "author-intro has-portrait" : "author-intro"}>
+      {author.photo && <div className="author-portrait">
+        <Image src={author.photo} alt={author.name + " 작가"} fill sizes="(max-width: 760px) 90px, 110px" />
+      </div>}
+      <div className="author-title">
+        <p className="eyebrow">FOUNDER &amp; WRITER</p>
+        <h2 id="author-heading">읽고 쓰는 힘으로 삶의 가능성을 넓힙니다.</h2>
+      </div>
+      <div className="author-identity">
+        <p><strong>{author.name} 작가</strong> <span aria-hidden="true">|</span> 글쓰기 강사 · KAC 코치</p>
+        <p>생각글방 글쓰기연구소 대표 · 생각글방 독서논술 대표</p>
+      </div>
+      <div className="author-description">
+        <p>책을 읽으며 생각을 키우고, 글을 쓰며 삶을 발견합니다. 아이부터 어른까지 읽고 쓰는 힘으로 성장하는 공간, 생각글방입니다.</p>
+        <div className="author-links">
+          <Link href="/about/author">작가 소개 <span aria-hidden="true">→</span></Link>
+          <Link href="/book-writing/published">출간 도서 <span aria-hidden="true">→</span></Link>
+        </div>
+      </div>
     </div>
   </section>;
 }
@@ -191,7 +237,6 @@ export function FAQSection() {
 
 export function ClosingSection() {
   return <section className="wrap closing">
-    <Metrics />
     <div className="closing-banner"><Pencil aria-hidden />
       <div><h2>당신의 경험은 이미 한 권의 책입니다.</h2><p>지금, 나만의 글쓰기 여정을 시작하세요.</p></div>
       <div className="actions"><Button href={regular}>책쓰기 정규과정 시작하기</Button>

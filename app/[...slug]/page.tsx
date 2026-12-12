@@ -3,6 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { AboutDetail } from "@/components/about-detail";
 import { BookCarousel } from "@/components/book-carousel";
 import { admissions, routes, sections } from "@/content/routes";
 import { metadataFor } from "@/content/metadata";
@@ -28,6 +29,7 @@ export default async function RoutePage({params}: Props) {
   const path = pathOf((await params).slug);
   const route = routes.find(item => item.path === path);
   if (!route) notFound();
+  if (path === "/about" || path.startsWith("/about/")) return <AboutDetail path={path} />;
 
   const program = programs.find(item => item.path === path);
   const programGroup = programGroups.find(item => item.path === path);
