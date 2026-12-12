@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { BookCarousel } from "@/components/book-carousel";
 import { Metrics } from "@/components/metrics";
 import { books, programs, resources, site } from "@/content/site";
-import { author, concerns, faq, featuredReviews, latestPosts, roadmap, values } from "@/content/home";
+import { author, faq, featuredReviews, latestPosts, roadmap, values } from "@/content/home";
 
 const regular = "/book-writing/regular";
 const freeClass = "/book-writing/free-class";
@@ -38,14 +38,6 @@ export function HeroSection() {
       </div>
     </div>
     <p className="hero-motto">책 읽는 힘<br />생각하는 힘<br />쓰는 힘<br />더 넓은 세상으로</p>
-  </section>;
-}
-
-export function EmpathySection() {
-  return <section className="wrap home-band empathy">
-    <Heading label="YOUR STORY">이런 생각을 해본 적 있나요?</Heading>
-    <ul>{concerns.map(concern => <li key={concern}>{concern}</li>)}</ul>
-    <p>특별한 경험이 있어야 작가가 되는 것은 아닙니다. 당신이 살아온 이야기에서 글쓰기는 시작됩니다.</p>
   </section>;
 }
 

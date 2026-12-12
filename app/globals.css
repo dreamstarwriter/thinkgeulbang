@@ -33,9 +33,7 @@ h3,strong,b{font-weight:750}a:hover{text-decoration:underline;text-underline-off
 .home-heading .eyebrow { color: var(--green); margin-bottom: .3rem; }
 .home-heading h2, .philosophy h2 { font-size: clamp(1.35rem, 2.1vw, 2rem); }
 .hero-description { max-width: 28rem; }
-.empathy ul { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: .7rem; }
-.empathy li { background: var(--beige); padding: .3rem .65rem; border-radius: 6px; font-size: .88rem; }
-.empathy > p, .philosophy p { font-size: .9rem; }
+.philosophy p { font-size: .9rem; }
 .philosophy { display: grid; grid-template-columns: 1fr 1.25fr; align-items: center; gap: .8rem; padding-block: .9rem; }
 .philosophy p { margin-top: .35rem; }
 .philosophy .values { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -89,6 +87,5 @@ h3,strong,b{font-weight:750}a:hover{text-decoration:underline;text-underline-off
 
 .home-page h2 { word-break: keep-all; overflow-wrap: anywhere; }
 @media (min-width: 1181px) {
-  .empathy ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .home-page .section-intro h2 { font-size: 1.65rem; }
 }

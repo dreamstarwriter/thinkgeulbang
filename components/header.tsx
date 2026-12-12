@@ -19,7 +19,7 @@ export function Header({reading = false}: {reading?: boolean}) {
   const [expanded, setExpanded] = useState("");
   const navigation = reading
     ? (sections.find(section => section.path === "/reading")?.children ?? []).map(item => ({...item, children: undefined}))
-    : [...sections, {path:"/contact", title:"신청·문의", children:admissions}];
+    : [...sections.filter(section => section.path !== "/resources"), {path:"/contact", title:"신청·문의", children:admissions}];
   const close = () => {setMobile(false); setExpanded("");};
 
   return <header className="site-header" onKeyDown={event => {
@@ -41,7 +41,7 @@ export function Header({reading = false}: {reading?: boolean}) {
         {navigation.map(item => {
           const key = item.path.slice(1).replaceAll("/", "-");
           return <div className="nav-item" key={item.path} data-active={pathname === item.path || pathname.startsWith(item.path + "/")}>
-            <Link className={item.path === "/resources" ? "pill" : item.path === "/contact" ? "pill filled" : undefined} href={item.path} aria-current={pathname === item.path ? "page" : undefined} onClick={close} target={item.path === "/reading" ? "_blank" : undefined} rel={item.path === "/reading" ? "noopener" : undefined}>{item.title}</Link>
+            <Link className={item.path === "/contact" ? "pill filled" : undefined} href={item.path} aria-current={pathname === item.path ? "page" : undefined} onClick={close} target={item.path === "/reading" ? "_blank" : undefined} rel={item.path === "/reading" ? "noopener" : undefined}>{item.title}</Link>
             {item.children?.length ? <>
               <button id={"toggle-" + key} type="button" className="nav-toggle" aria-expanded={expanded === item.path} aria-controls={"nav-" + key} aria-label={item.title + " 하위 메뉴"} onClick={() => setExpanded(expanded === item.path ? "" : item.path)}><ChevronDown size={14} aria-hidden /></button>
               <div className="nav-dropdown" id={"nav-" + key} hidden={expanded !== item.path}>
