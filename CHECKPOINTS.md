@@ -5,8 +5,10 @@
 - 저장 날짜: 2026-12-12 (한국 시간)
 - 복원 지점: `checkpoint-01-about`
 - GitHub: `dreamstarwriter/thinkgeulbang` · `main`
-- 커밋 ID: [태그가 가리키는 커밋](https://github.com/dreamstarwriter/thinkgeulbang/commit/checkpoint-01-about). 전체 SHA는 `git rev-parse "checkpoint-01-about^{commit}"`로 확인합니다. 커밋 안에 그 커밋 자체의 SHA를 적으면 SHA가 바뀌므로 태그로 참조합니다.
-- 배포 주소: [Netlify 운영 홈페이지](https://thinkgeulbang.netlify.app/)
+- 체크포인트 커밋: `3d1e1d521ea6ce5ff10d805ff7b973ac33f8ff41` ([GitHub 커밋](https://github.com/dreamstarwriter/thinkgeulbang/commit/3d1e1d521ea6ce5ff10d805ff7b973ac33f8ff41))
+- Netlify 자동 배포: **Published** · [운영 주소](https://thinkgeulbang.netlify.app/) · [체크포인트 운영 배포](https://app.netlify.com/projects/thinkgeulbang/deploys/6b1d13c8e28f60bd1ec92e99)
+- Vercel 자동 배포: **Ready** · [운영 주소](https://thinkgeulbang.vercel.app/) · [체크포인트 운영 배포](https://vercel.com/thinkgeulbang/thinkgeulbang/BuT5rUcgoXvRSSuUHjCGcf2NRsMn)
+- 두 프로젝트는 GitHub의 같은 `main` 커밋을 자동 배포했습니다. 두 공개 주소의 홈과 생각글방 메뉴 내 네 상세 페이지가 모두 정상 응답했습니다. 이 기록을 추가한 후속 문서 커밋은 홈페이지 소스와 체크포인트 태그를 바꾸지 않습니다.
 
 ### 완성한 범위
 
@@ -31,4 +33,9 @@ git fetch origin --tags
 git switch -c restore-checkpoint-01-about checkpoint-01-about
 ```
 
-이 명령은 해당 소스에서 확인용 로컬 브랜치를 만듭니다. 원래 작업으로 돌아가려면 `git switch main`을 실행합니다. 공개 사이트를 되돌릴 때에는 기존 Netlify 프로젝트의 Deploys에서 이 태그의 커밋으로 만들어진 운영 배포를 선택합니다. 운영 코드까지 복원할 때에는 main에 복원 커밋을 추가해 이력을 유지합니다.
+이 명령은 확인용 로컬 브랜치를 만듭니다. 원래 작업으로 돌아가려면 `git switch main`을 실행합니다. 운영 코드 전체를 되돌릴 때에는 main에 복원 커밋을 추가해 이력을 유지합니다.
+
+운영 사이트만 되돌릴 때는 각 프로젝트의 위 체크포인트 배포를 선택합니다.
+
+- Netlify: 체크포인트 배포 상세에서 **Publish deploy**를 선택합니다. [Netlify 복원 안내](https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview/#rollbacks)
+- Vercel: 기존 프로젝트의 Deployments에서 체크포인트 운영 배포를 선택하고 **Instant Rollback**을 사용합니다. [Vercel 복원 안내](https://vercel.com/docs/instant-rollback)
