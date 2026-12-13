@@ -1,5 +1,7 @@
 import { programGroups } from "./site";
 
+export const writingJourneyPath = "/writing/21-day";
+
 export type Route = { path: string; title: string; summary?: string };
 export type Section = Route & { children?: Route[] };
 
@@ -28,4 +30,5 @@ export const admissions: Route[] = [
   { path: "/terms", title: "이용약관" },
 ];
 
-export const routes = [...sections.flatMap(section => [section, ...section.children ?? []]), ...admissions];
+export const writingJourneyRoute = { path: writingJourneyPath, title: "쓰다 보면 작가" };
+export const routes = [...sections.flatMap(section => [section, ...section.children ?? []]), writingJourneyRoute, ...admissions];

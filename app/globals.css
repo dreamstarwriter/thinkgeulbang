@@ -92,3 +92,5 @@ h3,strong,b{font-weight:750}a:hover{text-decoration:underline;text-underline-off
   .empathy ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .home-page .section-intro h2 { font-size: 1.65rem; }
 }
+
+@media (min-width: 761px) { .nav-item > #nav-writing { top: 100%; } }

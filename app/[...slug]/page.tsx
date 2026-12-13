@@ -3,9 +3,17 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { WritingJourney } from "@/components/writing-journey";
+import { OneSentence } from "@/components/one-sentence";
+import { WritingChallenge } from "@/components/writing-challenge";
+import { challengeMetadata } from "@/content/writing-challenge";
+import { EbookClass } from "@/components/ebook-class";
+import { BrunchProgram, brunchProgram } from "@/components/brunch-program";
+import { ebookMetadata } from "@/content/ebook-class";
+import { writingJourneyMetadata } from "@/content/writing-journey";
 import { AboutDetail } from "@/components/about-detail";
 import { BookCarousel } from "@/components/book-carousel";
-import { admissions, routes, sections } from "@/content/routes";
+import { admissions, routes, sections, writingJourneyPath } from "@/content/routes";
 import { metadataFor } from "@/content/metadata";
 import { books, programGroups, programs, resources, site } from "@/content/site";
 
@@ -21,6 +29,21 @@ export async function generateMetadata({params}: Props) {
   const path = pathOf((await params).slug);
   const route = routes.find(item => item.path === path);
   if (!route) return {};
+  if (path === "/writing/brunch") {
+    return {...metadataFor(path, brunchProgram.title + " | " + site.name, brunchProgram.description), robots:{index:false,follow:true}};
+  }
+  if (path === "/writing/ebook") {
+    return {...metadataFor(path, ebookMetadata.title, ebookMetadata.description), robots:{index:false,follow:true}};
+  }
+  if (path === "/writing/challenge") {
+    return {...metadataFor(path, challengeMetadata.title, challengeMetadata.description), robots:{index:false,follow:true}};
+  }
+  if (path === writingJourneyPath) {
+    return {...metadataFor(path, writingJourneyMetadata.title, writingJourneyMetadata.description), robots:{index:false,follow:true}};
+  }
+  if (path === "/writing/one-sentence") {
+    return {...metadataFor(path,"1일 1문장 – 나를 쓰는 일주일 | " + site.name,"7일 동안 매일 한 문단씩 자신의 생각과 일상을 글로 표현하는 생각글방 온라인 글쓰기 입문 프로그램입니다."),robots:{index:false,follow:true}};
+  }
   const summary = [...programs, ...programGroups].find(entry => entry.path === path)?.description ?? resources.find(entry => entry.path === path)?.description ?? route.title + " 안내 · 생각글방 글쓰기연구소";
   return {...metadataFor(path,route.title + " | " + site.name,summary),robots:{index:false,follow:true}};
 }
@@ -32,6 +55,11 @@ export default async function RoutePage({params}: Props) {
   if (path === "/about" || path.startsWith("/about/")) return <AboutDetail path={path} />;
 
   const program = programs.find(item => item.path === path);
+  if (path === writingJourneyPath) return <WritingJourney />;
+  if (path === "/writing/one-sentence") return <OneSentence />;
+  if (path === "/writing/challenge") return <WritingChallenge />;
+  if (path === "/writing/ebook") return <EbookClass />;
+  if (path === "/writing/brunch") return <BrunchProgram applicationUrl={program?.applicationUrl} />;
   const programGroup = programGroups.find(item => item.path === path);
   const resource = resources.find(item => item.path === path);
   const reading = path === "/reading" || path.startsWith("/reading/");

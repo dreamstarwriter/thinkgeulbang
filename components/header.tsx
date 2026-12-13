@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { useState } from "react";
-import { admissions, sections } from "@/content/routes";
+import { admissions, sections, writingJourneyRoute } from "@/content/routes";
 
 export function Brand({reading = false}: {reading?: boolean}) {
   return <Link href={reading ? "/reading" : "/"} className="brand">
@@ -19,7 +19,16 @@ export function Header({reading = false}: {reading?: boolean}) {
   const [expanded, setExpanded] = useState("");
   const navigation = reading
     ? (sections.find(section => section.path === "/reading")?.children ?? []).map(item => ({...item, children: undefined}))
-    : [...sections.filter(section => section.path !== "/resources"), {path:"/contact", title:"신청·문의", children:admissions}];
+    : [...sections.filter(section => section.path !== "/resources").map(section => {
+      if (section.path === "/writing") {
+        const paths = ["/writing/one-sentence", "/writing/challenge", "/writing/ebook", "/writing/brunch"];
+        return {...section, children: [writingJourneyRoute, ...(section.children ?? []).filter(child => paths.includes(child.path))]};
+      }
+      if (section.path === "/book-writing") {
+        return {...section, children: [...(section.children ?? []), {path: "/writing/coauthor", title: "공저 프로젝트"}]};
+      }
+      return section;
+    }), {path:"/contact", title:"신청·문의", children:admissions}];
   const close = () => {setMobile(false); setExpanded("");};
 
   return <header className="site-header" onKeyDown={event => {
@@ -40,7 +49,15 @@ export function Header({reading = false}: {reading?: boolean}) {
       <nav id="main-nav" aria-label={reading ? "독서논술 메뉴" : "주 메뉴"} className={mobile ? "nav open" : "nav"}>
         {navigation.map(item => {
           const key = item.path.slice(1).replaceAll("/", "-");
-          return <div className="nav-item" key={item.path} data-active={pathname === item.path || pathname.startsWith(item.path + "/")}>
+          return <div className="nav-item" key={item.path} data-active={pathname === "/writing/coauthor" ? item.path === "/book-writing" : pathname === item.path || pathname.startsWith(item.path + "/")}
+            onPointerEnter={event => {
+              if (item.path === "/writing" && event.pointerType === "mouse" && !mobile) setExpanded(item.path);
+            }}
+            onPointerLeave={event => {
+              if (item.path === "/writing" && event.pointerType === "mouse" && !mobile && !event.currentTarget.matches(":has(:focus-visible)")) {
+                setExpanded(current => current === item.path ? "" : current);
+              }
+            }}>
             <Link className={item.path === "/contact" ? "pill filled" : undefined} href={item.path} aria-current={pathname === item.path ? "page" : undefined} onClick={close} target={item.path === "/reading" ? "_blank" : undefined} rel={item.path === "/reading" ? "noopener" : undefined}>{item.title}</Link>
             {item.children?.length ? <>
               <button id={"toggle-" + key} type="button" className="nav-toggle" aria-expanded={expanded === item.path} aria-controls={"nav-" + key} aria-label={item.title + " 하위 메뉴"} onClick={() => setExpanded(expanded === item.path ? "" : item.path)}><ChevronDown size={14} aria-hidden /></button>

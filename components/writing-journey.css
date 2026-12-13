@@ -1,0 +1,8 @@
+.journey-prose p + p { margin-top: .35rem; }
+.journey-prose .journey-emphasis { margin-top: .65rem; color: var(--green); }
+.free-writing-topics.journey-weeks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.journey-weeks h3 + p { white-space: pre-line; }
+.journey-application-note { margin-top: .35rem; font-size: .88rem; }
+@media (max-width: 720px) {
+  .free-writing-topics.journey-weeks { grid-template-columns: minmax(0, 1fr); }
+}
