@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 
-export const baseUrl = process.env.SITE_URL ? new URL(process.env.SITE_URL) : null;
+const siteUrl = process.env.SITE_URL
+  ?? (process.env.VERCEL_ENV === "production" ? "https://thinkgeulbang.vercel.app" : undefined);
+export const baseUrl = siteUrl ? new URL(siteUrl) : null;
 export function metadataFor(path: string, title: string, description: string): Metadata {
   return {
     title,

@@ -1,0 +1,17 @@
+.personal-growth-class .writing-class-hero > img {
+  aspect-ratio: 1446 / 831;
+  object-fit: cover;
+  object-position: right center;
+}
+.growth-program-intro p + p { margin-top: .32rem; }
+.growth-list-title { margin-block: .75rem .45rem; }
+.free-writing-topics.growth-books { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.growth-books > li { display: flex; align-items: center; gap: .65rem; }
+.growth-books h4 { font-weight: 750; }
+.growth-book-cover { position: relative; width: min(96px, 35%); aspect-ratio: 2 / 3; flex-shrink: 0; }
+.growth-book-cover img { object-fit: contain; }
+@media (max-width: 720px) {
+  .growth-books > li { flex-direction: column; align-items: flex-start; }
+  .growth-book-cover { width: min(96px, 100%); align-self: center; }
+  .growth-books h4, .growth-books p { font-size: .83rem; }
+}

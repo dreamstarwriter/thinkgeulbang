@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { admissions, sections, writingJourneyRoute } from "@/content/routes";
 
 export function Brand({reading = false}: {reading?: boolean}) {
@@ -17,6 +17,20 @@ export function Header({reading = false}: {reading?: boolean}) {
   const pathname = usePathname();
   const [mobile, setMobile] = useState(false);
   const [expanded, setExpanded] = useState("");
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!expanded && !mobile) return;
+    const closeOutside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) {
+        setExpanded("");
+        setMobile(false);
+      }
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    return () => document.removeEventListener("pointerdown", closeOutside);
+  }, [expanded, mobile]);
+
   const navigation = reading
     ? (sections.find(section => section.path === "/reading")?.children ?? []).map(item => ({...item, children: undefined}))
     : [...sections.filter(section => section.path !== "/resources").map(section => {
@@ -31,7 +45,7 @@ export function Header({reading = false}: {reading?: boolean}) {
     }), {path:"/contact", title:"신청·문의", children:admissions}];
   const close = () => {setMobile(false); setExpanded("");};
 
-  return <header className="site-header" onKeyDown={event => {
+  return <header ref={headerRef} className="site-header" onKeyDown={event => {
     if (event.key !== "Escape") return;
     if (expanded) {
       document.getElementById("toggle-" + expanded.slice(1).replaceAll("/", "-"))?.focus();
@@ -49,12 +63,13 @@ export function Header({reading = false}: {reading?: boolean}) {
       <nav id="main-nav" aria-label={reading ? "독서논술 메뉴" : "주 메뉴"} className={mobile ? "nav open" : "nav"}>
         {navigation.map(item => {
           const key = item.path.slice(1).replaceAll("/", "-");
+          const opensOnHover = Boolean(item.children?.length);
           return <div className="nav-item" key={item.path} data-active={pathname === "/writing/coauthor" ? item.path === "/book-writing" : pathname === item.path || pathname.startsWith(item.path + "/")}
             onPointerEnter={event => {
-              if (item.path === "/writing" && event.pointerType === "mouse" && !mobile) setExpanded(item.path);
+              if (opensOnHover && event.pointerType === "mouse" && !mobile) setExpanded(item.path);
             }}
             onPointerLeave={event => {
-              if (item.path === "/writing" && event.pointerType === "mouse" && !mobile && !event.currentTarget.matches(":has(:focus-visible)")) {
+              if (opensOnHover && event.pointerType === "mouse" && !mobile && !event.currentTarget.matches(":has(:focus-visible)")) {
                 setExpanded(current => current === item.path ? "" : current);
               }
             }}>

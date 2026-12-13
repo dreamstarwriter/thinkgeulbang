@@ -1,0 +1,12 @@
+.ai-growth-class .writing-class-hero > img {
+  aspect-ratio: 1446 / 831;
+  object-fit: cover;
+  object-position: right center;
+}
+.free-writing-topics.ai-growth-programs { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; }
+.ai-growth-programs > li > img { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; border-radius: 5px; margin-bottom: .65rem; }
+.ai-growth-programs h4 { font-weight: 750; margin-top: .55rem; }
+.ai-growth-programs ul { list-style: disc; padding-inline-start: 1.15rem; }
+@media (max-width: 720px) {
+  .free-writing-topics.ai-growth-programs { grid-template-columns: minmax(0, 1fr); }
+}

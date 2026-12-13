@@ -15,6 +15,9 @@ import { AboutDetail } from "@/components/about-detail";
 import { BookCarousel } from "@/components/book-carousel";
 import { admissions, routes, sections, writingJourneyPath } from "@/content/routes";
 import { metadataFor } from "@/content/metadata";
+import { growthClasses } from "@/content/growth-classes";
+import { PersonalGrowthClass } from "@/components/personal-growth-class";
+import { AiGrowthClass } from "@/components/ai-growth-class";
 import { books, programGroups, programs, resources, site } from "@/content/site";
 
 type Props = {params: Promise<{slug:string[]}>};
@@ -44,8 +47,8 @@ export async function generateMetadata({params}: Props) {
   if (path === "/writing/one-sentence") {
     return {...metadataFor(path,"1일 1문장 – 나를 쓰는 일주일 | " + site.name,"7일 동안 매일 한 문단씩 자신의 생각과 일상을 글로 표현하는 생각글방 온라인 글쓰기 입문 프로그램입니다."),robots:{index:false,follow:true}};
   }
-  const summary = [...programs, ...programGroups].find(entry => entry.path === path)?.description ?? resources.find(entry => entry.path === path)?.description ?? route.title + " 안내 · 생각글방 글쓰기연구소";
-  return {...metadataFor(path,route.title + " | " + site.name,summary),robots:{index:false,follow:true}};
+  const summary = [...programs, ...programGroups, ...growthClasses].find(entry => entry.path === path)?.description ?? resources.find(entry => entry.path === path)?.description ?? route.title + " 안내 · 생각글방 글쓰기연구소";
+  return {...metadataFor(path,route.title + " | " + site.name,summary),robots:{index:growthClasses.some(entry => entry.path === path),follow:true}};
 }
 
 export default async function RoutePage({params}: Props) {
@@ -60,6 +63,8 @@ export default async function RoutePage({params}: Props) {
   if (path === "/writing/challenge") return <WritingChallenge />;
   if (path === "/writing/ebook") return <EbookClass />;
   if (path === "/writing/brunch") return <BrunchProgram applicationUrl={program?.applicationUrl} />;
+  if (path === "/growth/self-development") return <PersonalGrowthClass />;
+  if (path === "/growth/ai") return <AiGrowthClass />;
   const programGroup = programGroups.find(item => item.path === path);
   const resource = resources.find(item => item.path === path);
   const reading = path === "/reading" || path.startsWith("/reading/");
