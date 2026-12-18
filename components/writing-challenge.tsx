@@ -1,3 +1,4 @@
+import { ProgramReviewList } from "@/components/review-page";
 import Image from "next/image";
 import { Check } from "lucide-react";
 import { Header } from "@/components/header";
@@ -120,6 +121,7 @@ export function WritingChallenge() {
           <a className="pill" href={enrollment}>글쓰기 챌린지 신청하기</a>
         </section>
       </div>
+    <ProgramReviewList path="/writing/challenge" />
     </main>
     <Footer />
   </>;

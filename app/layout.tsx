@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { metadataFor } from "@/content/metadata";
 import { site } from "@/content/site";
 import "./globals.css";
+import "@/components/reviews.css";
 
 export const metadata: Metadata = metadataFor("/", site.name, site.description);
 

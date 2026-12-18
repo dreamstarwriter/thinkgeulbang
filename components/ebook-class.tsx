@@ -1,3 +1,4 @@
+import { ProgramReviewList } from "@/components/review-page";
 import Image from "next/image";
 import Link from "next/link";
 import { Check } from "lucide-react";
@@ -157,6 +158,7 @@ export function EbookClass() {
           <EbookApply secondary />
         </section>
       </div>
+    <ProgramReviewList path="/writing/ebook" />
     </main>
     <Footer />
   </>;

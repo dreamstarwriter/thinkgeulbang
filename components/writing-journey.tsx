@@ -1,3 +1,4 @@
+import { ProgramReviewList } from "@/components/review-page";
 import Image from "next/image";
 import { Check } from "lucide-react";
 import { Header } from "@/components/header";
@@ -93,6 +94,7 @@ export function WritingJourney() {
           <JourneyApply primary={false} />
         </section>
       </div>
+    <ProgramReviewList path="/writing/21-day" />
     </main>
     <Footer />
   </>;

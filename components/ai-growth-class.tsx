@@ -1,3 +1,4 @@
+import { ProgramReviewList } from "@/components/review-page";
 import Image from "next/image";
 import Link from "next/link";
 import { Check } from "lucide-react";
@@ -74,6 +75,7 @@ export function AiGrowthClass() {
           <Link className="pill" href="/contact">AI 활용 클래스 문의하기</Link>
         </section>
       </div>
+    <ProgramReviewList path="/growth/ai" />
     </main>
     <Footer />
   </>;

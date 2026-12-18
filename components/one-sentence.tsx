@@ -1,3 +1,4 @@
+import { ProgramReviewList } from "@/components/review-page";
 import Image from "next/image";
 import { Check } from "lucide-react";
 import { Header } from "@/components/header";
@@ -120,6 +121,7 @@ export function OneSentence() {
           <a className="pill" href="#one-sentence-enrollment">1일 1문장 신청하기</a>
         </section>
       </div>
+    <ProgramReviewList path="/writing/one-sentence" />
     </main>
     <Footer />
   </>;

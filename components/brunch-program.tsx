@@ -1,3 +1,4 @@
+import { ProgramReviewList } from "@/components/review-page";
 import Image from "next/image";
 import { Check } from "lucide-react";
 import { Header } from "@/components/header";
@@ -122,6 +123,7 @@ export function BrunchProgram({applicationUrl}: {applicationUrl?: string}) {
           <BrunchApply applicationUrl={applicationUrl} secondary />
         </section>
       </div>
+    <ProgramReviewList path="/writing/brunch" />
     </main>
     <Footer />
   </>;

@@ -1,3 +1,4 @@
+import { reviewGroups } from "./review-groups";
 import { programGroups } from "./site";
 
 export const writingJourneyPath = "/writing/21-day";
@@ -32,4 +33,5 @@ export const admissions: Route[] = [
 ];
 
 export const writingJourneyRoute = { path: writingJourneyPath, title: "쓰다 보면 작가" };
-export const routes = [...sections.flatMap(section => [section, ...section.children ?? []]), writingJourneyRoute, ...admissions];
+const extraReviewRoutes = reviewGroups.filter(group => ["bookclub", "growth", "reading"].includes(group.slug)).map(group => ({path: "/reviews/" + group.slug, title: group.title}));
+export const routes = [...sections.flatMap(section => [section, ...section.children ?? []]), writingJourneyRoute, ...extraReviewRoutes, ...admissions];

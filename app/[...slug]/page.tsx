@@ -1,3 +1,5 @@
+import { ReviewPage, ProgramReviewList } from "@/components/review-page";
+import { reviewGroups } from "@/content/review-groups";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -55,6 +57,8 @@ export default async function RoutePage({params}: Props) {
   const path = pathOf((await params).slug);
   const route = routes.find(item => item.path === path);
   if (!route) notFound();
+  const reviewGroup = reviewGroups.find(group => path === "/reviews/" + group.slug || (path === "/reading/reviews" && group.slug === "reading"));
+  if (reviewGroup) return <ReviewPage group={reviewGroup} />;
   if (path === "/about" || path.startsWith("/about/")) return <AboutDetail path={path} />;
 
   const program = programs.find(item => item.path === path);
@@ -69,6 +73,7 @@ export default async function RoutePage({params}: Props) {
   const resource = resources.find(item => item.path === path);
   const reading = path === "/reading" || path.startsWith("/reading/");
   let childLinks = sections.find(item => item.path === path)?.children ?? [];
+  if (path === "/reviews") childLinks = reviewGroups.map(group => ({path: "/reviews/" + group.slug, title: group.title}));
   if (path === "/contact") childLinks = admissions.filter(item => item.path !== path);
   if (path === "/programs") childLinks = programs;
   if (programGroup) childLinks = programGroup.courses.map(course => programs.find(item => item.path === course)!);
@@ -98,6 +103,7 @@ export default async function RoutePage({params}: Props) {
       {path === "/apply" && <p className="notice">프로그램의 신청 링크가 등록되면 과정 페이지에서 안내합니다.</p>}
       {!program && !resource && !childLinks.length && path !== "/apply" && !(path === "/book-writing/published" && books.length > 0) && <p className="notice">이 페이지의 상세 안내를 준비하고 있습니다.</p>}
       {childLinks.length > 0 && <div className="route-grid">{childLinks.map(child => <Link className="route-card" href={child.path} key={child.path}>{child.title}</Link>)}</div>}
+      {/^(?:\/book-writing\/|\/bookclub\/|\/reading\/|\/writing\/coauthor$)/.test(path) && <ProgramReviewList path={path} />}
       <Link href={reading ? "/reading" : "/"} className="plain-link">{reading ? "독서논술 홈" : "홈페이지"}</Link>
     </div>
   </main><Footer reading={reading}/></>;

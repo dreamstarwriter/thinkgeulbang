@@ -1,3 +1,4 @@
+import { FeaturedReviewList } from "@/components/review-page";
 import Image from "next/image";
 import Link from "next/link";
 import { BookOpen, Lightbulb, Pencil, Users, FileText, NotebookPen, MessageCircle, UserRound } from "lucide-react";
@@ -5,7 +6,7 @@ import type { ReactNode } from "react";
 import { BookCarousel } from "@/components/book-carousel";
 import { books, programs, resources, site, type Program } from "@/content/site";
 import { activityStats } from "@/content/activity-stats";
-import { author, concerns, faq, featuredReviews, latestPosts, roadmap, values } from "@/content/home";
+import { author, concerns, faq, latestPosts, roadmap, values } from "@/content/home";
 
 const regular = "/book-writing/regular";
 const freeClass = "/book-writing/free-class";
@@ -145,7 +146,7 @@ export function ReviewSection() {
   return <section className="wrap panel home-note">
     <div className="panel-copy"><Heading label="REVIEWS">글쓰기를 통해 달라진 사람들</Heading>
       <p>글쓰기의 시작 · 글쓰기의 변화 · 나의 첫 출간</p>
-      <StoryList items={featuredReviews} base="/reviews" />
+      <FeaturedReviewList />
       <Button href="/reviews">더 많은 수강 후기 보기</Button>
     </div>
   </section>;
