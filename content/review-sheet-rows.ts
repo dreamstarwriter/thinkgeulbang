@@ -46,8 +46,12 @@ function reviewColumns(header: unknown) {
   return columns;
 }
 
-export function hasReviewHeaders(values: unknown): boolean {
-  return Array.isArray(values) && Boolean(reviewColumns(values[0]));
+export function reviewHeaderStatus(values: unknown) {
+  const header = Array.isArray(values) && Array.isArray(values[0]) ? values[0] : [];
+  const names = header.map(value => normalize(read(value)));
+  const missing = sheetHeaders.flatMap((name, index) => names.includes(name) ? [] : [index + 1]);
+  const duplicate = sheetHeaders.flatMap((name, index) => names.indexOf(name) === names.lastIndexOf(name) ? [] : [index + 1]);
+  return {valid: Boolean(reviewColumns(header)), columns: names.length, missing, duplicate};
 }
 
 export function parseReviewRows(values: unknown): PublicReview[] {

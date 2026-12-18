@@ -5,7 +5,7 @@ import { ExternalAccountClient } from "google-auth-library";
 import { connection } from "next/server";
 import { cache } from "react";
 import { getLocalPublicReviews, type PublicReview } from "./public-reviews";
-import { hasReviewHeaders, parseReviewRows } from "./review-sheet-rows";
+import { reviewHeaderStatus, parseReviewRows } from "./review-sheet-rows";
 
 const refreshMs = 5 * 60 * 1000;
 const retryMs = 20 * 1000;
@@ -63,7 +63,13 @@ async function refresh() {
   } catch {
     throw new Error("sheets_read");
   }
-  if (!hasReviewHeaders(values)) throw new Error("sheet_headers");
+  const header = reviewHeaderStatus(values);
+  if (!header.valid) {
+    // Log only positions from our schema, never cells returned by Sheets.
+    console.warn("review_sheet_header_status columns=" + header.columns +
+      " missing=" + header.missing.join(",") + " duplicate=" + header.duplicate.join(","));
+    throw new Error("sheet_headers");
+  }
   const items = parseReviewRows(values);
   console.info("review_sheet_read_ok approved=" + items.length);
   return items;
