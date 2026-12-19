@@ -58,7 +58,6 @@ export const challengeSteps = [
 
 export const challengePhotos = [
   {src: "/images/writing-challenge-activity.webp", caption: "100일 글쓰기 챌린지 게시판의 참여 기록", width: 675, height: 616},
-  {src: "/images/writing-challenge-award.webp", caption: "2024년 100일 글쓰기 챌린지 시상 사례", width: 513, height: 727},
 ];
 
 export const challengeInformation = [
