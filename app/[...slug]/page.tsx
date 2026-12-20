@@ -14,13 +14,15 @@ import { BrunchProgram, brunchProgram } from "@/components/brunch-program";
 import { ebookMetadata } from "@/content/ebook-class";
 import { writingJourneyMetadata } from "@/content/writing-journey";
 import { AboutDetail } from "@/components/about-detail";
-import { BookCarousel } from "@/components/book-carousel";
+import { BookWritingClass } from "@/components/book-writing-class";
+import { FreeBookWritingClass } from "@/components/free-book-writing-class";
+import { PublishedAuthors } from "@/components/published-authors";
 import { admissions, routes, sections, writingJourneyPath } from "@/content/routes";
 import { metadataFor } from "@/content/metadata";
 import { growthClasses } from "@/content/growth-classes";
 import { PersonalGrowthClass } from "@/components/personal-growth-class";
 import { AiGrowthClass } from "@/components/ai-growth-class";
-import { books, programGroups, programs, resources, site } from "@/content/site";
+import { programGroups, programs, resources, site } from "@/content/site";
 
 type Props = {params: Promise<{slug:string[]}>};
 const pathOf = (slug: string[]) => "/" + slug.join("/");
@@ -62,6 +64,9 @@ export default async function RoutePage({params}: Props) {
   if (path === "/about" || path.startsWith("/about/")) return <AboutDetail path={path} />;
 
   const program = programs.find(item => item.path === path);
+  if (path === "/book-writing/regular") return <BookWritingClass />;
+  if (path === "/book-writing/free-class") return <FreeBookWritingClass />;
+  if (path === "/book-writing/published") return <PublishedAuthors />;
   if (path === writingJourneyPath) return <WritingJourney />;
   if (path === "/writing/one-sentence") return <OneSentence />;
   if (path === "/writing/challenge") return <WritingChallenge />;
@@ -98,10 +103,9 @@ export default async function RoutePage({params}: Props) {
         </div>
       </section>}
       {resource && (resource.accessUrl ? <a className="pill filled" href={resource.accessUrl}>자료 이용하기</a> : <p className="notice">자료 또는 참여 링크가 등록되면 이곳에서 안내합니다.</p>)}
-      {path === "/book-writing/published" && books.length > 0 && <BookCarousel items={books}/>}
       {path === "/contact" && (site.contactChannels.length ? <ul>{site.contactChannels.map(item => <li key={item.label}><a href={item.url}>{item.label}</a></li>)}</ul> : <p className="notice">상담 채널 연결을 준비하고 있습니다.</p>)}
       {path === "/apply" && <p className="notice">프로그램의 신청 링크가 등록되면 과정 페이지에서 안내합니다.</p>}
-      {!program && !resource && !childLinks.length && path !== "/apply" && !(path === "/book-writing/published" && books.length > 0) && <p className="notice">이 페이지의 상세 안내를 준비하고 있습니다.</p>}
+      {!program && !resource && !childLinks.length && path !== "/apply" && <p className="notice">이 페이지의 상세 안내를 준비하고 있습니다.</p>}
       {childLinks.length > 0 && <div className="route-grid">{childLinks.map(child => <Link className="route-card" href={child.path} key={child.path}>{child.title}</Link>)}</div>}
       {/^(?:\/book-writing\/|\/bookclub\/|\/reading\/|\/writing\/coauthor$)/.test(path) && <ProgramReviewList path={path} />}
       <Link href={reading ? "/reading" : "/"} className="plain-link">{reading ? "독서논술 홈" : "홈페이지"}</Link>

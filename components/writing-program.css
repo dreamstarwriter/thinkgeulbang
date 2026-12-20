@@ -1,0 +1,98 @@
+#main.writing-program .writing-class-hero > img {
+  aspect-ratio: auto;
+  width: min(100%, calc(clamp(180px, 15vw, 240px) * var(--program-photo-ratio)));
+  max-width: 100%;
+  height: auto;
+  background: none;
+
+  object-fit: contain;
+}
+
+#main.writing-program :is(.writing-class-hero, .program-section-band, .writing-class-section) {
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+#main.writing-program :is(.program-section-band, .writing-class-section) h2 {
+  margin-bottom: .65rem;
+  font-size: clamp(1.5rem, 2.7vw, 2rem);
+  text-align: left;
+}
+
+.writing-program .program-section-band { padding-block: clamp(32px, 4vw, 56px); }
+.writing-program .program-intro { margin-bottom: 1.4rem; }
+.writing-program .program-audience { background: var(--program-beige); }
+.writing-program .program-audience .writing-class-checklist {
+  gap: 1rem 1.5rem;
+  margin-top: 1.15rem;
+}
+
+.writing-program .program-cards {
+  display: grid;
+  grid-auto-rows: 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 1.7vw, 24px);
+}
+.writing-program .program-cards > li {
+  min-width: 0;
+  padding: clamp(28px, 2.25vw, 32px);
+  border-radius: 20px;
+}
+.writing-program .program-cards svg { margin-bottom: 1rem; }
+#main.writing-program .program-cards .eyebrow { margin-bottom: .55rem; color: inherit; }
+#main.writing-program .program-cards h3 {
+  margin-bottom: .45rem;
+  font-size: 1.5rem;
+  line-height: 1.35;
+}
+.writing-program .program-points > li {
+  background: var(--program-mint);
+  color: var(--program-green);
+}
+.writing-program .program-points > li:nth-child(2),
+.writing-program .program-steps {
+  background: var(--program-green);
+  color: #fff;
+}
+#main.writing-program .program-steps :is(h2, .eyebrow) { color: #fff; }
+.writing-program .program-steps .program-cards { margin-top: 1.4rem; }
+.writing-program .program-steps .program-cards > li { background: var(--program-mid); }
+
+@media (max-width: 720px) {
+  #main.writing-program :is(.writing-class-hero, .program-section-band, .writing-class-section) { font-size: 1.0625rem; }
+  #main.writing-program .writing-class-hero > img { width: 100%; max-height: none; }
+  #main.writing-program .program-cards h3 { font-size: 1.375rem; }
+  .writing-program :is(.program-cards, .program-audience .writing-class-checklist) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.writing-program { --program-mint: #e3ede5; --program-green: #114b3b; --program-mid: #306b57; --program-beige: #eeeadf; }
+.writing-program .program-reviews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 1.7vw, 24px); }
+.writing-program :is(.program-reviews figure, .challenge-program-card, .challenge-moments figure, .ebook-books li, .ebook-benefits article) {
+  padding: clamp(28px, 2.25vw, 32px);
+  border-radius: 20px;
+}
+.writing-program :is(.program-reviews figure, .challenge-moments figure) { background: #fff; }
+.writing-program .program-reviews blockquote { margin-block: .5rem; }
+.writing-program .program-reviews figcaption { font-size: .875rem; }
+.writing-program .challenge-program-card:first-child, .writing-program .ebook-benefits article:first-child { background: var(--program-mint); }
+.writing-program .challenge-program-card:nth-child(2), .writing-program .ebook-benefits article:nth-child(2) { background: var(--program-green); color: #fff; }
+#main.writing-program .challenge-program-card:nth-child(2) :is(.eyebrow, .challenge-days, .writing-class-subtitle, svg) { color: inherit; }
+#main.writing-program :is(.challenge-program-card, .ebook-benefits article):nth-child(2) a.pill { background: var(--paper); color: var(--program-green); }
+.writing-program :is(.challenge-programs, .challenge-moments, .ebook-benefits, .ebook-books) { gap: clamp(20px, 1.7vw, 24px); }
+.writing-program .program-points p:last-child { white-space: pre-line; }
+@media (min-width: 1100px) {
+  .writing-program .program-cards[data-count="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 721px) and (max-width: 1099px) {
+  .writing-program .program-cards[data-count="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .writing-program .program-reviews { grid-template-columns: minmax(0, 1fr); }
+  .writing-program .ebook-books li { padding: 14px; }
+}
+
+@media (min-width: 1001px) {
+  #main.writing-program .writing-class-hero { min-height: clamp(350px, 29.25vw, 422px); }
+}

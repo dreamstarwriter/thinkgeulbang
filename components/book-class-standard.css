@@ -1,0 +1,140 @@
+#main:where(.book-class-standard) {
+  --design-green: #114b3b;
+  --design-mint: #e3ede5;
+  --design-beige: #eeeadf;
+  --design-paper: #f8f7f2;
+  --design-white: #fff;
+  --design-ink: #24332e;
+  --design-gutter: clamp(16px, 3vw, 42px);
+  --design-section: clamp(28px, 4vw, 56px);
+  --design-gap: clamp(12px, 1.6vw, 24px);
+  --design-radius: 14px;
+  --design-title: clamp(1.85rem, 3.4vw, 3rem);
+  --design-heading: clamp(1.42rem, 2.25vw, 2rem);
+  --design-card-title: clamp(1.125rem, 1.55vw, 1.4rem);
+}
+
+#main:where(.book-class-standard) {
+  --green: var(--design-green);
+  --ink: var(--design-ink);
+  --paper: var(--design-paper);
+  --beige: var(--design-beige);
+  background: var(--paper);
+  color: var(--ink);
+  font: clamp(1rem, 1.2vw, 1.125rem)/1.7 var(--sans);
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+#main:where(.book-class-standard) .wrap {
+  width: min(1440px, calc(100% - 2 * var(--design-gutter)));
+}
+
+#main:where(.book-class-standard) h1 {
+  color: var(--green);
+  font: 800 var(--design-title)/1.2 var(--serif);
+  white-space: normal;
+  text-wrap: balance;
+}
+#main:where(.book-class-standard) h2 {
+  font: 800 var(--design-heading)/1.3 var(--sans);
+  letter-spacing: -.035em;
+  text-align: left;
+}
+#main:where(.book-class-standard) h3 {
+  font: 750 var(--design-card-title)/1.35 var(--sans);
+  text-align: left;
+}
+#main:where(.book-class-standard) .eyebrow { font-family: var(--sans); color: var(--green); }
+#main:where(.book-class-standard) .pill { font-family: var(--sans); font-weight: 750; min-height: 44px; }
+#main:where(.book-class-standard) .writing-class-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  align-items: center;
+  gap: clamp(16px, 4vw, 56px);
+  padding-block: var(--design-section);
+}
+#main:where(.book-class-standard) .writing-class-hero > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--design-beige);
+  border-radius: var(--design-radius);
+}
+#main:where(.book-class-standard) .writing-class-hero > div { min-width: 0; }
+#main:where(.book-class-standard) .writing-class-highlights { background: var(--design-beige); }
+#main:where(.book-class-standard) .writing-class-section {
+  padding-block: var(--design-section);
+}
+#main:where(.book-class-standard) .writing-class-section > h2 { margin-bottom: .8rem; }
+#main:where(.book-class-standard) .writing-class-checklist { gap: var(--design-gap); }
+#main:where(.book-class-standard) .writing-class-checklist > li { align-items: baseline; }
+#main:where(.book-class-standard) .writing-class-checklist svg { flex-shrink: 0; }
+#main:where(.book-class-standard) :is(.free-writing-topics > li, .route-card, .writing-class-enrollment, .writing-class-faq-panel, .book-card, .program-card) {
+  border-radius: var(--design-radius);
+  padding: clamp(14px, 2vw, 26px);
+}
+#main:where(.book-class-standard) :is(.free-writing-topics > li, .route-card, .writing-class-faq-panel) { background: var(--design-white); }
+#main:where(.book-class-standard) :is(.free-writing-topics, .route-grid) > :nth-child(3n + 2) :is(.eyebrow, .writing-class-subtitle, .pill, a) { color: inherit; }
+#main:where(.book-class-standard) .writing-class-enrollment { background: var(--design-beige); }
+#main:where(.book-class-standard) .writing-class-faq-panel summary { padding-block: .8rem; }
+
+@media (max-width: 720px) {
+  #main:where(.book-class-standard) .writing-class-hero { grid-template-columns: minmax(0, 1fr); }
+  #main:where(.book-class-standard) .writing-class-hero > img { max-height: 280px; }
+}
+
+.book-class-standard .writing-class-subtitle:empty { display: none; }
+#main.book-class-standard .writing-class-calendar { color: var(--program-green); margin-block: 1rem 0; }
+#main.book-class-standard .writing-class-calendar h3 { font-size: 1.05rem; }
+.book-class-standard .writing-class-calendar-intro { margin-top: 1rem; }
+.book-class-standard .writing-class-benefits > li,
+.book-class-standard .free-writing-review-copy { border-radius: 20px; }
+.book-class-standard .free-writing-review { align-items: start; }
+.book-class-standard .free-writing-review-copy { background: var(--program-beige); }
+.book-class-standard .free-writing-review blockquote p + p { margin-top: .55rem; }
+.book-class-standard .regular-book-previews { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-block: 1rem; }
+.book-class-standard .regular-book-previews a { display: grid; gap: .45rem; height: 100%; padding: 12px; background: white; border-radius: 12px; }
+.book-class-standard .regular-book-previews img { width: 100%; height: 130px; object-fit: contain; }
+.book-class-standard .regular-book-previews span { font-size: .9rem; }
+.book-class-standard .published-authors-books,
+.book-class-standard .published-authors-gallery { display: grid; gap: clamp(20px, 1.7vw, 24px); margin-top: 1rem; }
+.book-class-standard .published-authors-books { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.book-class-standard .published-authors-books > li,
+.book-class-standard .published-authors-gallery > figure,
+.book-class-standard .published-authors-quote {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(18px, 2.25vw, 32px);
+}
+.book-class-standard .published-authors-books > li { display: flex; flex-direction: column; }
+.book-class-standard .published-authors-books > li:nth-child(odd) { background: var(--program-mint); }
+.book-class-standard .published-authors-book-copy { display: grid; flex: 1; justify-items: start; gap: .45rem; }
+.book-class-standard .published-authors-book-copy .pill { align-self: end; }
+.book-class-standard .published-authors-cover { position: relative; width: 100%; height: clamp(190px, 23vw, 300px); margin-bottom: 1rem; }
+.book-class-standard .published-authors-cover img { object-fit: contain; }
+.book-class-standard .published-authors-category { font-size: .875rem; color: var(--program-green); }
+.book-class-standard .published-authors-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.book-class-standard .published-authors-photo { position: relative; aspect-ratio: 4 / 3; border-radius: 9px; overflow: hidden; background: var(--program-beige); }
+.book-class-standard .published-authors-photo img { object-fit: contain; }
+.book-class-standard .published-authors-gallery figcaption,
+.book-class-standard .published-authors-quote figcaption { margin-top: .5rem; font-size: .875rem; }
+.book-class-standard .published-authors-quote { margin-top: 1rem; background: var(--program-beige); }
+@media (max-width: 1000px) {
+  .book-class-standard .published-authors-books, .book-class-standard .published-authors-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .book-class-standard .published-authors-books { grid-template-columns: minmax(0, 1fr); }
+  .book-class-standard .published-authors-gallery { gap: 12px; }
+  .book-class-standard .published-authors-gallery > figure { padding: 10px; }
+}
+
+@media (min-width: 1100px) {
+  #main.book-class-standard.book-writing-class .writing-class-hero { padding-block: 32px; }
+}
+
+.book-class-standard:is(.book-writing-class, .free-book-writing-class) .writing-class-highlights {
+  border-bottom: 1px solid var(--line);
+}

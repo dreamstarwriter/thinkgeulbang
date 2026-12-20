@@ -38,9 +38,6 @@ export function Header({reading = false}: {reading?: boolean}) {
         const paths = ["/writing/one-sentence", "/writing/challenge", "/writing/ebook", "/writing/brunch"];
         return {...section, children: [writingJourneyRoute, ...(section.children ?? []).filter(child => paths.includes(child.path))]};
       }
-      if (section.path === "/book-writing") {
-        return {...section, children: [...(section.children ?? []), {path: "/writing/coauthor", title: "공저 프로젝트"}]};
-      }
       return section;
     }), {path:"/contact", title:"신청·문의", children:admissions}];
   const close = () => {setMobile(false); setExpanded("");};
