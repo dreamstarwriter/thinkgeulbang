@@ -1,9 +1,11 @@
+import { ProgramAction } from "./program-action";
+import { DetailHeroImage } from "@/components/detail-hero-image";
+import { ProgramHighlights } from "@/components/writing-program";
 import { ProgramReviewList } from "@/components/review-page";
-import Image from "next/image";
 import { Check } from "lucide-react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import writingPhoto from "../public/images/hero.png";
+import writingPhoto from "../public/images/sentence.png";
 import "./book-writing-class.css";
 import "./free-book-writing-class.css";
 import "./one-sentence.css";
@@ -51,19 +53,13 @@ export function OneSentence() {
           <p>처음부터 긴 글을 쓰지 않아도 괜찮습니다.</p>
           <p>하루 한 문단, 일주일 동안 나의 생각과 일상을 글로 기록해 보세요.</p>
           <div className="writing-class-actions">
-            <a className="pill filled" href="#one-sentence-enrollment">1일 1문장 신청하기</a>
+            <ProgramAction id="one-sentence" primary={true} />
           </div>
         </div>
-        <Image src={writingPhoto} alt="펜으로 노트에 글을 쓰는 모습" sizes="(max-width: 720px) 88vw, 40vw" preload />
+        <DetailHeroImage src={writingPhoto} alt="책상 위에 펼친 노트와 펜" />
       </section>
 
-      <div className="writing-class-highlights">
-        <dl className="wrap" aria-label="1일 1문장 핵심 특징">
-          <div><dt>나를 쓰는 일주일</dt><dd>7일</dd></div>
-          <div><dt>하루 글쓰기 분량</dt><dd>한 문단</dd></div>
-          <div><dt>함께 쓰는 글쓰기</dt><dd>온라인</dd></div>
-        </dl>
-      </div>
+      <ProgramHighlights label="1일 1문장 핵심 특징" items={[["나를 쓰는 일주일", "7일"], ["하루 글쓰기 분량", "한 문단"], ["함께 쓰는 글쓰기", "온라인"]]} />
 
       <section className="wrap writing-class-section">
         <p className="eyebrow">ABOUT THE PROGRAM</p>
@@ -100,7 +96,7 @@ export function OneSentence() {
           <dl className="free-writing-information">
             {information.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
           </dl>
-          <p className="sentence-application-note">신청 링크는 추후 안내합니다.</p>
+          <ProgramAction id="one-sentence" />
         </section>
         <section className="writing-class-faq-panel">
           <h2>자주 묻는 질문</h2>
@@ -118,7 +114,7 @@ export function OneSentence() {
             <h2>오늘의 한 문단으로 시작해 보세요.</h2>
             <p>생각글방과 함께 나를 쓰는 일주일을 시작하세요.</p>
           </div>
-          <a className="pill" href="#one-sentence-enrollment">1일 1문장 신청하기</a>
+          <ProgramAction id="one-sentence" primary={false} />
         </section>
       </div>
     <ProgramReviewList path="/writing/one-sentence" />

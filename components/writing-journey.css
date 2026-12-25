@@ -6,3 +6,5 @@
 @media (max-width: 720px) {
   .free-writing-topics.journey-weeks { grid-template-columns: minmax(0, 1fr); }
 }
+
+.writing-journey .detail-hero-media > img { object-fit: cover; object-position: right center; }

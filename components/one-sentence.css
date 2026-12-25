@@ -4,3 +4,5 @@
   .one-sentence .free-writing-topics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .sentence-application-note { margin-top: .75rem; font-size: .88rem; }
+
+.one-sentence .detail-hero-media > img { object-fit: cover; }

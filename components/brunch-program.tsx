@@ -1,5 +1,7 @@
+import { ProgramAction } from "./program-action";
+import { DetailHeroImage } from "@/components/detail-hero-image";
+import { ProgramHighlights } from "@/components/writing-program";
 import { ProgramReviewList } from "@/components/review-page";
-import Image from "next/image";
 import { Check } from "lucide-react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
@@ -9,8 +11,6 @@ import "./book-writing-class.css";
 import "./free-book-writing-class.css";
 
 const duration = "21일(3주)";
-const enrollment = "#brunch-enrollment";
-const applyLabel = "브런치 작가 도전 신청하기";
 
 export const brunchProgram = {
   title: "생각글방 브런치 작가 도전 프로젝트",
@@ -49,16 +49,7 @@ const faq = [
   {question: "브런치 작가 승인이 보장되나요?", answer: "브런치 작가 승인은 플랫폼의 심사에 따라 결정되며, 이 과정에서 승인을 보장하지는 않습니다."},
 ];
 
-function BrunchApply({applicationUrl, secondary = false, inEnrollment = false}: {
-  applicationUrl?: string;
-  secondary?: boolean;
-  inEnrollment?: boolean;
-}) {
-  if (!applicationUrl && inEnrollment) return <button type="button" className="pill" disabled>{applyLabel}</button>;
-  return <a className={secondary ? "pill" : "pill filled"} href={applicationUrl ?? enrollment}>{applyLabel}</a>;
-}
-
-export function BrunchProgram({applicationUrl}: {applicationUrl?: string}) {
+export function BrunchProgram() {
   return <>
     <Header />
     <main id="main" className="writing-class free-writing-class brunch-program">
@@ -69,18 +60,12 @@ export function BrunchProgram({applicationUrl}: {applicationUrl?: string}) {
           <p className="writing-class-subtitle">{brunchProgram.title}</p>
           <p>21일 동안 매일 글을 쓰며 나만의 이야기를 발견합니다.</p>
           <p>작가 소개부터 신청용 원고까지 준비하며 브런치 작가에 도전해 보세요.</p>
-          <div className="writing-class-actions"><BrunchApply applicationUrl={applicationUrl} /></div>
+          <div className="writing-class-actions"><ProgramAction id="brunch" /></div>
         </div>
-        <Image src={brunchPhoto} alt="노트북이 놓인 글쓰기 작업 공간" sizes="(max-width: 720px) 88vw, 40vw" preload />
+        <DetailHeroImage src={brunchPhoto} alt="노트북이 놓인 글쓰기 책상" />
       </section>
 
-      <div className="writing-class-highlights">
-        <dl className="wrap" aria-label="브런치 작가 도전 핵심 특징">
-          <div><dt>집중 글쓰기</dt><dd>21일</dd></div>
-          <div><dt>브런치 작가 신청</dt><dd>브런치 작가 도전</dd></div>
-          <div><dt>브런치 작가 되는 글쓰기</dt><dd>전자책</dd></div>
-        </dl>
-      </div>
+      <ProgramHighlights label="브런치 작가 도전 핵심 특징" items={[["집중 글쓰기", "21일"], ["브런치 작가 신청", "브런치 작가 도전"], ["브런치 작가 되는 글쓰기", "전자책"]]} />
 
       <section className="wrap writing-class-section">
         <h2>이런 분들께 추천합니다.</h2>
@@ -108,8 +93,8 @@ export function BrunchProgram({applicationUrl}: {applicationUrl?: string}) {
           <dl className="free-writing-information">
             {information.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
           </dl>
-          <div className="writing-class-actions"><BrunchApply applicationUrl={applicationUrl} inEnrollment /></div>
-          {!applicationUrl && <p>신청 링크는 모집 공지에서 안내합니다.</p>}
+          <div className="writing-class-actions"><ProgramAction id="brunch" /></div>
+
         </section>
         <WritingClassFaq items={faq} />
       </div>
@@ -120,7 +105,7 @@ export function BrunchProgram({applicationUrl}: {applicationUrl?: string}) {
             <h2>당신의 이야기가 작가의 첫걸음이 됩니다.</h2>
             <p>생각글방과 함께 브런치 작가에 도전하세요.</p>
           </div>
-          <BrunchApply applicationUrl={applicationUrl} secondary />
+          <ProgramAction id="brunch" primary={false} />
         </section>
       </div>
     <ProgramReviewList path="/writing/brunch" />

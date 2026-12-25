@@ -4,6 +4,7 @@ import { metadataFor } from "@/content/metadata";
 import { site } from "@/content/site";
 import "./globals.css";
 import "@/components/reviews.css";
+import "./detail-design.css";
 
 export const metadata: Metadata = metadataFor("/", site.name, site.description);
 

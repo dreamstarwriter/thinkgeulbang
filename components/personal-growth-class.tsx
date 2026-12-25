@@ -1,10 +1,12 @@
+import { ProgramAction } from "./program-action";
+import { DetailHeroImage } from "@/components/detail-hero-image";
+import { ProgramHighlights } from "@/components/writing-program";
 import { ProgramReviewList } from "@/components/review-page";
 import Image from "next/image";
-import Link from "next/link";
 import { Check } from "lucide-react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import heroPhoto from "../public/images/hero.png";
+import heroPhoto from "../public/images/free-book-writing-august-gallery.webp";
 import "./book-writing-class.css";
 import "./free-book-writing-class.css";
 import "./personal-growth-class.css";
@@ -44,18 +46,12 @@ export function PersonalGrowthClass() {
           <p className="writing-class-subtitle">생각글방 자기계발 강의</p>
           <p>읽고, 쓰고, 생각하며 나를 알아가는 시간.</p>
           <p>내 안의 가능성을 발견하고 원하는 삶을 구체적으로 그려 보세요.</p>
-          <div className="writing-class-actions"><Link className="pill filled" href="/contact">자기계발 강의 문의하기</Link></div>
+          <div className="writing-class-actions"><ProgramAction id="self-development" primary={true} /></div>
         </div>
-        <Image src={heroPhoto} alt="책상 위의 노트에 생각을 기록하는 모습" sizes="(max-width: 720px) 88vw, 40vw" preload />
+        <DetailHeroImage src={heroPhoto} alt="생각글방 온라인 수업 예시, 책쓰기 특강 줌 화면" />
       </section>
 
-      <div className="writing-class-highlights">
-        <dl className="wrap" aria-label="자기계발 강의 핵심 키워드">
-          <div><dt>나를 알아가는 시간</dt><dd>자기 발견</dd></div>
-          <div><dt>원하는 삶의 시각화</dt><dd>꿈과 목표</dd></div>
-          <div><dt>내 안의 가능성 발견</dt><dd>창조적 성장</dd></div>
-        </dl>
-      </div>
+      <ProgramHighlights label="자기계발 강의 핵심 키워드" items={[["나를 알아가는 시간", "자기 발견"], ["원하는 삶의 시각화", "꿈과 목표"], ["내 안의 가능성 발견", "창조적 성장"]]} />
 
       <section className="wrap writing-class-section">
         <p className="eyebrow">PROGRAM 01</p>
@@ -105,7 +101,7 @@ export function PersonalGrowthClass() {
             <h2>나를 위한 시간을 선물하세요.</h2>
             <p>생각글방과 함께 나를 발견하고 성장하는 시간을 시작해 보세요.</p>
           </div>
-          <Link className="pill" href="/contact">강의 및 프로그램 문의하기</Link>
+          <ProgramAction id="self-development" primary={false} />
         </section>
       </div>
     <ProgramReviewList path="/growth/self-development" />

@@ -1,8 +1,10 @@
-import Image, { type StaticImageData } from "next/image";
+import { DetailHeroImage } from "@/components/detail-hero-image";
+import type { StaticImageData } from "next/image";
 import { BookOpen, Check, PenLine, Users, type LucideIcon } from "lucide-react";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { WritingClassFaq } from "@/components/writing-class-faq";
 import "./writing-program.css";
+import "./program-highlights.css";
 
 type Card = {title: string; text: string; icon?: LucideIcon};
 type Review = {title: string; quote: string; source: string};
@@ -20,14 +22,21 @@ export function ProgramHero({eyebrow, title, subtitle, image, alt, action, child
       {children}
       <div className="writing-class-actions">{action}</div>
     </div>
-    <Image src={image} alt={alt} style={{"--program-photo-ratio": image.width / image.height} as CSSProperties} sizes="(max-width: 720px) 92vw, 42vw" preload />
+    <DetailHeroImage src={image} alt={alt} />
   </section>;
 }
 
-export function ProgramHighlights({label, items}: {label: string; items: readonly (readonly [string, string])[]}) {
-  return <div className="writing-class-highlights"><dl className="wrap" aria-label={label}>
-    {items.map(([description, value]) => <div key={description}><dt>{description}</dt><dd>{value}</dd></div>)}
-  </dl></div>;
+export function ProgramHighlights({label, items, heading}: {
+  label: string;
+  items: readonly (readonly [description: string, value: string])[];
+  heading?: string;
+}) {
+  return <div className="writing-class-highlights">
+    {heading && <h2 className="wrap highlights-heading">{heading}</h2>}
+    <dl className="wrap" aria-label={label} data-count={items.length}>
+      {items.map(([description, value]) => <div key={value + description}><dt>{value}</dt><dd>{description}</dd></div>)}
+    </dl>
+  </div>;
 }
 
 export function ProgramCards({items, prefix, process = false}: {items: readonly Card[]; prefix: string; process?: boolean}) {

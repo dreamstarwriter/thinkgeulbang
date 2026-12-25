@@ -1,5 +1,4 @@
 .free-writing-class .writing-class-hero { padding-block: clamp(1rem, 1.8vw, 1.6rem); }
-.free-writing-class .writing-class-hero > img { width: 88%; justify-self: center; }
 .free-writing-class .writing-class-section { padding-block: clamp(.85rem, 1.8vw, 1.5rem); }
 .free-writing-topics { display: grid; gap: .65rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .free-writing-topics > li { background: #fffdf9; border: 1px solid var(--line); border-radius: 5px; padding: .65rem .8rem; }
@@ -27,8 +26,10 @@
   .free-writing-topics { grid-template-columns: minmax(0, 1fr); }
 }
 
-.free-writing-class.brunch-program .writing-class-hero > img { aspect-ratio: 1446 / 831; object-fit: cover; }
 .brunch-program .free-writing-topics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 720px) {
   .brunch-program .free-writing-topics { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+.brunch-program .detail-hero-media > img { object-fit: cover; }

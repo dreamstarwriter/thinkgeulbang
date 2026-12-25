@@ -1,3 +1,6 @@
+import { ProgramAction } from "./program-action";
+import { DetailHeroImage } from "@/components/detail-hero-image";
+import { ProgramHighlights } from "@/components/writing-program";
 import { ProgramReviewList } from "@/components/review-page";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,18 +14,7 @@ import "./book-writing-class.css";
 import "./free-book-writing-class.css";
 import "./ebook-class.css";
 
-const enrollment = "#ebook-enrollment";
-const applyLabel = "전자책 출간 과정 신청하기";
 const exampleGroups = ebookExampleGroups.filter(group => group.books.length > 0);
-
-function EbookApply({ secondary = false, inEnrollment = false }: { secondary?: boolean; inEnrollment?: boolean }) {
-  if (ebookClassTerms.applicationUrl) {
-    return <a className={secondary ? "pill" : "pill filled"} href={ebookClassTerms.applicationUrl}
-      target="_blank" rel="noopener noreferrer">{applyLabel}<span className="sr-only"> (새 탭)</span></a>;
-  }
-  if (inEnrollment) return <button type="button" className="pill" disabled>{applyLabel}</button>;
-  return <a className={secondary ? "pill" : "pill filled"} href={enrollment}>{applyLabel}</a>;
-}
 
 export function EbookClass() {
   const information = [
@@ -43,18 +35,12 @@ export function EbookClass() {
           <p className="writing-class-subtitle">생각글방 전자책 e-클래스</p>
           <p>무엇을 써야 할지 고민하는 순간부터 기획, 집필, 편집, 디자인, 출간까지.</p>
           <p>AI를 활용하여 나만의 첫 전자책을 완성해 보세요.</p>
-          <div className="writing-class-actions"><EbookApply /></div>
+          <div className="writing-class-actions"><ProgramAction id="ebook" /></div>
         </div>
-        <Image src={readerPhoto} alt="책상 위 전자책 리더기" sizes="(max-width: 720px) 88vw, 40vw" preload />
+        <DetailHeroImage src={readerPhoto} alt="책상 위 전자책 리더기" />
       </section>
 
-      <div className="writing-class-highlights">
-        <dl className="wrap" aria-label="전자책 e-클래스 핵심 특징">
-          <div><dt>전자책 완성 과정</dt><dd>4주</dd></div>
-          <div><dt>기획부터 집필까지</dt><dd>AI 활용</dd></div>
-          <div><dt>편집 및 등록 안내</dt><dd>전자책 출간</dd></div>
-        </dl>
-      </div>
+      <ProgramHighlights label="전자책 e-클래스 핵심 특징" items={[["전자책 완성 과정", "4주"], ["기획부터 집필까지", "AI 활용"], ["편집 및 등록 안내", "전자책 출간"]]} />
 
       <section className="wrap writing-class-section">
         <h2>이런 분들과 함께하고 싶습니다.</h2>
@@ -136,8 +122,8 @@ export function EbookClass() {
           <dl className="free-writing-information ebook-information">
             {information.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
           </dl>
-          <div className="writing-class-actions"><EbookApply inEnrollment /></div>
-          {!ebookClassTerms.applicationUrl && <p className="ebook-note">신청 준비 중 · 신청 링크는 모집 공지에서 안내합니다.</p>}
+          <div className="writing-class-actions"><ProgramAction id="ebook" /></div>
+
         </section>
         <section className="writing-class-faq-panel">
           <h2>자주 묻는 질문</h2>
@@ -155,7 +141,7 @@ export function EbookClass() {
             <h2>당신의 경험은 누군가에게 필요한 지식입니다.</h2>
             <p>생각글방과 함께 나만의 첫 전자책을 시작해 보세요.</p>
           </div>
-          <EbookApply secondary />
+          <ProgramAction id="ebook" primary={false} />
         </section>
       </div>
     <ProgramReviewList path="/writing/ebook" />

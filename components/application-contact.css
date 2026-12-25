@@ -1,0 +1,113 @@
+.application-body { padding-block: var(--detail-padding); }
+.application-groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.application-contact :is(.application-group, .application-help, .application-invitation) {
+  background: white;
+  padding: clamp(18px, 2vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: var(--detail-radius);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.application-contact h2, .application-contact .pill, .application-channels {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+}
+.application-contact h2 { margin-bottom: .8rem; color: var(--green); }
+.application-contact svg { flex-shrink: 0; }
+.application-group li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .65rem;
+  padding-block: .7rem;
+  border-top: 1px solid var(--line);
+}
+.application-group li:last-child { padding-bottom: 0; }
+.application-name { font-weight: 650; line-height: 1.45; }
+.application-contact .pill { min-height: 44px; justify-content: center; width: fit-content; }
+.application-group .pill { width: 112px; padding-inline: .4rem; }
+.registration-closed { color: #535d56; background: var(--beige); border-color: var(--line); cursor: default; }
+.application-contact .application-invitation {
+  background: var(--beige);
+  margin-top: clamp(18px, 2vw, 28px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+.application-invitation ul { list-style: disc; padding-inline-start: 1.25rem; }
+.application-invitation li::marker { color: var(--green); }
+.application-invitation .pill, .application-channels { margin-top: 1rem; }
+.application-channels { flex-wrap: wrap; }
+@media (min-width: 821px) {
+  .application-body:has(.application-groups) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 26px);
+  }
+  .application-groups { display: contents; }
+  .application-group[data-category="1"] { grid-row: span 2; }
+  .application-groups + .application-invitation { grid-column: 1 / -1; margin-top: 0; }
+}
+.application-body > .application-invitation:first-child { margin-top: 0; }
+.application-help { margin-top: 1.25rem; }
+@media (max-width: 820px) {
+  .application-contact .application-invitation { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .application-group .pill { width: 96px; }
+  .application-group li { gap: .45rem; }
+  .application-name { font-size: .94rem; }
+}
+
+.application-contact .recruitment-state {
+  display: block;
+  margin-top: .18rem;
+  color: #51675e;
+  font-size: .875rem;
+  line-height: 1.45;
+}
+.application-contact .application-group .pill {
+  width: 8.25rem;
+  white-space: nowrap;
+}
+.application-contact .institution-inquiry {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.35rem 2rem;
+}
+.institution-inquiry :is(h2, .institution-support) { grid-column: 1 / -1; }
+.application-contact .institution-inquiry h2 { margin: 0; }
+.institution-inquiry h3 { color: var(--green); margin-bottom: .45rem; }
+.institution-details p { text-wrap: balance; }
+.institution-details ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: .22rem .8rem;
+  margin-bottom: 1.1rem;
+}
+.institution-request ol, .institution-request li, .institution-actions, .institution-support, .institution-support a {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.institution-request ol, .institution-actions, .institution-support { flex-wrap: wrap; list-style: none; padding: 0; }
+.institution-request li span { color: var(--green); }
+.institution-actions { margin-top: 1.25rem; }
+.application-contact .institution-actions .pill { margin: 0; }
+.institution-actions button:disabled { background: #d5ded6; color: #355447; border-color: transparent; cursor: default; }
+.institution-request #form-pending, .institution-support { color: #40574d; font-size: .9rem; }
+.institution-request #form-pending { margin-top: .65rem; }
+.institution-support { border-top: 1px solid var(--line); padding-top: .65rem; column-gap: 1.5rem; }
+.institution-support a { min-height: 44px; font-weight: 650; color: var(--green); }
+@media (max-width: 820px) {
+  .application-contact .institution-inquiry { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .application-contact .application-group .pill { width: 7.35rem; font-size: 14px; }
+  .institution-request ol { gap: .28rem; font-size: .91rem; }
+  .institution-request li { gap: .28rem; }
+  .application-contact .institution-actions .pill { flex: 1 1 100%; width: 100%; }
+  .institution-support { display: grid; }
+}

@@ -1,8 +1,3 @@
-.personal-growth-class .writing-class-hero > img {
-  aspect-ratio: 1446 / 831;
-  object-fit: cover;
-  object-position: right center;
-}
 .growth-program-intro p + p { margin-top: .32rem; }
 .growth-list-title { margin-block: .75rem .45rem; }
 .free-writing-topics.growth-books { grid-template-columns: repeat(3, minmax(0, 1fr)); }

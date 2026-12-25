@@ -1,25 +1,21 @@
+import { ProgramAction } from "./program-action";
+import { DetailHeroImage } from "@/components/detail-hero-image";
+import { ProgramHighlights } from "@/components/writing-program";
 import { ProgramReviewList } from "@/components/review-page";
-import Image from "next/image";
 import { Check } from "lucide-react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { WritingClassFaq } from "@/components/writing-class-faq";
-import { journeyApplicationUrl, journeyAudience, journeyFaq, journeyInformation, journeyWeeks } from "@/content/writing-journey";
+import { journeyAudience, journeyFaq, journeyInformation, journeyWeeks } from "@/content/writing-journey";
 import writingPhoto from "../public/images/hero.png";
 import "./book-writing-class.css";
 import "./free-book-writing-class.css";
 import "./writing-journey.css";
 
-function JourneyApply({ full = false, primary = true }: { full?: boolean; primary?: boolean }) {
-  return <a className={primary ? "pill filled" : "pill"} href={journeyApplicationUrl ?? "#writing-journey-enrollment"}>
-    {full ? "쓰다 보면 작가 신청하기" : "쓰보작 신청하기"}
-  </a>;
-}
-
 export function WritingJourney() {
   return <>
     <Header />
-    <main id="main" className="writing-class free-writing-class">
+    <main id="main" className="writing-class free-writing-class writing-journey">
       <section className="wrap writing-class-hero">
         <div>
           <p className="eyebrow">21-DAY WRITING PROGRAM</p>
@@ -27,18 +23,12 @@ export function WritingJourney() {
           <p className="writing-class-subtitle">생각글방 온라인 글쓰기 프로그램</p>
           <p>글을 쓰고 싶지만 자꾸 미루고 있나요?</p>
           <p>하루 한 편, 21일 동안 함께 글을 쓰며 나만의 글쓰기 습관을 만들어 보세요.</p>
-          <div className="writing-class-actions"><JourneyApply full /></div>
+          <div className="writing-class-actions"><ProgramAction id="journey" label="쓰다 보면 작가 신청하기" /></div>
         </div>
-        <Image src={writingPhoto} alt="책상에서 노트에 글을 쓰는 모습" sizes="(max-width: 720px) 90vw, 40vw" preload />
+        <DetailHeroImage src={writingPhoto} alt="책상에서 노트에 글을 쓰는 모습" />
       </section>
 
-      <div className="writing-class-highlights">
-        <dl className="wrap" aria-label="쓰다 보면 작가 핵심 특징">
-          <div><dt>3주 글쓰기</dt><dd>21일</dd></div>
-          <div><dt>매일 글쓰기 실천</dt><dd>하루 한 편</dd></div>
-          <div><dt>함께 쓰는 글쓰기</dt><dd>온라인</dd></div>
-        </dl>
-      </div>
+      <ProgramHighlights label="쓰다 보면 작가 핵심 특징" items={[["3주 글쓰기", "21일"], ["매일 글쓰기 실천", "하루 한 편"], ["함께 쓰는 글쓰기", "온라인"]]} />
 
       <section className="wrap writing-class-section">
         <p className="eyebrow">ABOUT THE PROGRAM</p>
@@ -78,9 +68,9 @@ export function WritingJourney() {
             {journeyInformation.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
           </dl>
           <div className="writing-class-actions">
-            {journeyApplicationUrl ? <JourneyApply /> : <button type="button" className="pill" disabled>쓰보작 신청하기</button>}
+            <ProgramAction id="journey" />
           </div>
-          {!journeyApplicationUrl && <p className="journey-application-note">신청 링크는 추후 안내합니다.</p>}
+
         </section>
         <WritingClassFaq items={journeyFaq} />
       </div>
@@ -91,7 +81,7 @@ export function WritingJourney() {
             <h2>쓰는 사람이 되고 싶다면, 오늘부터.</h2>
             <p>생각글방과 함께 21일 글쓰기 여정을 시작하세요.</p>
           </div>
-          <JourneyApply primary={false} />
+          <ProgramAction id="journey" primary={false} />
         </section>
       </div>
     <ProgramReviewList path="/writing/21-day" />

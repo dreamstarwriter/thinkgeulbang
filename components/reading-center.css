@@ -1,0 +1,41 @@
+#main.reading-center .writing-class-hero h1 {
+  font-size: clamp(2.55rem, 3.6vw, 3.65rem);
+  white-space: normal;
+  word-break: keep-all;
+}
+
+
+.reading-philosophy, .reading-two-columns {
+  display: grid;
+  gap: clamp(12px, 1.7vw, 24px);
+}
+.reading-philosophy { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.reading-philosophy li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem .7rem;
+  padding: .75rem .25rem;
+  border-radius: 12px;
+  background: var(--program-mid);
+}
+.reading-two-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.reading-card { padding: clamp(24px, 2.25vw, 32px); border-radius: 20px; background: var(--program-mint); }
+.reading-center :is(.reading-card, .reading-books, .reading-subjects, .reading-classroom) { margin-bottom: .9rem; }
+.reading-card .pill { margin-top: .9rem; }
+.reading-director { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(20px, 4vw, 56px); }
+.reading-director img { width: clamp(140px, 17vw, 240px); height: auto; border-radius: 20px; }
+.reading-books { margin-top: .65rem; }
+.reading-subjects { display: flex; flex-wrap: wrap; gap: .5rem; }
+.reading-subjects li { padding: .5rem 1rem; border-radius: 999px; background: var(--paper); color: var(--program-green); }
+.reading-classroom img { width: min(100%, 760px); height: auto; border-radius: 20px; }
+.reading-classroom figcaption { margin-top: .35rem; font-size: .9rem; }
+.reading-center .review-library { margin-block: 1.1rem; }
+#reading-classes { scroll-margin-top: 6rem; }
+
+@media (max-width: 720px) {
+  .reading-two-columns { grid-template-columns: minmax(0, 1fr); }
+  .reading-philosophy { gap: .4rem; }
+  .reading-philosophy li { flex-direction: column; font-size: .95rem; }
+}

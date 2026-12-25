@@ -7,10 +7,12 @@ import "./reviews.css";
 
 const pageSize = 6;
 
-export function ReviewCards({items, programs, filter = false}: {
+export function ReviewCards({items, programs, filter = false, compare = false, emptyMessage = "아직 등록된 공개 후기가 없습니다."}: {
   items: readonly PublicReview[];
   programs: readonly (readonly [string, string])[];
   filter?: boolean;
+  compare?: boolean;
+  emptyMessage?: string;
 }) {
   const [program,setProgram] = useState("");
   const [query,setQuery] = useState("");
@@ -30,12 +32,13 @@ export function ReviewCards({items, programs, filter = false}: {
       </select></label>
       <label>후기 검색<input type="search" value={query} onChange={event=>{setQuery(event.target.value);setCount(pageSize)}} placeholder="제목이나 본문 검색" /></label>
     </div>}
-    {visible.length === 0 ? <p className="review-empty" role="status">{items.length ? "조건에 맞는 후기가 없습니다." : "아직 등록된 공개 후기가 없습니다."}</p> :
-      <ul className="review-cards">{visible.slice(0,count).map(item=><li key={item.id}>
+    {visible.length === 0 ? <p className="review-empty" role="status">{items.length ? "조건에 맞는 후기가 없습니다." : emptyMessage}</p> :
+      <ul className={compare ? "review-cards review-comparison" : "review-cards"}>{visible.slice(0,count).map(item=><li key={item.id}>
         <p className="review-label">{labels.get(item.program)}{item.cohort ? " · "+item.cohort : ""}</p>
         <h3>{item.title}</h3>
-        {"images" in item && item.images?.map(image => <button key={image.src} type="button" className="review-photo"
+        {"images" in item && item.images?.map((image, index) => <button key={compare ? index : image.src} type="button" className="review-photo"
           onClick={()=>{setPhoto(image);dialog.current?.showModal()}} aria-label={image.alt+" 확대"}>
+          {compare && <span>{index === 0 ? "지도 전" : "지도 후"}</span>}
           <Image {...image} unoptimized={image.src.startsWith("https://")} sizes="(max-width: 720px) 90vw, 30vw" />
         </button>)}
         {item.body && (item.body.length > 110 ? <details className="review-more"><summary>{item.body.slice(0,105)}… 더 보기</summary><p>{item.body}</p></details> : <p className="review-body">{item.body}</p>)}

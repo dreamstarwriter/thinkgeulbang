@@ -54,16 +54,7 @@
   gap: clamp(16px, 4vw, 56px);
   padding-block: var(--design-section);
 }
-#main:where(.book-class-standard) .writing-class-hero > img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-  background: var(--design-beige);
-  border-radius: var(--design-radius);
-}
 #main:where(.book-class-standard) .writing-class-hero > div { min-width: 0; }
-#main:where(.book-class-standard) .writing-class-highlights { background: var(--design-beige); }
 #main:where(.book-class-standard) .writing-class-section {
   padding-block: var(--design-section);
 }
@@ -82,7 +73,6 @@
 
 @media (max-width: 720px) {
   #main:where(.book-class-standard) .writing-class-hero { grid-template-columns: minmax(0, 1fr); }
-  #main:where(.book-class-standard) .writing-class-hero > img { max-height: 280px; }
 }
 
 .book-class-standard .writing-class-subtitle:empty { display: none; }
@@ -135,6 +125,6 @@
   #main.book-class-standard.book-writing-class .writing-class-hero { padding-block: 32px; }
 }
 
-.book-class-standard:is(.book-writing-class, .free-book-writing-class) .writing-class-highlights {
-  border-bottom: 1px solid var(--line);
+.book-class-standard > .writing-class-highlights + section {
+  background: var(--paper);
 }

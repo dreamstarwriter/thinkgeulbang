@@ -1,41 +1,34 @@
+import { DetailHeroImage } from "@/components/detail-hero-image";
 import Image from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { BookTabs, LectureGallery } from "@/components/about-interactive";
-import { aboutNavigation, activities, authorCareer, authorDirectorships, educationAreas, featuredLectures, lectures, lectureTopics, qualifications } from "@/content/about";
+import { activities, authorCareer, authorDirectorships, educationAreas, featuredLectures, lectures, lectureTopics, qualifications } from "@/content/about";
 import { activityStats } from "@/content/activity-stats";
-import { BookOpen, Lightbulb, Pencil, Users } from "lucide-react";
+import { ProgramHighlights } from "@/components/writing-program";
 import "./about.css";
-
-const instituteValues = [
-  { title: "깊이 읽기", description: "세상을 이해하는 힘", icon: BookOpen },
-  { title: "깊이 생각하기", description: "질문하고 탐구하는 힘", icon: Lightbulb },
-  { title: "나만의 글쓰기", description: "자신의 언어로 표현하는 힘", icon: Pencil },
-  { title: "함께 성장하기", description: "가능성을 넓혀 가는 힘", icon: Users },
-];
 
 function Institute() {
   return <div className="institute">
     <section className="institute-lead">
-      <p className="eyebrow">ABOUT THINKGEULBANG</p>
-      <h1>생각을 글로 쓰다, 글로 삶을 바꾸다.</h1>
-      <p className="institute-tagline">읽는 힘, 생각하는 힘, 쓰는 힘.</p>
-      <div className="institute-copy">
-        <p>생각글방은 읽고 쓰는 힘으로 삶의 가능성을 넓혀 가는 교육 공간입니다.</p>
-        <p>책을 읽으며 세상을 이해하고, 질문을 통해 생각을 확장하며, 글쓰기를 통해 자신만의 언어를 발견합니다.</p>
-        <p>아이들에게는 스스로 읽고 생각하고 표현하는 힘을, 어른들에게는 자신의 경험을 기록하고 새로운 가능성을 발견하는 힘을 길러 줍니다.</p>
-        <p>한 문장의 기록이 한 권의 책이 되고, 작은 배움이 삶의 변화로 이어질 수 있도록 생각글방이 함께합니다.</p>
+      <div>
+        <p className="eyebrow">ABOUT THINKGEULBANG</p>
+        <h1>생각을 글로 쓰다, 글로 삶을 바꾸다.</h1>
+        <p className="institute-tagline">읽는 힘, 생각하는 힘, 쓰는 힘.</p>
+        <div className="institute-copy">
+          <p>생각글방은 읽고 쓰는 힘으로 삶의 가능성을 넓혀 가는 교육 공간입니다.</p>
+          <p>아이들에게는 생각하고 표현하는 힘을, 어른들에게는 경험을 기록하고 성장하는 힘을 길러 줍니다.</p>
+        </div>
       </div>
+      <DetailHeroImage src="/images/about/library-talk.jpg" alt="도서관에서 강의하는 이현경 작가" />
     </section>
-    <section className="institute-section">
-      <p className="eyebrow">OUR PHILOSOPHY</p>
-      <h2>생각글방이 추구하는 가치</h2>
-      <ul className="institute-values">{instituteValues.map(({title, description, icon: Icon}) => <li key={title}>
-        <Icon size={28} strokeWidth={1.5} aria-hidden="true" />
-        <h3>{title}</h3><p>{description}</p>
-      </li>)}</ul>
-    </section>
+    <ProgramHighlights label="생각글방 핵심 키워드" items={[
+      ["세상을 이해하는 힘", "깊이 읽기"],
+      ["질문하고 탐구하는 힘", "깊이 생각하기"],
+      ["자신의 언어로 표현", "나만의 글쓰기"],
+      ["가능성을 넓히는 힘", "함께 성장하기"],
+    ]} />
     <section className="institute-section">
       <p className="eyebrow">OUR PROGRAMS</p>
       <h2>생각글방과 함께하는 배움</h2>
@@ -65,8 +58,6 @@ function Institute() {
 function Author() {
   return <>
     <div className="about-portrait-row">
-      <Image src="/images/about/lee-hyunkyung.jpg" alt="이현경 작가 프로필" width={216} height={270}
-        sizes="(max-width: 620px) 144px, 216px" preload />
       <div className="about-lead">
         <p className="eyebrow">FOUNDER &amp; WRITER</p>
         <h1>이현경 작가</h1>
@@ -75,6 +66,8 @@ function Author() {
         <h2>읽고 쓰며 성장하는 삶을 함께 만들어 갑니다.</h2>
         <p>교육 콘텐츠 기획 경험과 독서교육 경험을 바탕으로 아이들에게는 읽고 생각하고 표현하는 힘을, 성인에게는 자신의 경험을 글과 책으로 완성하는 힘을 길러 주고 있습니다.</p>
       </div>
+      <Image src="/images/about/lee-hyunkyung.jpg" alt="이현경 작가 프로필" width={216} height={270}
+        sizes="(max-width: 620px) 144px, 216px" preload />
     </div>
     <section className="about-section">
       <h2>활동 실적 <small>2027년 기준</small></h2>
@@ -142,12 +135,6 @@ export function AboutDetail({ path }: { path: string }) {
   return <>
     <Header />
     <main id="main" className="about-pages">
-      <div className="about-nav-band">
-        <nav className="wrap about-nav" aria-label="생각글방 하위 메뉴">
-          {aboutNavigation.map(({href, label}) => <Link key={href} href={href}
-            aria-current={href === path ? "page" : undefined}>{label}</Link>)}
-        </nav>
-      </div>
       <div className="wrap about-content">
         <Page />
         {path !== "/about" && <div className="about-actions">

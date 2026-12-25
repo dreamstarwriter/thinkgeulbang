@@ -101,3 +101,15 @@
   .author-profile .has-portrait .author-title, .author-profile .has-portrait .author-description { grid-column: 1 / -1; }
   .author-profile .author-portrait { grid-row: 2; width: 90px; height: 108px; }
 }
+
+/* Extend the hit area without shifting the home page layout. */
+@media (max-width: 880px) {
+  .home-page main .pill { position: relative; }
+  .home-page main .pill::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block: min(0px, 50% - 23px);
+    border-radius: inherit;
+  }
+}

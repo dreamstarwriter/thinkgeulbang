@@ -1,0 +1,33 @@
+.middle-four {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.7vw, 24px);
+}
+.middle-reading .reading-card { margin: 0; }
+.middle-reading .reading-card h3 { font-size: 1.15rem; }
+.middle-note { margin-top: .9rem; }
+.middle-skills > div {
+  border-radius: 12px;
+  background: var(--program-mid);
+  padding: 1rem;
+}
+.middle-skills dt { font-weight: 800; }
+.middle-books img {
+  width: 100%;
+  height: clamp(120px, 16vw, 220px);
+  object-fit: contain;
+  margin-bottom: .65rem;
+}
+.middle-examples { margin-bottom: 1rem; }
+.middle-examples img {
+  width: 100%;
+  height: clamp(240px, 30vw, 420px);
+  object-fit: contain;
+  border-radius: 12px;
+  background: var(--paper);
+}
+.middle-examples figcaption { font-size: .9rem; margin-top: .4rem; }
+.middle-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+@media (max-width: 900px) {
+  .middle-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

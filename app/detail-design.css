@@ -1,0 +1,197 @@
+/* The home page owns its own typography and layout. */
+#main:not(.home-page *) {
+  --detail-width: 1440px;
+  --detail-gutter: clamp(16px, 3vw, 42px);
+  --detail-padding: clamp(28px, 4vw, 32px);
+  --detail-gap: clamp(16px, 4vw, 56px);
+  --detail-title: 28px;
+  --detail-label: 12px;
+  --detail-emphasis: 18px;
+  --detail-body: 17px;
+  --detail-heading: 24px;
+  --detail-card-heading: 18px;
+  --detail-button: 14px;
+  --detail-radius: 14px;
+  --detail-card-space: clamp(18px, 1.5vw, 22px);
+}
+@media (min-width: 721px) {
+  #main:not(.home-page *) {
+    --detail-body: 18px;
+    --detail-heading: 28px;
+    --detail-card-heading: 20px;
+    --detail-button: 15px;
+  }
+}
+@media (min-width: 1024px) {
+  #main:not(.home-page *) { --detail-title: 48px; }
+}
+
+#main[id]:not(.home-page *) :where(.wrap),
+#main[id]:not(.home-page *).wrap {
+  width: min(var(--detail-width), calc(100% - 2 * var(--detail-gutter)));
+  max-width: none;
+  margin-inline: auto;
+}
+#main[id]:not(.home-page *) h1,
+#main[id]:not(.home-page *) :is(.writing-class-hero, .family-hero, .about-portrait-row, .institute-lead) h1 {
+  font: 800 var(--detail-title)/1.2 var(--serif);
+  letter-spacing: -.045em;
+  margin: .32rem 0 .65rem;
+  text-align: left;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  max-width: 100%;
+}
+#main[id]:not(.home-page *) :is(h2, h3) {
+  font: 800 var(--detail-heading)/1.3 var(--sans);
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+#main[id]:not(.home-page *) h3 {
+  font-size: var(--detail-card-heading);
+  font-weight: 750;
+  line-height: 1.35;
+}
+#main[id]:not(.home-page *) .pill {
+  font-family: var(--sans);
+  font-size: var(--detail-button);
+  font-weight: 750;
+  min-height: 44px;
+}
+
+#main[id]:not(.home-page *) :is(.writing-class-hero, .family-hero, .inner-hero, .review-hero, .seasonal-intro, .about-content) {
+  padding-block: var(--detail-padding);
+  font: 400 var(--detail-body)/1.7 var(--sans);
+  text-align: left;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#main[id]:not(.home-page *) :is(.writing-class-hero, .family-hero, .inner-hero, .review-hero, .seasonal-intro, .institute-lead, .about-portrait-row) .eyebrow {
+  font: 700 var(--detail-label)/1.4 var(--sans);
+  letter-spacing: .17em;
+  margin: 0 0 .35rem;
+}
+#main[id]:not(.home-page *) :is(.writing-class-subtitle, .institute-tagline, .family-lead),
+#main[id]:not(.home-page *) :is(.inner-hero, .review-hero) h1 + strong,
+#main[id]:not(.home-page *) .review-hero h1 + p > strong,
+#main[id]:not(.home-page *) .about-portrait-row h2 {
+  font: 750 var(--detail-emphasis)/1.5 var(--sans);
+  letter-spacing: normal;
+  margin-bottom: .45rem;
+}
+#main[id]:not(.home-page *) :is(.writing-class-hero, .family-hero, .inner-hero, .review-hero, .seasonal-intro) p + p {
+  margin-top: .32rem;
+}
+#main[id]:not(.home-page *) .writing-class-actions,
+#main[id]:not(.home-page *) .family-hero .pill {
+  margin-top: .8rem;
+}
+/* A shared frame standardizes only the main photo of a detail hero. */
+#main[id]:not(.home-page *) :is(.writing-class-hero, .family-hero, .institute-lead):has(> .detail-hero-media) {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  gap: var(--detail-gap);
+  min-height: 0;
+}
+.detail-hero-media {
+  display: block;
+  position: relative;
+  width: min(100%, 384px);
+  aspect-ratio: 16 / 9;
+  justify-self: center;
+  overflow: hidden;
+  border-radius: var(--detail-radius);
+  background: var(--beige);
+}
+.detail-hero-media > img { object-fit: contain; }
+@media (max-width: 720px) {
+  #main[id]:not(.home-page *) :is(.writing-class-hero, .family-hero, .institute-lead):has(> .detail-hero-media) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+#main[id]:not(.home-page *) .about-portrait-row { gap: var(--detail-gap); }
+#main[id]:not(.home-page *) .about-portrait-row > img {
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: var(--detail-radius);
+}
+@media (max-width: 720px) {
+  #main[id]:not(.home-page *) .about-portrait-row { gap: 12px; }
+}
+
+/* Legacy program introductions retain their text and use the same media frame. */
+#main .route-program > img {
+  width: min(100%, 384px);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--detail-radius);
+}
+#main .route-program { align-items: center; }
+#main .route-program > div { flex: 1 1 320px; min-width: 0; }
+
+/* Align the two brands with the content grid, leaving the landing header intact. */
+body:not(:has(.home-page)) .site-header .header-inner {
+  width: min(1440px, calc(100% - 2 * clamp(16px, 3vw, 42px)));
+}
+
+/* Existing content grids retain their column counts and background themes. */
+#main[id]:not(.home-page *) :is(
+  .institute-areas > :is(li, article),
+  .program-cards > :is(li, article),
+  .family-activities > :is(li, article),
+  .bookclub-activities > :is(li, article),
+  .free-writing-topics > :is(li, article),
+  .reading-two-columns > article,
+  .reading-registration-steps > :is(li, article),
+  .elementary-roadmap > :is(li, article),
+  .middle-four > :is(li, article),
+  .geulplus-activities > :is(li, article),
+  .seasonal-grid > :is(li, article),
+  .challenge-programs > :is(li, article)
+) {
+  border-radius: var(--detail-radius);
+  padding: var(--detail-card-space);
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#main[id]:not(.home-page *) :is(.institute-areas, .program-cards, .family-activities, .bookclub-activities, .free-writing-topics, .reading-two-columns, .reading-registration-steps, .elementary-roadmap, .middle-four, .geulplus-activities, .seasonal-grid, .challenge-programs) h3 {
+  font-size: var(--detail-card-heading);
+  line-height: 1.35;
+}
+#main .writing-class-highlights dd {
+  font-size: clamp(14px, 1.1vw, 15px);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+#main .writing-class-highlights dt { text-wrap: balance; }
+#main[id]:not(.home-page *) h1 + p { margin-block-start: 0; }
+#main[id]:not(.home-page *) :is(.writing-class-section, .program-section-band) {
+  padding-block: clamp(28px, 3.5vw, 48px);
+}
+#main[id]:not(.home-page *) :is(.writing-class-section, .program-section-band, .inner) :where(p:not([class]), td, th) {
+  font-size: max(1rem, var(--detail-body));
+  line-height: 1.7;
+}
+@media (max-width: 720px) {
+  #main[id]:not(.home-page *) :is(td, th) {
+    font-size: 15px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Keep captions readable while retaining the smaller English eyebrow. */
+@media (max-width: 880px) {
+  #main[id]:not(.home-page *) :is(.author-identity, .program-copy, .about-role, .about-lead, .about-category) p,
+  #main[id]:not(.home-page *) :is(p.blog-post-meta, p.review-label) {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+}

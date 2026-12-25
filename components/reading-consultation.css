@@ -1,0 +1,17 @@
+.reading-registration-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.7vw, 24px);
+}
+.reading-registration-steps > li { overflow-wrap: anywhere; }
+.reading-registration-steps h3 { margin-block: .2rem .4rem; }
+.reading-consultation-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.reading-consultation .reading-directions { margin: 0; }
+.reading-consultation .reading-directions-layout { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); }
+#reading-consultation-options { scroll-margin-top: 7rem; }
+@media (max-width: 720px) {
+  .reading-registration-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reading-registration-steps .reading-card { padding: 1rem; }
+  .reading-registration-steps > li:last-child { grid-column: 1 / -1; }
+  .reading-consultation .reading-directions-layout { grid-template-columns: minmax(0, 1fr); }
+}

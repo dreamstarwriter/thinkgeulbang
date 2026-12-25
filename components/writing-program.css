@@ -1,12 +1,3 @@
-#main.writing-program .writing-class-hero > img {
-  aspect-ratio: auto;
-  width: min(100%, calc(clamp(180px, 15vw, 240px) * var(--program-photo-ratio)));
-  max-width: 100%;
-  height: auto;
-  background: none;
-
-  object-fit: contain;
-}
 
 #main.writing-program :is(.writing-class-hero, .program-section-band, .writing-class-section) {
   font-size: 1.125rem;
@@ -60,7 +51,6 @@
 
 @media (max-width: 720px) {
   #main.writing-program :is(.writing-class-hero, .program-section-band, .writing-class-section) { font-size: 1.0625rem; }
-  #main.writing-program .writing-class-hero > img { width: 100%; max-height: none; }
   #main.writing-program .program-cards h3 { font-size: 1.375rem; }
   .writing-program :is(.program-cards, .program-audience .writing-class-checklist) {
     grid-template-columns: minmax(0, 1fr);

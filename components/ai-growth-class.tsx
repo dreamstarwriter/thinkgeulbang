@@ -1,10 +1,13 @@
+import { ProgramAction } from "./program-action";
+import { DetailHeroImage } from "@/components/detail-hero-image";
+import { ProgramHighlights } from "@/components/writing-program";
 import { ProgramReviewList } from "@/components/review-page";
 import Image from "next/image";
-import Link from "next/link";
 import { Check } from "lucide-react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { aiGrowthAudience, aiGrowthPrograms } from "@/content/growth-classes";
+import zoomPhoto from "../public/images/free-book-writing-may.webp";
 import laptopPhoto from "../public/images/brunch.png";
 import writingPhoto from "../public/images/hero.png";
 import blogPhoto from "../public/images/blog.png";
@@ -25,18 +28,12 @@ export function AiGrowthClass() {
           <p className="writing-class-subtitle">생각글방 AI 활용 클래스</p>
           <p>AI를 배우는 것에서 그치지 않고 내 일과 사업에 활용합니다.</p>
           <p>홈페이지 제작부터 콘텐츠 기획, 온라인 홍보까지 함께 시작해 보세요.</p>
-          <div className="writing-class-actions"><Link className="pill filled" href="/contact">AI 활용 클래스 문의하기</Link></div>
+          <div className="writing-class-actions"><ProgramAction id="ai" primary={true} /></div>
         </div>
-        <Image src={laptopPhoto} alt="책상 위의 노트북" sizes="(max-width: 720px) 88vw, 40vw" preload />
+        <DetailHeroImage src={zoomPhoto} alt="생각글방 온라인 수업 예시, 책쓰기 특강 줌 화면" />
       </section>
 
-      <div className="writing-class-highlights">
-        <dl className="wrap" aria-label="AI 활용 클래스 핵심 키워드">
-          <div><dt>내 업무에 적용하기</dt><dd>AI 실전 활용</dd></div>
-          <div><dt>기획부터 실행까지</dt><dd>콘텐츠 제작</dd></div>
-          <div><dt>1인 기업 경쟁력 강화</dt><dd>비즈니스 성장</dd></div>
-        </dl>
-      </div>
+      <ProgramHighlights label="AI 활용 클래스 핵심 키워드" items={[["내 업무에 적용하기", "AI 실전 활용"], ["기획부터 실행까지", "콘텐츠 제작"], ["1인 기업 경쟁력 강화", "비즈니스 성장"]]} />
 
       <section className="wrap writing-class-section">
         <p className="eyebrow">AI PROGRAMS</p>
@@ -72,7 +69,7 @@ export function AiGrowthClass() {
             <h2>AI를 나의 일과 성장에 연결하세요.</h2>
             <p>생각글방과 함께 AI 활용의 첫걸음을 시작하세요.</p>
           </div>
-          <Link className="pill" href="/contact">AI 활용 클래스 문의하기</Link>
+          <ProgramAction id="ai" primary={false} />
         </section>
       </div>
     <ProgramReviewList path="/growth/ai" />

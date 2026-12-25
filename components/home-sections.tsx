@@ -35,7 +35,7 @@ export function HeroSection() {
       <p className="hero-description"><strong>당신의 경험은 이미 한 권의 책입니다.</strong><br />{site.description}</p>
       <div className="actions">
         <Button href={regular} filled>책쓰기 정규과정 알아보기</Button>
-        <Button href={freeClass}>책쓰기 무료 특강 신청하기</Button>
+        <Button href={freeClass}>책쓰기 무료 특강 안내</Button>
       </div>
     </div>
     <p className="hero-motto">책 읽는 힘<br />생각하는 힘<br />쓰는 힘<br />더 넓은 세상으로</p>
@@ -240,8 +240,8 @@ export function ClosingSection() {
   return <section className="wrap closing">
     <div className="closing-banner"><Pencil aria-hidden />
       <div><h2>당신의 경험은 이미 한 권의 책입니다.</h2><p>지금, 나만의 글쓰기 여정을 시작하세요.</p></div>
-      <div className="actions"><Button href={regular}>책쓰기 정규과정 시작하기</Button>
-        <Button href={freeClass}>책쓰기 무료 특강 신청하기</Button></div>
+      <div className="actions"><Button href={regular}>책쓰기 정규과정 안내</Button>
+        <Button href={freeClass}>책쓰기 무료 특강 안내</Button></div>
     </div>
   </section>;
 }

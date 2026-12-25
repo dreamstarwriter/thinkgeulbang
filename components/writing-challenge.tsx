@@ -1,22 +1,18 @@
+import { ProgramAction } from "./program-action";
+import { DetailHeroImage } from "@/components/detail-hero-image";
+import { ProgramHighlights } from "@/components/writing-program";
 import { ProgramReviewList } from "@/components/review-page";
 import Image from "next/image";
 import { Check } from "lucide-react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { challengeAudience, challengeFaq, challengeInformation, challengePhotos, challenges, challengeSteps } from "@/content/writing-challenge";
-import writingPhoto from "../public/images/hero.png";
+import writingPhoto from "../public/images/challenge.png";
 import "./book-writing-class.css";
 import "./free-book-writing-class.css";
 import "./writing-challenge.css";
 
 const enrollment = "#writing-challenge-enrollment";
-
-function ChallengeApply({ days, url, inEnrollment = false }: {days: number; url?: string; inEnrollment?: boolean}) {
-  const label = `${days}일 챌린지 신청하기`;
-  if (url) return <a className="pill filled" href={url} target="_blank" rel="noopener noreferrer">{label}<span className="sr-only"> (새 탭)</span></a>;
-  if (inEnrollment) return <button type="button" className="pill" disabled>{label}</button>;
-  return <a className="pill" href={enrollment}>{label}</a>;
-}
 
 export function WritingChallenge() {
   return <>
@@ -29,18 +25,12 @@ export function WritingChallenge() {
           <p className="writing-class-subtitle">생각글방 글쓰기 챌린지</p>
           <p>잘 쓰는 것보다 꾸준히 쓰는 것부터 시작합니다.</p>
           <p>매일의 생각과 일상을 기록하며 글쓰기와 함께하는 삶을 만들어 보세요.</p>
-          <div className="writing-class-actions"><a className="pill filled" href="#challenge-programs">글쓰기 챌린지 신청하기</a></div>
+          <div className="writing-class-actions"><a className="pill filled" href="#challenge-programs">챌린지 모집 안내</a></div>
         </div>
-        <Image src={writingPhoto} alt="책상에 펼쳐 놓은 노트에 펜으로 글을 쓰는 모습" sizes="(max-width: 720px) 88vw, 40vw" preload />
+        <DetailHeroImage src={writingPhoto} alt="책상 위에 펼친 책과 머그잔" />
       </section>
 
-      <div className="writing-class-highlights">
-        <dl className="wrap" aria-label="글쓰기 챌린지 핵심 특징">
-          <div><dt>생각을 기록하는 시간</dt><dd>30일</dd></div>
-          <div><dt>글쓰기 습관 만들기</dt><dd>100일</dd></div>
-          <div><dt>서로 응원하는 글쓰기</dt><dd>함께</dd></div>
-        </dl>
-      </div>
+      <ProgramHighlights label="글쓰기 챌린지 핵심 특징" items={[["생각을 기록하는 시간", "30일"], ["글쓰기 습관 만들기", "100일"], ["서로 응원하는 글쓰기", "함께"]]} />
 
       <section className="wrap writing-class-section" id="challenge-programs">
         <p className="eyebrow">WRITING PROGRAMS</p>
@@ -55,7 +45,7 @@ export function WritingChallenge() {
             <ul className="challenge-features">
               {challenge.features.map(item => <li key={item}><Check size={16} aria-hidden="true" /><span>{item}</span></li>)}
             </ul>
-            <div className="writing-class-actions"><ChallengeApply days={challenge.days} url={challenge.applicationUrl} /></div>
+            <div className="writing-class-actions"><ProgramAction id={"challenge-" + challenge.days} label={challenge.days + "일 챌린지 신청하기"} /></div>
           </article>)}
         </div>
       </section>
@@ -98,9 +88,9 @@ export function WritingChallenge() {
             {challengeInformation.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
           </dl>
           <div className="writing-class-actions">
-            {challenges.map(({id, days, applicationUrl}) => <ChallengeApply key={id} days={days} url={applicationUrl} inEnrollment />)}
+            {challenges.map(({id, days}) => <ProgramAction key={id} id={"challenge-" + days} label={days + "일 챌린지 신청하기"} />)}
           </div>
-          {challenges.some(challenge => !challenge.applicationUrl) && <p className="challenge-review-note">신청 준비 중 · 일정과 신청 주소는 모집 공지에서 안내합니다.</p>}
+
         </section>
         <section className="writing-class-faq-panel">
           <h2>자주 묻는 질문</h2>
@@ -118,7 +108,7 @@ export function WritingChallenge() {
             <h2>일기가 쌓이면 기록이 되고, 기록이 쌓이면 글이 됩니다.</h2>
             <p>생각글방과 함께 오늘의 이야기를 기록해 보세요.</p>
           </div>
-          <a className="pill" href={enrollment}>글쓰기 챌린지 신청하기</a>
+          <a className="pill" href={enrollment}>챌린지 모집 안내</a>
         </section>
       </div>
     <ProgramReviewList path="/writing/challenge" />

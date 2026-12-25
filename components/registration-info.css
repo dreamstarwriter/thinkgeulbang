@@ -1,0 +1,11 @@
+.registration-info {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: inherit;
+  gap: .4rem .75rem;
+  max-width: 100%;
+}
+.registration-info small { font-size: .875rem; line-height: 1.45; font-weight: 600; color: inherit; }
+#main .pill[data-registration] { color: var(--green); background: var(--paper); border: 1px solid var(--green); }
+#main .pill.filled[data-registration], #main .pill[data-registration]:hover { color: white; background: var(--green); }

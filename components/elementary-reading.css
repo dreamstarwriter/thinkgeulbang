@@ -1,0 +1,35 @@
+.elementary-reading :is(.elementary-roadmap, .elementary-four) {
+  display: grid;
+  gap: clamp(12px, 1.7vw, 24px);
+}
+.elementary-roadmap { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.elementary-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.elementary-reading .reading-card { margin: 0; }
+.elementary-roadmap ul { margin-top: .5rem; padding-left: 1.2em; list-style: disc; }
+.elementary-reading .reading-philosophy li { padding: .75rem; text-align: center; }
+.elementary-reading .reading-philosophy span { font-weight: 800; }
+.elementary-materials img { width: 100%; height: clamp(120px, 16vw, 220px); object-fit: contain; margin-bottom: .65rem; }
+.elementary-links { display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center; }
+.elementary-links a:not(.pill) { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 720px) {
+  .elementary-roadmap { grid-template-columns: minmax(0, 1fr); }
+  .elementary-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.writing-program.elementary-reading .program-points > li:nth-child(2) {
+  background: var(--program-mint);
+  color: var(--program-green);
+}
+.writing-program.elementary-reading .program-points > li:nth-child(3) {
+  background: var(--program-green);
+  color: #fff;
+}
+.elementary-reading .reading-philosophy .elementary-vocabulary-step {
+  flex-direction: column;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .elementary-reading .reading-philosophy .elementary-vocabulary-step {
+    font-size: clamp(.75rem, 3.35vw, .95rem);
+  }
+}

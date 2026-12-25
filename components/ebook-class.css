@@ -30,3 +30,5 @@
 @media (max-width: 720px) {
   .ebook-ai, .ebook-benefits { grid-template-columns: minmax(0, 1fr); }
 }
+
+.ebook-class .detail-hero-media > img { object-fit: cover; object-position: right center; }

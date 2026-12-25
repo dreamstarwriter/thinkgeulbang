@@ -4,12 +4,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { admissions, sections, writingJourneyRoute } from "@/content/routes";
+import { applicationMenu, sectionForPath, sectionMenus, type Section } from "@/content/routes";
+import { readingCenterPath } from "@/content/reading-center";
 
 export function Brand({reading = false}: {reading?: boolean}) {
-  return <Link href={reading ? "/reading" : "/"} className="brand">
-    <Image src="/images/logo.png" width={38} height={29} alt="" />
-    <span><strong>생각글방 <b>{reading ? "독서논술" : "글쓰기연구소"}</b></strong><small>생각을 글로 쓰다</small></span>
+  if (reading) return <Link href={readingCenterPath} className="brand">
+    <Image src="/images/reading-center/brand-logo.png" width={1930} height={365}
+      sizes="212px" style={{width: 212, height: "auto"}} alt="생각글방 독서논술 · 생각을 글로 쓰다" />
+  </Link>;
+
+  return <Link href="/" className="brand writing-brand">
+    <Image src="/images/writing-brand-logo.png" width={2049} height={2048}
+      sizes="212px" alt="생각글방 글쓰기연구소 · 생각을 키우는 공간" />
   </Link>;
 }
 
@@ -18,6 +24,7 @@ export function Header({reading = false}: {reading?: boolean}) {
   const [mobile, setMobile] = useState(false);
   const [expanded, setExpanded] = useState("");
   const headerRef = useRef<HTMLElement>(null);
+  const section = sectionForPath(pathname);
 
   useEffect(() => {
     if (!expanded && !mobile) return;
@@ -31,15 +38,21 @@ export function Header({reading = false}: {reading?: boolean}) {
     return () => document.removeEventListener("pointerdown", closeOutside);
   }, [expanded, mobile]);
 
-  const navigation = reading
-    ? (sections.find(section => section.path === "/reading")?.children ?? []).map(item => ({...item, children: undefined}))
-    : [...sections.filter(section => section.path !== "/resources").map(section => {
-      if (section.path === "/writing") {
-        const paths = ["/writing/one-sentence", "/writing/challenge", "/writing/ebook", "/writing/brunch"];
-        return {...section, children: [writingJourneyRoute, ...(section.children ?? []).filter(child => paths.includes(child.path))]};
-      }
-      return section;
-    }), {path:"/contact", title:"신청·문의", children:admissions}];
+
+  const readingMenu = sectionMenus.find(item => item.path === "/reading");
+  const navigation: Section[] = reading
+    ? [
+        ...(readingMenu?.children ?? []).map(item =>
+          item.path === readingCenterPath ? {...item, title: "독서논술 소개"} : item
+        ),
+        {path: "/", title: "글쓰기연구소 홈"},
+      ]
+    : [
+        ...sectionMenus.map(item =>
+          item.path === "/reading" ? {...item, children: undefined} : item
+        ),
+        {path: "/contact", title: "신청·문의", children: applicationMenu},
+      ];
   const close = () => {setMobile(false); setExpanded("");};
 
   return <header ref={headerRef} className="site-header" onKeyDown={event => {
@@ -57,11 +70,11 @@ export function Header({reading = false}: {reading?: boolean}) {
       <button id="menu-toggle" className="hamburger" type="button" aria-expanded={mobile} aria-controls="main-nav" onClick={() => {setMobile(!mobile);setExpanded("");}}>
         {mobile ? <X aria-hidden /> : <Menu aria-hidden />}<span>{mobile ? "메뉴 닫기" : "메뉴 열기"}</span>
       </button>
-      <nav id="main-nav" aria-label={reading ? "독서논술 메뉴" : "주 메뉴"} className={mobile ? "nav open" : "nav"}>
+      <nav id="main-nav" aria-label="주 메뉴" className={mobile ? "nav open" : "nav"}>
         {navigation.map(item => {
           const key = item.path.slice(1).replaceAll("/", "-");
           const opensOnHover = Boolean(item.children?.length);
-          return <div className="nav-item" key={item.path} data-active={pathname === "/writing/coauthor" ? item.path === "/book-writing" : pathname === item.path || pathname.startsWith(item.path + "/")}
+          return <div className="nav-item" key={item.path} data-active={pathname === item.path || (item.path === "/contact" && pathname === "/apply") || (!reading && section?.path === item.path) || (pathname === "/reading" && item.path === readingCenterPath)}
             onPointerEnter={event => {
               if (opensOnHover && event.pointerType === "mouse" && !mobile) setExpanded(item.path);
             }}
@@ -70,7 +83,7 @@ export function Header({reading = false}: {reading?: boolean}) {
                 setExpanded(current => current === item.path ? "" : current);
               }
             }}>
-            <Link className={item.path === "/contact" ? "pill filled" : undefined} href={item.path} aria-current={pathname === item.path ? "page" : undefined} onClick={close} target={item.path === "/reading" ? "_blank" : undefined} rel={item.path === "/reading" ? "noopener" : undefined}>{item.title}</Link>
+            <Link className={item.path === "/contact" || (reading && item.path === "/") ? "pill filled" : undefined} href={item.path === "/reading" ? readingCenterPath : item.path === "/contact" ? "/apply" : item.children?.[0]?.path ?? item.path} aria-current={pathname === (item.path === "/contact" ? "/apply" : item.path) ? "page" : undefined} onClick={close}>{item.title}</Link>
             {item.children?.length ? <>
               <button id={"toggle-" + key} type="button" className="nav-toggle" aria-expanded={expanded === item.path} aria-controls={"nav-" + key} aria-label={item.title + " 하위 메뉴"} onClick={() => setExpanded(expanded === item.path ? "" : item.path)}><ChevronDown size={14} aria-hidden /></button>
               <div className="nav-dropdown" id={"nav-" + key} hidden={expanded !== item.path}>
@@ -79,7 +92,6 @@ export function Header({reading = false}: {reading?: boolean}) {
             </> : null}
           </div>;
         })}
-        {reading && <Link href="/" onClick={close}>글쓰기연구소 홈</Link>}
       </nav>
     </div>
   </header>;

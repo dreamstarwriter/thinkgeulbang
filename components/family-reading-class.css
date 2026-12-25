@@ -1,0 +1,73 @@
+.family-reading {
+  --family-gap: clamp(12px, 2vw, 24px);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.family-reading h1, .family-reading h2 { color: var(--green); text-align: left; }
+.family-reading h1 { margin: .35rem 0 .65rem; font-size: clamp(1.85rem, 3.6vw, 3rem); }
+.family-reading h2 { margin-bottom: .65rem; font-size: clamp(1.35rem, 2.35vw, 1.85rem); }
+.family-reading .pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; white-space: normal; }
+.family-reading .eyebrow, .family-lead { color: var(--green); }
+.family-lead { font-weight: 750; margin-bottom: .45rem; }
+
+.family-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  gap: clamp(16px, 4vw, 48px);
+  padding-block: clamp(24px, 4vw, 48px);
+}
+.family-hero .pill { margin-top: .9rem; }
+
+.family-section, .family-reading .review-content { padding-block: clamp(20px, 3vw, 36px); }
+
+.family-activities, .family-gallery, .family-enrollment-grid {
+  display: grid;
+  gap: var(--family-gap);
+  margin-top: 1rem;
+}
+.family-activities { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.family-activities li, .family-membership, .family-benefits {
+  padding: clamp(12px, 2vw, 22px);
+  background: var(--beige);
+  border-radius: 10px;
+}
+.family-activities svg { width: 22px; height: 22px; color: var(--green); margin-bottom: .45rem; }
+
+.family-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.family-gallery figcaption { font-weight: 750; margin-top: .45rem; }
+.family-photo-placeholder {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: .4rem;
+  min-height: clamp(92px, 13vw, 162px);
+  padding: .5rem;
+  text-align: center;
+  background: var(--beige);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--green);
+  font-size: .85rem;
+}
+.family-photo-placeholder svg { width: 22px; }
+
+.family-enrollment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.family-membership div { display: grid; grid-template-columns: minmax(5.25rem, auto) 1fr; gap: .35rem .8rem; }
+.family-membership div + div { margin-top: .5rem; }
+.family-membership dt { font-weight: 750; }
+.family-benefits ul { list-style: disc; padding-inline-start: 1.25rem; margin: .35rem 0 .6rem; }
+.family-benefits p, .family-application p { font-size: .9rem; }
+.family-application { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: .85rem; }
+.family-application button:disabled { opacity: .66; }
+.family-reading .family-closing h2 { color: inherit; margin: 0; }
+.family-closing { flex-wrap: wrap; }
+.family-closing .pill { margin-inline-start: auto; }
+
+@media (max-width: 720px) {
+  .family-hero, .family-enrollment-grid { grid-template-columns: minmax(0, 1fr); }
+  .family-activities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .family-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .family-closing .pill { margin-inline-start: 0; }
+}

@@ -22,3 +22,5 @@
 @media (max-width: 720px) {
   .challenge-programs, .challenge-moments { grid-template-columns: minmax(0, 1fr); }
 }
+
+.writing-challenge .detail-hero-media > img { object-fit: cover; }

@@ -17,18 +17,11 @@
 .writing-class-hero > div { max-width: 53rem; }
 .writing-class-hero > div { container-type: inline-size; }
 .writing-class-hero h1 { font-size: clamp(.9rem, 4.45cqi, 3rem); white-space: nowrap; }
-.writing-class-hero > img { width: 100%; height: auto; border-radius: 5px; }
 .writing-class-hero p + p { margin-top: .32rem; }
 .writing-class-teacher { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .55rem; margin-top: .55rem; font-size: .9rem; }
 .writing-class-subtitle { font-weight: 750; color: var(--green); margin-bottom: .45rem; }
 .writing-class-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
 .writing-class-actions .pill { display: inline-flex; align-items: center; min-height: 44px; white-space: normal; }
-.writing-class-highlights { background: var(--beige); padding-block: 13px; }
-.writing-class-highlights dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; }
-.writing-class-highlights dl > div { display: flex; flex-direction: column-reverse; padding-inline: .2rem; }
-.writing-class-highlights dl > div + div { border-left: 1px solid var(--line); }
-.writing-class-highlights dt { font-size: clamp(.73rem, 1.2vw, .9rem); }
-.writing-class-highlights dd { color: var(--green); font-size: clamp(1.4rem, 2.5vw, 1.9rem); line-height: 1.25; font-weight: 800; }
 .writing-class-section { padding-block: clamp(18px, 2.65vw, 36px); }
 .writing-class-section + .writing-class-section { border-top: 1px solid var(--line); }
 .writing-class-calendar-intro { margin-bottom: .5rem; }

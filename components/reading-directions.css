@@ -1,0 +1,18 @@
+.reading-directions { margin-block: 1.5rem 2rem; }
+.reading-directions h2 { margin-bottom: 1rem; }
+.reading-directions-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(1rem, 3vw, 2rem); align-items: start; }
+.reading-map-open { display: block; width: 100%; text-align: left; cursor: zoom-in; }
+.reading-map-open img, .reading-map-dialog img { width: 100%; height: auto; border-radius: 12px; }
+.reading-map-open span { display: inline-block; margin-top: .45rem; text-decoration: underline; }
+.reading-directions figcaption { font-size: .82rem; }
+.reading-directions-contact { min-width: 0; background: var(--beige); padding: clamp(1rem, 2vw, 1.5rem); border-radius: 12px; }
+.reading-directions-contact label { display: block; margin-top: .8rem; font-weight: 700; }
+.reading-directions-contact textarea { display: block; width: 100%; background: transparent; border: 0; color: inherit; font: inherit; resize: none; }
+.reading-directions-contact p { margin-top: .65rem; }
+.reading-directions-actions { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
+.reading-map-dialog { margin: auto; width: min(94vw, 1060px); max-height: 92dvh; overflow: auto; border-radius: 14px; padding: 1rem; background: var(--paper); }
+.reading-map-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+.reading-map-dialog form { text-align: right; margin-bottom: .5rem; }
+@media (max-width: 720px) {
+  .reading-directions-layout { grid-template-columns: minmax(0, 1fr); }
+}
