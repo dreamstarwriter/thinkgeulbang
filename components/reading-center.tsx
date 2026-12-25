@@ -40,7 +40,7 @@ export async function ReadingCenter() {
         <p>책을 깊이 읽고 스스로 생각하며 자신의 언어로 표현하는 힘을 기릅니다.</p>
       </ProgramHero>
 
-      <ProgramHighlights label="교육 철학" heading="교육 철학" items={[
+      <ProgramHighlights label="교육 철학" items={[
         ["책의 내용을 깊이 이해합니다", "정독"],
         ["질문으로 생각을 넓힙니다", "질문"],
         ["서로의 생각을 나눕니다", "토론"],
