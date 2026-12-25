@@ -80,11 +80,11 @@ export function BookWritingClass() {
       <ProgramHero eyebrow="BOOK WRITING CLASS" title="내가 살아온 이야기가 한 권의 책이 됩니다."
         subtitle="생각글방 책쓰기 8주 프로그램" image={heroPhoto} alt="이현경 작가와 수강생 세 명이 함께하는 온라인 책쓰기 수업"
         action={<><ProgramAction id="regular" primary={true} label="책쓰기 클래스 신청하기" />
-            <ProgramAction id="free-class" primary={false} label="무료 특강 신청하기" /></>}>
+            <ProgramAction id="free-class" primary={false} statusLabel="무료 특강" label="무료 특강 신청하기" /></>}>
           <p>내 경험에서 책의 주제를 찾고 목차를 구성해 한 꼭지씩 씁니다. 집필과 퇴고부터 투고, 출간 준비까지 코칭합니다.</p>
           <div className="writing-class-teacher">
             <p>지도 강사 : 이현경 작가 · 생각글방 글쓰기연구소 대표</p>
-            <Link className="pill" href="/about/author">이현경 작가 소개 <span aria-hidden="true">→</span></Link>
+            <Link className="pill filled" href="/about/author">이현경 작가 소개 <span aria-hidden="true">→</span></Link>
           </div>
       </ProgramHero>
       <ProgramHighlights label="책쓰기 프로그램 특징" items={[["초고 완성 과정", "8주"], ["원고 코칭 및 피드백", "1:1"], ["무료 재수강", "5년"]]} />

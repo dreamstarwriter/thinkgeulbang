@@ -2,9 +2,9 @@ import "./registration-info.css";
 import { getApplication } from "@/content/application-catalog.server";
 import { registrationAction, type Registration } from "@/content/application-catalog";
 
-type ActionProps = { primary?: boolean; label?: string; directory?: boolean };
+type ActionProps = { primary?: boolean; label?: string; directory?: boolean; statusLabel?: string };
 
-export function RegistrationButton({program, directory}: ActionProps & {program: Registration}) {
+export function RegistrationButton({program, directory, statusLabel}: ActionProps & {program: Registration}) {
   const action = registrationAction(program);
   if (!action) return null;
   const caption = action.label;
@@ -20,7 +20,7 @@ export function RegistrationButton({program, directory}: ActionProps & {program:
   if (directory) return button;
   return <>
     <span className="registration-info">
-      <small>{program.id.startsWith("challenge-") ? program.id.split("-")[1] + "일 · " : ""}{action.status}</small>
+      <small>{program.id.startsWith("challenge-") ? program.id.split("-")[1] + "일 · " : ""}{statusLabel ? (action.status === "상시 모집" ? statusLabel : statusLabel + " · " + action.status) : action.status}</small>
       {button}
     </span>
     {notice}
