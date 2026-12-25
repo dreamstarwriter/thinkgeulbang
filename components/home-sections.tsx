@@ -95,7 +95,7 @@ export function ProgramSection() {
 
   return <section className="wrap program-section">
     <div className="section-intro"><Heading label="PROGRAM">나에게 맞는 글쓰기 프로그램</Heading>
-      <Button href="/programs">전체 프로그램 보기</Button>
+      <Button href="/apply">전체 프로그램 보기</Button>
     </div>
     <div className="program-grid">{cards.map(program =>
       <article className={program.path === regular ? "program featured" : "program"} key={program.path}>

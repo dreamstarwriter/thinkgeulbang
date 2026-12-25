@@ -43,7 +43,6 @@ export const applicationMenu: Route[] = [
 ];
 
 export const admissions: Route[] = [
-  { path: "/programs", title: "모집 중인 프로그램" },
   { path: "/apply", title: "프로그램 신청" },
   { path: "/contact", title: "강의 및 협업 문의" },
   { path: "/faq", title: "자주 묻는 질문" },

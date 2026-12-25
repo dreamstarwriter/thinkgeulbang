@@ -49,7 +49,7 @@ function Institute() {
       </div>
       <div className="institute-actions">
         <Link className="pill" href="/about/author">이현경 작가 소개</Link>
-        <Link className="pill filled" href="/programs">프로그램 알아보기</Link>
+        <Link className="pill filled" href="/apply">프로그램 알아보기</Link>
       </div>
     </section>
   </div>;
@@ -138,7 +138,7 @@ export function AboutDetail({ path }: { path: string }) {
       <div className="wrap about-content">
         <Page />
         {path !== "/about" && <div className="about-actions">
-          <Link className="pill filled" href="/programs">프로그램 알아보기</Link>
+          <Link className="pill filled" href="/apply">프로그램 알아보기</Link>
           <Link className="pill" href="/contact">강의 및 출강 문의</Link>
         </div>}
       </div>

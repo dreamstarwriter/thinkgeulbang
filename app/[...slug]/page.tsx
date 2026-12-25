@@ -126,7 +126,6 @@ export default async function RoutePage({params, searchParams}: Props) {
   const reading = path === "/reading" || path.startsWith("/reading/");
   let childLinks = sections.find(item => item.path === path)?.children ?? [];
 
-  if (path === "/programs") childLinks = programs;
   if (programGroup) childLinks = programGroup.courses.map(course => programs.find(item => item.path === course)!);
   const application = program?.applicationUrl;
   const routeTitle = route.title;
