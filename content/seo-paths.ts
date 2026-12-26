@@ -1,14 +1,10 @@
-// Single source of truth for the existing public search-indexing policy.
-// Additional complete pages require the owner's approval before index is enabled.
+// Single source of truth for the approved public search-indexing policy.
+// The owner approved adding these 14 completed detail pages on 2026-12-26.
 export const indexablePaths = [
   "/", "/site-map", "/growth/self-development", "/growth/ai",
   "/blog/writing-studio", "/blog/reading-center", "/bookclub/adult",
   "/reading/about", "/reading/elementary", "/reading/middle", "/reading/special",
   "/reading/reviews", "/reading/consultation", "/apply", "/contact",
-] as const;
-
-// Verified detailed routes; approval of search exposure and photo/review consent is still required.
-export const searchExposureCandidates = [
   "/about", "/about/author", "/about/books", "/about/lecture",
   "/book-writing/regular", "/book-writing/free-class", "/book-writing/published",
   "/writing/21-day", "/writing/ebook", "/writing/brunch", "/writing/one-sentence",
@@ -37,4 +33,18 @@ export const lastModifiedByPath: Record<(typeof indexablePaths)[number], string>
   "/reading/consultation": "2026-12-26",
   "/apply": "2026-12-26",
   "/contact": "2026-12-26",
+  "/about": "2026-12-26",
+  "/about/author": "2026-12-26",
+  "/about/books": "2026-12-26",
+  "/about/lecture": "2026-12-26",
+  "/book-writing/regular": "2026-12-26",
+  "/book-writing/free-class": "2026-12-26",
+  "/book-writing/published": "2026-12-26",
+  "/writing/21-day": "2026-12-26",
+  "/writing/ebook": "2026-12-26",
+  "/writing/brunch": "2026-12-26",
+  "/writing/one-sentence": "2026-12-26",
+  "/writing/challenge": "2026-12-26",
+  "/bookclub/family": "2026-12-26",
+  "/reading/online": "2026-12-26",
 };

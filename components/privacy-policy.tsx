@@ -34,8 +34,8 @@ export function PrivacyPolicy() {
         <p><a href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a> · <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener noreferrer">Google 서비스 이용 사이트의 데이터 처리 안내</a></p>
       </section>
       <section><h2>6. 정보주체의 권리 및 문의</h2>
-        <p>정보주체 및 법정대리인은 개인정보 열람, 정정·삭제, 처리정지, 동의 철회를 요청할 수 있습니다. 공개된 상담 연락처로 문의해 주세요. 개인정보 보호 책임자와 권리행사 절차는 운영자 확인 후 확정합니다.</p>
-        <p>생각글방 상담: <a href={"tel:"+dial}>{phone}</a> · <Link href="/contact">문의 안내</Link></p>
+        <p>정보주체 및 법정대리인은 개인정보 열람, 정정·삭제, 처리정지, 동의 철회를 요청할 수 있습니다. 공개된 상담 연락처로 문의해 주세요. 권리행사의 구체적인 처리 절차는 운영자 확인 후 확정합니다.</p>
+        <p>개인정보 보호 담당자: 이현경 대표 · 문의 전화: <a href={"tel:"+dial}>{phone}</a> · <Link href="/contact">문의 안내</Link></p>
         <p>개인정보 침해 상담은 개인정보침해신고센터(<a href="https://privacy.kisa.or.kr" target="_blank" rel="noopener noreferrer">privacy.kisa.or.kr</a>, 국번 없이 118)를 이용할 수 있습니다.</p>
       </section>
       <section><h2>7. 안전성 확보 및 변경 안내</h2>
