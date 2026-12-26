@@ -9,7 +9,7 @@ export const statusLabels = {draft:"임시 저장",published:"공개",private:"�
 export type PostStatus = keyof typeof statusLabels;
 export type BoardPost = {id:string;board_type:Board;category:string;title:string;slug:string;summary:string;content:string;status:PostStatus;is_pinned:boolean;related_url:string|null;seo_title:string|null;seo_description:string|null;created_at:string;updated_at:string;published_at:string|null};
 export type Attachment = {id:string;post_id:string;file_name:string;storage_path:string;mime_type:string;file_size:number;is_cover:boolean;created_at:string;download_requests:number};
-export type Lead = {id:string;post_id:string|null;name:string|null;email:string;interest:string|null;marketing_consent:boolean;consent_version:string;consented_at:string;marketing_consented_at:string|null;marketing_withdrawn_at:string|null;expires_at:string;delivery_status:string};
+export type Lead = {id:string;post_id:string|null;name:string;email:string;interest:string|null;marketing_consent:boolean;consent_version:string;consented_at:string;marketing_consented_at:string|null;marketing_withdrawn_at:string|null;expires_at:string;delivery_status:string};
 export const pageSize=12;
 export const postPath=(post:Pick<BoardPost,"board_type"|"slug">)=>`/news/${post.board_type}/${post.slug}`;
 export const dateLabel=(date:string|null)=>date?new Intl.DateTimeFormat("ko-KR",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(date)):"–";
