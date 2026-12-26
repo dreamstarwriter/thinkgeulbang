@@ -1,4 +1,5 @@
 import { PrivacyPolicy } from "@/components/privacy-policy";
+import { LegalReview } from "@/components/legal-review";
 import { ApplicationContact } from "@/components/application-contact";
 import { BlogFeedPage } from "@/components/blog-feed-page";
 import { blogFeeds, blogRoutes } from "@/content/blog-feeds";
@@ -54,7 +55,10 @@ export async function generateMetadata({params}: Props) {
   const route = routes.find(item => item.path === path);
   if (!route) return {};
   if (path === "/privacy") return metadataFor(path, "개인정보처리방침 | " + site.name, "생각글방 홈페이지의 개인정보 및 방문 통계 처리 안내");
-  if (path === "/apply" || path === "/contact") return metadataFor(path, (path === "/apply" ? "신청 및 문의" : "강의 및 협업 문의") + " | " + site.name, "생각글방의 프로그램 신청, 독서논술 상담, 강의와 협업 문의를 안내합니다.");
+  if (path === "/apply") return metadataFor(path, "신청 및 문의 | " + site.name, "생각글방의 책쓰기·글쓰기·독서 클래스 모집 일정, 프로그램 신청 및 독서논술 상담 방법을 안내합니다.");
+  if (path === "/contact") return metadataFor(path, "강의 및 협업 문의 | " + site.name, "이현경 대표의 기관 출강, 학부모 교육, 글쓰기 강의 및 협업 제안 연락 방법을 안내합니다.");
+  if (path === "/refund") return metadataFor(path, "교육비 반환 기준 | " + site.name, "독서논술 교습소 및 온라인 프로그램의 교육비 반환 기준 검토용 안내입니다.");
+  if (path === "/terms") return metadataFor(path, "이용약관 | " + site.name, "생각글방 홈페이지와 프로그램 신청 및 이용에 관한 약관 검토용 안내입니다.");
   const blog = blogRoutes.find(entry => entry.path === path);
   if (blog) return metadataFor(path, blog.title, blogFeeds[blog.key].description);
   if (path === "/reading/consultation") return metadataFor(path, "신도림 독서논술 상담 및 등록 안내 | 생각글방 독서논술", "신도림 생각글방 독서논술의 상담, 읽기·쓰기 진단 및 등록 절차를 안내합니다.");
@@ -105,6 +109,7 @@ export default async function RoutePage({params, searchParams}: Props) {
   const route = routes.find(item => item.path === path);
   if (!route) notFound();
   if (path === "/privacy") return <PrivacyPolicy />;
+  if (path === "/refund" || path === "/terms") return <LegalReview kind={path === "/refund" ? "refund" : "terms"} />;
   if (path === "/apply" || path === "/contact") return <ApplicationContact lecture={path === "/contact"} />;
   const blog = blogRoutes.find(entry => entry.path === path);
   if (blog) return <BlogFeedPage feedKey={blog.key} query={await searchParams} />;
