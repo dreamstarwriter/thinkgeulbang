@@ -202,3 +202,5 @@ body:not(:has(.home-page)) .site-header .header-inner {
 .privacy-policy section h2 {font-size: 1.25rem; color: var(--green); margin-bottom: .75rem;}
 .privacy-policy section p {line-height: 1.75; margin: .65rem 0; overflow-wrap: anywhere;}
 .privacy-policy section a {text-decoration: underline; text-underline-offset: 3px;}
+.privacy-policy section ul {margin: .75rem 0; padding-left: 1.25rem; list-style: disc;}
+.privacy-policy section li {line-height: 1.75; margin: .4rem 0; overflow-wrap: anywhere;}
