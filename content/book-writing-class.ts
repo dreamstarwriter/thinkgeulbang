@@ -35,7 +35,7 @@ export const recruitment: { cohort?: string; startsOn?: string } = {};
 export const membershipBenefits = [
   { title: "정규 수업 시간 선택", description: "화 10:00 · 금 20:00", detail: "ZOOM 실시간 수업" },
   { title: "책쓰기·전자책·브런치 글쓰기", description: "종이책뿐 아니라 전자책 출간과 브런치 글쓰기까지 배울 수 있습니다." },
-  { title: "책쓰기 전 과정 코칭", description: "주제 선정, 목차 구성, 집필, 퇴고, 출간 기획서 작성, 투고와 출간 준비까지 함께합니다." },
+  { title: "책쓰기 전 과정 코칭", description: "주제 선정·목차 구성·집필·퇴고", detail: "출간 기획서 작성·투고까지 코칭" },
   { title: "월 1회 생각글방 독서모임", description: "책을 읽고 생각을 나누며 글쓰기의 소재와 관점을 넓힙니다." },
   { title: "자이언트 문장 수업", description: "좋은 문장을 읽고 분석하며 자신의 문장을 다듬는 연습을 합니다." },
   { title: "공저 프로젝트 참여", description: "여러 사람과 함께 글을 쓰고 책을 만드는 공저 프로젝트에 참여할 수 있습니다." },
