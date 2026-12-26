@@ -1,5 +1,7 @@
 import Image from "next/image";
-import { seasonalRegistration } from "@/content/application-catalog";
+import { applySeasonalInfo, seasonalRegistration } from "@/content/application-catalog";
+import { dial, phone } from "@/content/application-channels";
+import { seasonalPath } from "@/content/seasonal-classes";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { getSeasonalClasses } from "@/content/seasonal-classes.server";
@@ -33,6 +35,8 @@ function SeasonalCard({ item, program }: { item: SeasonalClass; program: Awaited
 export async function SeasonalReading() {
   const { items, unavailable } = await getSeasonalClasses();
   const program = await getApplication("seasonal");
+  const summary = applySeasonalInfo(program, items);
+  const enrollment = summary.url === seasonalPath ? {...summary, url: `${seasonalPath}#seasonal-classes`} : summary;
   const seasons = new Map<string, SeasonalClass[]>();
   for (const item of items) {
     const season = seasons.get(item.season);
@@ -50,26 +54,23 @@ export async function SeasonalReading() {
         <p>학기 중 미뤄 두었던 공부를 채우고, 다음 학년을 준비하는 생각글방 방학 특강입니다.</p>
       </section>
 
-      {[...seasons].map(([season, classes]) => <section className="wrap program-section-band seasonal-list" key={season}>
+      {[...seasons].map(([season, classes], index) => <section className="wrap program-section-band seasonal-list" key={season} id={index === 0 ? "seasonal-classes" : undefined}>
         <h2>{season} 모집 안내</h2>
         <ul className="seasonal-grid">{classes.map(item => <SeasonalCard key={item.id} item={item} program={program} />)}</ul>
       </section>)}
 
-      {!items.length && <section className="wrap program-section-band seasonal-list">
+      {!items.length && <section className="wrap program-section-band seasonal-list" id="seasonal-classes">
         <h2>특강 모집 안내</h2>
         <p>{unavailable ? "현재 모집 정보를 불러올 수 없습니다. 자세한 내용은 전화로 문의해 주세요." : "현재 공개된 특강 일정이 없습니다."}</p>
       </section>}
 
-      <section className="program-section-band program-audience">
+      <section className="program-section-band program-audience seasonal-enrollment-band">
         <div className="wrap seasonal-enrollment">
-          <div>
-            <h2>신청 안내</h2>
-            <ul>
-              <li>반별 3명 이상 개설 · 선착순 마감</li>
-              <li>수강료 선납 · 교재 별도</li>
-              <li>인원 미달로 개설되지 않으면 납부한 수강료를 환불합니다.</li>
-            </ul>
-            <a className="pill filled" href="tel:01093255365">신청·문의 010-9325-5365</a>
+          <h2>신청 안내</h2>
+          <p className="seasonal-enrollment-notice">반별 3명 이상 개설 · 선착순 마감 · 수강료 선납 · 교재 별도 · 인원 미달로 미개설 시 수강료 전액 환불</p>
+          <div className="seasonal-enrollment-actions">
+            <a className="seasonal-enrollment-phone" href={`tel:${dial}`}>문의 {phone}</a>
+            <RegistrationButton program={enrollment} directory />
           </div>
         </div>
       </section>
