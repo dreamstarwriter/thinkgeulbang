@@ -7,6 +7,14 @@ export const indexablePaths = [
   "/reading/reviews", "/reading/consultation", "/apply", "/contact",
 ] as const;
 
+// Verified detailed routes; approval of search exposure and photo/review consent is still required.
+export const searchExposureCandidates = [
+  "/about", "/about/author", "/about/books", "/about/lecture",
+  "/book-writing/regular", "/book-writing/free-class", "/book-writing/published",
+  "/writing/21-day", "/writing/ebook", "/writing/brunch", "/writing/one-sentence",
+  "/writing/challenge", "/bookclub/family", "/reading/online",
+] as const;
+
 export function isIndexablePath(path: string): boolean {
   return (indexablePaths as readonly string[]).includes(path);
 }

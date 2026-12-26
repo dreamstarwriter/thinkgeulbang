@@ -35,3 +35,10 @@
 - [ ] 검색 노출 후보와 교습소 실제 도로명 주소 운영자 확인
 - [ ] 운영자 GA4 측정 ID 발급, 개인정보처리방침·동의 검토 및 실제 통계 확인
 - [ ] 운영 배포 승인 후 Schema Markup Validator·Rich Results Test·schemaWorks 재검사 및 Search Console 제출
+
+## 개인정보처리방침 및 검색 노출 검토 (2026-12-26)
+- [x] GA4 측정 ID는 Vercel Production에 등록됨. GA4_PRIVACY_REVIEWED는 미설정 유지.
+- [x] 기존 placeholder /privacy를 검토용 초안으로 교체. 검색 제외 유지.
+- [ ] 운영자 확인: 개인정보 처리 주체, 담당·연락처, 실제 접수 항목, 목적별 보유·파기 기간, 위탁·제공·국외 이전 상세, 보호자 동의 및 공개 자료 철회, GA4 수집·보유·Google 설정.
+- [ ] 공개 후보 14개 중 운영자가 승인한 경로만 indexablePaths에 추가. 사진·학생 사례 공개 동의/검색 노출 확인.
+- [ ] 최종 방침 및 별도 동의 검수, 승인 후에만 GA4_PRIVACY_REVIEWED=true 및 운영 배포; 실제 네트워크 및 실시간 보고서 검증.

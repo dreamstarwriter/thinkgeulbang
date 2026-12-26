@@ -1,3 +1,4 @@
+import { PrivacyPolicy } from "@/components/privacy-policy";
 import { ApplicationContact } from "@/components/application-contact";
 import { BlogFeedPage } from "@/components/blog-feed-page";
 import { blogFeeds, blogRoutes } from "@/content/blog-feeds";
@@ -52,6 +53,7 @@ export async function generateMetadata({params}: Props) {
   const path = pathOf((await params).slug);
   const route = routes.find(item => item.path === path);
   if (!route) return {};
+  if (path === "/privacy") return metadataFor(path, "개인정보처리방침 | " + site.name, "생각글방 홈페이지의 개인정보 및 방문 통계 처리 안내");
   if (path === "/apply" || path === "/contact") return metadataFor(path, (path === "/apply" ? "신청 및 문의" : "강의 및 협업 문의") + " | " + site.name, "생각글방의 프로그램 신청, 독서논술 상담, 강의와 협업 문의를 안내합니다.");
   const blog = blogRoutes.find(entry => entry.path === path);
   if (blog) return metadataFor(path, blog.title, blogFeeds[blog.key].description);
@@ -82,6 +84,17 @@ export async function generateMetadata({params}: Props) {
   if (path === "/writing/one-sentence") {
     return metadataFor(path,"1일 1문장 – 나를 쓰는 일주일 | " + site.name,"7일 동안 매일 한 문단씩 자신의 생각과 일상을 글로 표현하는 생각글방 온라인 글쓰기 입문 프로그램입니다.");
   }
+  const detailedDescriptions: Record<string, string> = {
+    "/about": "생각글방 글쓰기연구소의 책쓰기, 글쓰기, 독서교육과 자기계발 교육 방향을 소개합니다.",
+    "/about/author": "이현경 작가의 글쓰기·독서논술 교육 경력과 저서, 강의 분야 및 자격을 소개합니다.",
+    "/about/books": "이현경 작가의 개인 저서와 공저, 출간 기획 도서, 전자책을 소개합니다.",
+    "/about/lecture": "독서교육, 학부모 교육, 책쓰기와 글쓰기, 자기계발 분야의 기관 강의 및 활동을 소개합니다.",
+    "/book-writing/regular": "8주 책쓰기 정규과정에서 주제 선정, 목차, 집필, 퇴고, 투고와 출간 준비를 코칭합니다.",
+    "/book-writing/free-class": "내 경험을 한 권의 책으로 발전시키는 책쓰기 무료 특강과 참여 방법을 안내합니다.",
+    "/book-writing/published": "생각글방 수강생이 함께 집필하거나 개인 저서를 출간한 실제 도서와 출간 사례를 소개합니다.",
+    "/bookclub/family": "엄마와 아이가 함께 독서를 생활 속 습관으로 만드는 독서 클래스와 참여 방법을 안내합니다.",
+  };
+  if (detailedDescriptions[path]) return metadataFor(path, route.title + " | " + site.name, detailedDescriptions[path]);
   const routeTitle = route.title;
   const summary = [...programs, ...programGroups, ...growthClasses].find(entry => entry.path === path)?.description ?? resources.find(entry => entry.path === path)?.description ?? routeTitle + " 안내 · 생각글방 글쓰기연구소";
   return metadataFor(path,routeTitle + " | " + site.name,summary);
@@ -91,6 +104,7 @@ export default async function RoutePage({params, searchParams}: Props) {
   const path = pathOf((await params).slug);
   const route = routes.find(item => item.path === path);
   if (!route) notFound();
+  if (path === "/privacy") return <PrivacyPolicy />;
   if (path === "/apply" || path === "/contact") return <ApplicationContact lecture={path === "/contact"} />;
   const blog = blogRoutes.find(entry => entry.path === path);
   if (blog) return <BlogFeedPage feedKey={blog.key} query={await searchParams} />;

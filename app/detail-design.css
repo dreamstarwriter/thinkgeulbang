@@ -195,3 +195,10 @@ body:not(:has(.home-page)) .site-header .header-inner {
     line-height: 1.55;
   }
 }
+
+/* Privacy notice: existing typography and page rhythm. */
+.privacy-policy {max-width: 920px;}
+.privacy-policy section {margin-top: 2rem;}
+.privacy-policy section h2 {font-size: 1.25rem; color: var(--green); margin-bottom: .75rem;}
+.privacy-policy section p {line-height: 1.75; margin: .65rem 0; overflow-wrap: anywhere;}
+.privacy-policy section a {text-decoration: underline; text-underline-offset: 3px;}
