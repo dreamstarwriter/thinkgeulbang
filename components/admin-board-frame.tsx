@@ -1,0 +1,4 @@
+import Link from "next/link";
+import { logout } from "@/app/admin/actions";
+import type { ReactNode } from "react";
+export function AdminFrame({children,title,message}:{children:ReactNode;title:string;message?:string}){return <main id="main" className="wrap board-admin"><div className="board-actions"><strong>생각글방 콘텐츠 관리</strong><Link href="/admin" className="pill">대시보드</Link><Link href="/admin?board=notices" className="pill">공지사항</Link><Link href="/admin?board=resources" className="pill">무료 자료실</Link><Link href="/admin/leads" className="pill">자료 신청 고객 DB</Link><Link href="/news/notices" className="pill">홈페이지 보기</Link><form action={logout}><button className="pill" type="submit">로그아웃</button></form></div><h1>{title}</h1>{message&&<p className="board-alert" role="status">{message}</p>}{children}</main>;}

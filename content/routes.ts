@@ -1,4 +1,5 @@
 import { blogRoutes } from "./blog-feeds";
+import { boardPaths } from "@/lib/boards/model";
 import { aboutNavigation } from "./about";
 import { reviewGroups } from "./review-groups";
 import { programGroups } from "./site";
@@ -56,7 +57,7 @@ const writingMenuPaths = [writingJourneyPath, "/writing/ebook", "/writing/brunch
 
 export const sectionMenus = sections.filter(section => section.path !== "/resources").map(section => {
   const children = section.children ?? [];
-  if (section.path === "/blog") return {...section, children: blogRoutes};
+  if (section.path === "/blog") return {path:"/news", title:"소식·자료", children:[...boardPaths,...blogRoutes]};
   if (section.path === "/about") {
     return {...section, children: aboutNavigation.map(({href, label}) => ({path: href, title: label}))};
   }
@@ -75,9 +76,9 @@ export const sectionMenus = sections.filter(section => section.path !== "/resour
 });
 
 export function sectionForPath(path: string) {
-  return sectionMenus.find(section => section.children.some(child => child.path === path))
+  return sectionMenus.find(section => section.children.some(child => child.path === path || (child.path.startsWith("/news/") && path.startsWith(child.path + "/"))))
     ?? sectionMenus.find(section => section.path === path || path.startsWith(section.path + "/"));
 }
 
 const extraReviewRoutes = reviewGroups.filter(group => ["bookclub", "growth", "reading"].includes(group.slug)).map(group => ({path: "/reviews/" + group.slug, title: group.title}));
-export const routes = [...sections.flatMap(section => [section, ...section.children ?? []]), writingJourneyRoute, ...extraReviewRoutes, ...blogRoutes, ...admissions];
+export const routes = [...sections.flatMap(section => [section, ...section.children ?? []]), writingJourneyRoute, ...extraReviewRoutes, ...blogRoutes, ...boardPaths, {path:"/news",title:"소식·자료"}, ...admissions];

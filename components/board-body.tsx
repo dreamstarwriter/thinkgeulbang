@@ -1,0 +1,5 @@
+import { safeLink } from "@/lib/boards/model";
+import type { ReactNode } from "react";
+// Small safe text editor format. Never render arbitrary HTML or URLs.
+function inline(text:string):ReactNode[]{return text.split(/(\*\*[^*\n]+\*\*|\[[^\]\n]+\]\([^\s)]+\))/g).map((part,i)=>{if(part.startsWith("**")&&part.endsWith("**"))return <strong key={i}>{part.slice(2,-2)}</strong>;const m=part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);const href=m&&safeLink(m[2]);return m&&href?<a key={i} href={href}>{m[1]}</a>:part;});}
+export function BoardBody({content}:{content:string}){const groups=content.split(/\n\s*\n/);return <div className="board-content">{groups.map((block,i)=>{const lines=block.split("\n");if(lines.every(line=>line.startsWith("- ")))return <ul key={i}>{lines.map((line,n)=><li key={n}>{inline(line.slice(2))}</li>)}</ul>;return <div key={i}>{lines.map((line,n)=>line.startsWith("## ")?<h2 key={n}>{inline(line.slice(3))}</h2>:line.startsWith("### ")?<h3 key={n}>{inline(line.slice(4))}</h3>:<p key={n}>{inline(line)}</p>)}</div>;})}</div>;}

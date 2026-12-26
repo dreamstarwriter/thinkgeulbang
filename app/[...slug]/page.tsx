@@ -47,7 +47,7 @@ const pathOf = (slug: string[]) => "/" + slug.join("/");
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return routes.map(route => ({slug:route.path.slice(1).split("/")}));
+  return routes.filter(route => !route.path.startsWith("/news")).map(route => ({slug:route.path.slice(1).split("/")}));
 }
 
 export async function generateMetadata({params}: Props) {
@@ -113,6 +113,7 @@ export default async function RoutePage({params, searchParams}: Props) {
   if (path === "/apply" || path === "/contact") return <ApplicationContact lecture={path === "/contact"} />;
   const blog = blogRoutes.find(entry => entry.path === path);
   if (blog) return <BlogFeedPage feedKey={blog.key} query={await searchParams} />;
+  if (path === "/blog") permanentRedirect(blogRoutes[0].path);
   const section = sectionForPath(path);
   const firstChild = section?.children[0]?.path;
   if (section?.path === path && firstChild && firstChild !== path) permanentRedirect(firstChild);

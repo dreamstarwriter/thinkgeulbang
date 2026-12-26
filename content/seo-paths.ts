@@ -9,6 +9,7 @@ export const indexablePaths = [
   "/book-writing/regular", "/book-writing/free-class", "/book-writing/published",
   "/writing/21-day", "/writing/ebook", "/writing/brunch", "/writing/one-sentence",
   "/writing/challenge", "/bookclub/family", "/reading/online",
+  "/news/notices", "/news/resources",
 ] as const;
 
 export function isIndexablePath(path: string): boolean {
@@ -47,4 +48,6 @@ export const lastModifiedByPath: Record<(typeof indexablePaths)[number], string>
   "/writing/challenge": "2026-12-26",
   "/bookclub/family": "2026-12-26",
   "/reading/online": "2026-12-26",
+  "/news/notices": "2026-12-27",
+  "/news/resources": "2026-12-27",
 };
