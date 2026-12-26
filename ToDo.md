@@ -70,3 +70,4 @@
 - [ ] 운영 승인 후 실제 URL과 배포 커밋 검증, 공개 Schema Markup Validator·Rich Results Test, Search Console·Bing 등록 상태, GA4 동의 기반 실측 확인. schemaWorks 100점 여부는 실제 재진단 결과로만 판단.
 - [x] 최종 typecheck/build 및 운영 조건 로컬 검증: 29/29 URL, 28 BreadcrumbList, lastmod 29, 제목·설명 중복 0, 내부 링크 58개 200(기존 7개 정상 리디렉션), alt 속성 누락 0, 정책 3개 noindex 확인.
 - [ ] 실제 미리보기 PC/모바일 시각 검수(로컬 Chromium 실행 불가), 빈 alt 56개 중 장식 아닌 이미지 별도 검토. 외부 폼 및 실결제는 실제 접수 없이 링크/설정만 검수.
+- [x] 출간 도서의 전체 탭을 기본으로 설정하고 기존 네 가지 분류 탭 및 중복 제외 집계를 유지.
