@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { StructuredData } from "./structured-data";
+import { canonicalUrl } from "@/content/seo-origin";
 import { connection } from "next/server";
 import { AtSign, Instagram } from "lucide-react";
 import { Header } from "./header";
@@ -37,6 +39,7 @@ export async function BlogFeedPage({feedKey, query}: {feedKey: BlogFeedKey; quer
       : search ? "검색 조건에 맞는 글이 없습니다." : "현재 표시할 글이 없습니다.";
 
   return <>
+    {visible.length > 0 && <StructuredData data={{"@context":"https://schema.org","@type":"ItemList",mainEntityOfPage:{"@id":canonicalUrl(feed.path)+"#webpage"},itemListElement:visible.map((post,i)=>({"@type":"ListItem",position:(current-1)*pageSize+i+1,name:post.title,url:post.url}))}} />}
     <Header />
     <main id="main" className="blog-feed">
       <section className="review-hero"><div className="wrap">

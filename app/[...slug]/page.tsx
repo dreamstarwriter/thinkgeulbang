@@ -65,26 +65,26 @@ export async function generateMetadata({params}: Props) {
     return metadataFor(path, bookClubMetadata.title, bookClubMetadata.description);
   }
   if (path === geulplusPath) {
-    return {...metadataFor(path, geulplusMetadata.title, geulplusMetadata.description), robots:{index:false,follow:true}};
+    return metadataFor(path, geulplusMetadata.title, geulplusMetadata.description);
   }
   if (path === "/writing/brunch") {
-    return {...metadataFor(path, brunchProgram.title + " | " + site.name, brunchProgram.description), robots:{index:false,follow:true}};
+    return metadataFor(path, brunchProgram.title + " | " + site.name, brunchProgram.description);
   }
   if (path === "/writing/ebook") {
-    return {...metadataFor(path, ebookMetadata.title, ebookMetadata.description), robots:{index:false,follow:true}};
+    return metadataFor(path, ebookMetadata.title, ebookMetadata.description);
   }
   if (path === "/writing/challenge") {
-    return {...metadataFor(path, challengeMetadata.title, challengeMetadata.description), robots:{index:false,follow:true}};
+    return metadataFor(path, challengeMetadata.title, challengeMetadata.description);
   }
   if (path === writingJourneyPath) {
-    return {...metadataFor(path, writingJourneyMetadata.title, writingJourneyMetadata.description), robots:{index:false,follow:true}};
+    return metadataFor(path, writingJourneyMetadata.title, writingJourneyMetadata.description);
   }
   if (path === "/writing/one-sentence") {
-    return {...metadataFor(path,"1일 1문장 – 나를 쓰는 일주일 | " + site.name,"7일 동안 매일 한 문단씩 자신의 생각과 일상을 글로 표현하는 생각글방 온라인 글쓰기 입문 프로그램입니다."),robots:{index:false,follow:true}};
+    return metadataFor(path,"1일 1문장 – 나를 쓰는 일주일 | " + site.name,"7일 동안 매일 한 문단씩 자신의 생각과 일상을 글로 표현하는 생각글방 온라인 글쓰기 입문 프로그램입니다.");
   }
   const routeTitle = route.title;
   const summary = [...programs, ...programGroups, ...growthClasses].find(entry => entry.path === path)?.description ?? resources.find(entry => entry.path === path)?.description ?? routeTitle + " 안내 · 생각글방 글쓰기연구소";
-  return {...metadataFor(path,routeTitle + " | " + site.name,summary),robots:{index:growthClasses.some(entry => entry.path === path),follow:true}};
+  return metadataFor(path,routeTitle + " | " + site.name,summary);
 }
 
 export default async function RoutePage({params, searchParams}: Props) {

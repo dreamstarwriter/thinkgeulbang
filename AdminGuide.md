@@ -261,3 +261,16 @@ EX-S01	2027 겨울	입력 연습	초등	1/11~1/27	월·수	6회	교재명					�
 - [ ] PC 및 모바일에서 프로그램명 → 상세 → 신청 링크, 후기 확대, 검색, 블로그 두 곳, 상담 주소·전화, 지도와 하위 메뉴를 점검합니다. 로그인과 실제 전송은 관리자 승인 아래 별도 진행합니다.
 - [ ] 배포 담당자는 기존 URL 목록·사진·법정 고지·헤더·푸터를 보존하고 로컬 변경과 새 파일을 검토합니다. 전체 파일을 일괄 등록하지 말고 환경 파일·비밀값·검수 출력물을 제외합니다. 빌드와 타입 검사를 다시 실행합니다.
 - [ ] 운영 설정을 바꾼 뒤에는 승인된 배포에서 운영 도메인, 시트별 공개/비공개, RSS 카드·원문·검색·페이지 이동 및 휴대폰 문의를 확인합니다. 배포 실패 시 이전 운영본과 시트 버전 기록을 대조합니다. 운영 URL이나 자료를 임의로 삭제하지 않습니다.
+
+## SEO·GEO·AEO 운영 (2026-12-26)
+
+- GitHub의 미리보기 브랜치에서 검수한 다음 승인된 변경만 운영에 반영합니다.
+- 검색 노출 정책과 sitemap의 기준은 `content/seo-paths.ts`의 15개 정식 URL입니다. 의미 있는 콘텐츠/구조화 데이터 변경이 있었던 페이지의 `lastModifiedByPath`만 날짜(YYYY-MM-DD)로 수정합니다. 이번 날짜가 같은 이유는 15개 모두 새로운 구조화 데이터 또는 사이트맵 개선이 실제로 반영되었기 때문입니다. 동적 블로그는 실제로 공개 목록이 변경된 날짜를 확인하여 갱신합니다.
+- `content/structured-data.ts`와 `components/structured-data.tsx`에서 공개 사실 기반 JSON-LD를 관리합니다. 허위 별점·후기·가격·경력·운영시간은 추가하지 않습니다. 홈페이지의 FAQ는 실제 답변이 없어 마크업하지 않고, 상세 페이지의 실제 질문·답변에만 FAQPage를 사용합니다. 일반 교육 사이트의 FAQ 리치 리절트 노출은 보장되지 않습니다.
+- 독서논술 주소는 현재 푸터/오시는 길에 표시된 경인로59길 8을 사용했습니다. 과거 제공된 9번과 다르므로 운영 배포 전에 실주소를 확인하세요.
+- `public/llms.txt`는 공식 홈페이지 링크 중심으로 업데이트합니다. 검색 인용을 보장하는 표준은 아닙니다.
+- 운영 robots.txt: Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, Claude-SearchBot 허용. 운영자 선택에 따라 GPTBot, ClaudeBot, Google-Extended 차단. 미리보기는 크롤링 차단 및 noindex. robots.txt는 협조하는 크롤러의 지침이며 접근 통제 수단은 아닙니다.
+- 검색 노출 후보: /about, /about/author, /about/books, /about/lecture, /book-writing/regular, /book-writing/free-class, /book-writing/published, /writing/21-day, /writing/ebook, /writing/brunch, /writing/one-sentence, /writing/challenge, /bookclub/family, /reading/online. 운영자 검토 후 내용·권한·canonical·200 응답을 확인하고 indexablePaths에 추가하세요. 후기 상세는 실제 콘텐츠·공개 동의 확인 후 검토. /writing/coauthor, /writing/practice, /writing/publishing, 구 블로그 경로, 미완성 무료자료 및 정책/FAQ 임시 페이지, 리디렉션은 현재 정책을 유지합니다.
+- GA4: Google Analytics에서 웹 데이터 스트림을 생성한 뒤 관리 > 데이터 스트림 > 웹 스트림에서 실제 G- 측정 ID를 확인합니다. Vercel Production에만 NEXT_PUBLIC_GA_MEASUREMENT_ID를 설정합니다. 활성화 전 개인정보처리방침을 완성하고 동의 및 철회 흐름을 검토하세요. Google Analytics 데이터 스트림의 향상된 측정(특히 페이지 변경/양식 상호작용), 사용자 제공 데이터, Google Signals, 광고 개인 최적화 등의 불필요한 수집을 끄고 검토를 마친 경우에만 GA4_PRIVACY_REVIEWED=true 를 Production에 추가합니다. 실제 ID와 플래그가 없으면 기존 UI/네트워크 동작에 변화가 없습니다.
+- 활성화 후에는 방문자가 허용할 때만 Google 태그를 로드합니다. 정식 허용 경로만 수동 페이지뷰로 기록하고, 검색·쿼리·해시, 신청/상담/문의 페이지와 입력값은 수집하지 않습니다. 방문 통계 설정에서 철회 가능합니다. 실제 ID로 DebugView 및 네트워크 요청을 검증하기 전 Analytics 항목 완료로 판정하지 않습니다.
+- 운영 승인 후 공개 URL에서 Schema Markup Validator(https://validator.schema.org/), Google Rich Results Test(https://search.google.com/test/rich-results), Google Search Console, SchemaWorks 재진단을 진행합니다. 보호된 미리보기 URL을 억지로 공개하거나 검사 점수용 가짜 태그를 추가하지 않습니다.

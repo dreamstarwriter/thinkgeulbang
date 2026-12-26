@@ -1,0 +1,42 @@
+# 생각글방 글쓰기연구소
+
+> 책을 읽고, 생각을 나누며, 자신의 이야기가 글과 책으로 완성되는 여정을 함께하는 교육 공간입니다. 생각글방 독서논술은 서울 신도림에서 초등·중등 독서논술을 지도합니다.
+
+대표 이현경은 생각글방 글쓰기연구소와 생각글방 독서논술 대표이며, 작가·글쓰기 코치·독서논술 지도 교사입니다. 개인 저서에는 《엄마표 문해력 수업》과 《항상 100점 받는 아이의 독서법》이 있습니다. 공식 페이지의 최신 안내가 우선하며, 모집 상황과 일정은 변경될 수 있습니다.
+
+## 소개와 저서
+- [홈페이지](https://thinkgeulbang.vercel.app/): 생각글방의 교육 분야와 프로그램.
+- [생각글방 소개](https://thinkgeulbang.vercel.app/about): 교육 가치와 활동.
+- [이현경 작가 소개](https://thinkgeulbang.vercel.app/about/author): 경력, 자격 및 강의 활동.
+- [출간 도서](https://thinkgeulbang.vercel.app/about/books): 개인 저서, 공저, 출간 기획, 전자책.
+- [수강생 출간 사례](https://thinkgeulbang.vercel.app/book-writing/published): 실제 출간 도서 사례.
+
+## 책쓰기와 글쓰기
+- [책쓰기 정규과정](https://thinkgeulbang.vercel.app/book-writing/regular): 8주 책쓰기, 주제·목차·집필·퇴고·출간 준비.
+- [책쓰기 무료 특강](https://thinkgeulbang.vercel.app/book-writing/free-class): 책쓰기 시작 안내.
+- [쓰다 보면 작가](https://thinkgeulbang.vercel.app/writing/21-day): 21일 글쓰기 프로그램.
+- [전자책 출간 과정](https://thinkgeulbang.vercel.app/writing/ebook): 전자책 출간 준비.
+- [브런치 작가 도전](https://thinkgeulbang.vercel.app/writing/brunch): 브런치 작가 신청 글쓰기.
+- [1일 1문장](https://thinkgeulbang.vercel.app/writing/one-sentence): 꾸준히 기록하는 글쓰기 입문.
+- [글쓰기 챌린지](https://thinkgeulbang.vercel.app/writing/challenge): 30일 및 100일 글쓰기 챌린지.
+
+## 성장과 독서
+- [자기계발 강의](https://thinkgeulbang.vercel.app/growth/self-development): 드림보드 및 아티스트 웨이.
+- [AI 활용 클래스](https://thinkgeulbang.vercel.app/growth/ai): 홈페이지 제작, 1인 기업 홍보, 네이버 플레이스와 블로그.
+- [엄마와 아이 독서클래스](https://thinkgeulbang.vercel.app/bookclub/family): 독서 습관.
+- [글플러스 온라인 독서논술](https://thinkgeulbang.vercel.app/reading/online): 온라인 읽기·토론·글쓰기 수업.
+- [생각글방 북클럽](https://thinkgeulbang.vercel.app/bookclub/adult): 월간 독서모임.
+
+## 생각글방 독서논술
+- [교습소 소개](https://thinkgeulbang.vercel.app/reading/about): 책을 깊이 읽고 질문·토론·쓰기.
+- [초등 독서논술](https://thinkgeulbang.vercel.app/reading/elementary): 학년별 독서논술.
+- [중등 독서논술](https://thinkgeulbang.vercel.app/reading/middle): 문학·비문학 독해, 문법, 논리적 글쓰기.
+- [방학 특강](https://thinkgeulbang.vercel.app/reading/special): 최신 특강 안내.
+- [수업 후기 및 성장 사례](https://thinkgeulbang.vercel.app/reading/reviews): 공개된 실제 수업 후기.
+- [상담 및 등록 안내](https://thinkgeulbang.vercel.app/reading/consultation): 상담 절차와 오시는 길.
+
+## 블로그·신청·문의
+- [글쓰기연구소 블로그](https://thinkgeulbang.vercel.app/blog/writing-studio): 글쓰기·책쓰기·코칭 칼럼, 네이버 원문 링크.
+- [독서논술 블로그](https://thinkgeulbang.vercel.app/blog/reading-center): 독서교육·글쓰기 팁, 네이버 원문 링크.
+- [프로그램 신청](https://thinkgeulbang.vercel.app/apply): 실제 모집 상태와 신청 방법.
+- [강의 및 협업 문의](https://thinkgeulbang.vercel.app/contact): 기관 출강 및 협업 문의.

@@ -1,3 +1,5 @@
+import { StructuredData } from "@/components/structured-data";
+import { pageStructuredData } from "@/content/structured-data";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import {
@@ -10,6 +12,7 @@ import "./home.css";
 
 export default function Home() {
   return <div className="home-page">
+    <StructuredData data={pageStructuredData("/")!} />
     <Header />
     <main id="main">
       <HeroSection />
