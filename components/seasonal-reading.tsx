@@ -2,7 +2,6 @@ import Image from "next/image";
 import { seasonalRegistration } from "@/content/application-catalog";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { SeasonalPoster } from "@/components/seasonal-poster";
 import { getSeasonalClasses } from "@/content/seasonal-classes.server";
 import { getApplication } from "@/content/application-catalog.server";
 import { RegistrationButton } from "./program-action";
@@ -32,7 +31,7 @@ function SeasonalCard({ item, program }: { item: SeasonalClass; program: Awaited
 }
 
 export async function SeasonalReading() {
-  const { items, showPoster, unavailable } = await getSeasonalClasses();
+  const { items, unavailable } = await getSeasonalClasses();
   const program = await getApplication("seasonal");
   const seasons = new Map<string, SeasonalClass[]>();
   for (const item of items) {
@@ -72,7 +71,6 @@ export async function SeasonalReading() {
             </ul>
             <a className="pill filled" href="tel:01093255365">신청·문의 010-9325-5365</a>
           </div>
-          {showPoster && !program.managed && items.length > 0 && items.every(item => seasonalRegistration(program, item).status === "모집 중") && <SeasonalPoster />}
         </div>
       </section>
     </main>
