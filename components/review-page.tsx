@@ -25,6 +25,16 @@ export async function ProgramReviewList({path, title = "수강 후기", excludeI
 }
 
 export async function FeaturedReviewList() {
-  const items = (await getPublicReviews()).filter(item=>item.featured).slice(0,3);
+  const publicReviews = await getPublicReviews();
+  // Keep the operator-selected featured items first. Fill an unused home slot
+  // only from the already approved/public adult writing text reviews.
+  const featured = publicReviews.filter(item=>item.featured).slice(0,3);
+  const used = new Set(featured.map(item=>item.id));
+  const eligible = publicReviews.filter(item=>!used.has(item.id) && item.type==="text" &&
+    ["book-writing","writing","published"].includes(item.category));
+  const freeClass = eligible.find(item=>item.program==="free-class" &&
+    item.title==="글쓰기를 다시 시작하고 싶어 신청한 무료 특강");
+  const fill = freeClass ? [freeClass,...eligible.filter(item=>item.id!==freeClass.id)] : eligible;
+  const items = [...featured,...fill].slice(0,3);
   return items.length ? <ReviewCards items={items} programs={programs} /> : null;
 }

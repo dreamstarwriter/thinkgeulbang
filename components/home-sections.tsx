@@ -143,7 +143,7 @@ function StoryList({ items, base }: { items: typeof latestPosts; base: string })
 }
 
 export function ReviewSection() {
-  return <section className="wrap panel home-note">
+  return <section className="wrap panel home-note home-reviews">
     <div className="panel-copy"><Heading label="REVIEWS">글쓰기를 통해 달라진 사람들</Heading>
       <p>글쓰기의 시작 · 글쓰기의 변화 · 나의 첫 출간</p>
       <FeaturedReviewList />
@@ -200,6 +200,8 @@ export function ResourcesSection() {
       return <Link href={resource.boardPath ?? resource.path} key={resource.path}><Icon aria-hidden />
         <span><strong>{resource.title}</strong><small>{resource.description}</small></span></Link>;
     })}</div>
+    <div className="actions"><Link className="plain-link" href={freeClass}>책쓰기 무료 특강</Link>
+      <Link className="plain-link" href={regular}>책쓰기 정규과정</Link></div>
   </section>;
 }
 

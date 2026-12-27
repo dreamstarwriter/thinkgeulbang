@@ -113,3 +113,13 @@
     border-radius: inherit;
   }
 }
+
+
+/* Homepage featured reviews only: keep equal cards and a clear space before the CTA. */
+.home-page .home-reviews .panel-copy { width: 100%; min-width: 0; }
+.home-page .home-reviews .review-cards {
+  --detail-card-space: .75rem;
+  --detail-radius: 8px;
+}
+.home-page .home-reviews .review-cards > li { min-width: 0; }
+.home-page .home-reviews .panel-copy > .pill { margin-top: .8rem; }
