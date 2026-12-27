@@ -40,3 +40,36 @@
   .reading-program-detail .reading-program-curriculum .reading-program-grid[data-count] { grid-template-columns: minmax(0, 1fr); }
   .reading-program-detail .reading-program-books .reading-card { padding: clamp(12px, 3vw, 20px); }
 }
+
+/* Separate the closing CTA from the full-width green guidance band. */
+#main.reading-program-detail > .free-writing-cta {
+  padding-block: clamp(20px, 2.5vw, 36px);
+}
+#main.reading-program-detail .free-writing-cta .closing-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem 1.5rem;
+}
+#main.reading-program-detail .free-writing-cta .closing-banner > div:first-child {
+  min-width: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#main.reading-program-detail .free-writing-cta h2 { margin-block: 0; }
+#main.reading-program-detail .free-writing-cta p:empty { display: none; }
+#main.reading-program-detail .reading-program-links {
+  justify-content: flex-end;
+  min-width: 0;
+}
+#main.reading-program-detail .reading-program-links .pill {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0;
+}
+@media (max-width: 960px) {
+  #main.reading-program-detail .free-writing-cta .closing-banner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #main.reading-program-detail .reading-program-links { justify-content: flex-start; }
+}
