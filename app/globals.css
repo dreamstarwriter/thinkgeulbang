@@ -112,3 +112,8 @@ h3,strong,b{font-weight:750}a:hover{text-decoration:underline;text-underline-off
 @media (min-width: 881px) {
   .nav-item-direct-reading > a { padding-inline: 3px 7px; }
 }
+
+/* Keep the nine sitemap groups in two balanced desktop rows. */
+@media (min-width: 1181px) {
+  .site-map-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}

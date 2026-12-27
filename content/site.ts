@@ -39,7 +39,7 @@ export const site: {
 } = {
   name:"생각글방 글쓰기연구소",
   description:"책을 읽고, 생각을 나누며, 자신의 이야기가 글이 되고 책으로 완성되는 여정을 함께합니다.",
-  business:{}, socials:[], contactChannels:[],
+  business:{}, socials:[], contactChannels:[{label:"네이버 톡톡",url:"https://talk.naver.com/WC3E1W"}],
 };
 export const books: {title:string; author?:string; cover:string; description:string}[] = [];
 export type MetricKey = "students" | "books" | "graduates" | "satisfaction";

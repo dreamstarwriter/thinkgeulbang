@@ -20,7 +20,7 @@ export function isIndexablePath(path: string): boolean {
 // on subsequent significant edits; never use the current build/request time.
 export const lastModifiedByPath: Record<(typeof indexablePaths)[number], string> = {
   "/": "2026-12-26",
-  "/site-map": "2026-12-26",
+  "/site-map": "2026-12-27",
   "/growth/self-development": "2026-12-26",
   "/growth/ai": "2026-12-26",
   "/blog/writing-studio": "2026-12-26",
@@ -33,7 +33,7 @@ export const lastModifiedByPath: Record<(typeof indexablePaths)[number], string>
   "/reading/reviews": "2026-12-26",
   "/reading/consultation": "2026-12-27",
   "/apply": "2026-12-26",
-  "/contact": "2026-12-26",
+  "/contact": "2026-12-27",
   "/about": "2026-12-26",
   "/about/author": "2026-12-26",
   "/about/books": "2026-12-26",

@@ -1,5 +1,5 @@
 import Link from "@/components/interaction-feedback";
-import { BookOpen, BookMarked, GraduationCap, PenLine, Sprout, MessagesSquare, Phone, MessageSquare, ArrowUpRight } from "lucide-react";
+import { BookOpen, BookMarked, GraduationCap, PenLine, Sprout, MessagesSquare, Phone, ArrowUpRight } from "lucide-react";
 import { Header } from "./header";
 import { Footer } from "./footer";
 import { RegistrationButton } from "./program-action";
@@ -59,7 +59,7 @@ export async function ApplicationContact({lecture}: {lecture: boolean}) {
   const items = !lecture && seasonal?.visible && !seasonal.managed ? (await getSeasonalClasses()).items : [];
   const programs = directory.filter(row => row.visible).map(row =>
     row.id === "seasonal" ? applySeasonalInfo(row, items) : row);
-  const inquiry = site.contactChannels[0]?.url || "sms:" + dial;
+  const talk = site.contactChannels.find(channel => channel.label === "네이버 톡톡");
 
   return <>
     <Header />
@@ -94,15 +94,15 @@ export async function ApplicationContact({lecture}: {lecture: boolean}) {
           </div>
           <div>
             <p>기관명과 강의 대상, 희망 일정, 주제를 알려 주세요.</p>
-            <a className="pill filled" href={inquiry}>강의 및 협업 문의<ArrowUpRight size={17} aria-hidden /></a>
+            {talk ? <a className="pill filled" href={talk.url} target="_blank" rel="noopener noreferrer">네이버 톡톡 문의하기<ArrowUpRight size={17} aria-hidden /></a>
+              : <a className="pill filled" href={"tel:" + dial}>전화 문의<Phone size={17} aria-hidden /></a>}
           </div>
         </section>}
         {lecture && <section id="program-inquiry" className="application-help">
           <h2>프로그램 수강 문의</h2>
-          <p>관심 있는 프로그램명과 궁금한 점을 문자로 남겨 주세요.</p>
+          <p>관심 있는 프로그램명과 궁금한 점을 아래 번호로 문자 문의해 주세요.</p>
           <div className="application-channels">
             <a className="pill" href={"tel:" + dial}><Phone size={17} aria-hidden />{phone}</a>
-            <a className="pill filled" href={"sms:" + dial}><MessageSquare size={17} aria-hidden />문자 문의하기</a>
           </div>
         </section>}
       </div>
