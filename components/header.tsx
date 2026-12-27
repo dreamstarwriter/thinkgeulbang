@@ -74,7 +74,7 @@ export function Header({reading = false}: {reading?: boolean}) {
         {navigation.map(item => {
           const key = item.path.slice(1).replaceAll("/", "-");
           const opensOnHover = Boolean(item.children?.length);
-          return <div className="nav-item" key={item.path} data-active={pathname === item.path || (item.path === "/contact" && pathname === "/apply") || (!reading && section?.path === item.path) || (pathname === "/reading" && item.path === readingCenterPath)}
+          return <div className={!reading && item.path === "/reading" ? "nav-item nav-item-direct-reading" : "nav-item"} key={item.path} data-active={pathname === item.path || (item.path === "/contact" && pathname === "/apply") || (!reading && section?.path === item.path) || (pathname === "/reading" && item.path === readingCenterPath)}
             onPointerEnter={event => {
               if (opensOnHover && event.pointerType === "mouse" && !mobile) setExpanded(item.path);
             }}

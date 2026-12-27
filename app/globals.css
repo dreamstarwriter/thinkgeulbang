@@ -107,3 +107,8 @@ h3,strong,b{font-weight:750}a:hover{text-decoration:underline;text-underline-off
     align-content: center;
   }
 }
+
+/* Match optical spacing around the main reading link, which has no chevron. */
+@media (min-width: 881px) {
+  .nav-item-direct-reading > a { padding-inline: 3px 7px; }
+}
