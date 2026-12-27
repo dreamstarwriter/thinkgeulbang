@@ -200,8 +200,6 @@ export function ResourcesSection() {
       return <Link href={resource.boardPath ?? resource.path} key={resource.path}><Icon aria-hidden />
         <span><strong>{resource.title}</strong><small>{resource.description}</small></span></Link>;
     })}</div>
-    <div className="actions"><Link className="plain-link" href={freeClass}>책쓰기 무료 특강</Link>
-      <Link className="plain-link" href={regular}>책쓰기 정규과정</Link></div>
   </section>;
 }
 
