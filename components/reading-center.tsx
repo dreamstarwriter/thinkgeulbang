@@ -77,10 +77,16 @@ export async function ReadingCenter() {
       </section>
 
       {winterReadingClass.visible && <section className="program-section-band program-audience">
-        <div className="wrap">
-          <h2>{winterReadingClass.title}</h2>
-          <ul className="reading-subjects">{winterReadingClass.subjects.map(subject => <li key={subject}>{subject}</li>)}</ul>
-          <Link className="pill filled" href={winterReadingClass.href}>방학 특강 안내 보기</Link>
+        <div className="wrap reading-winter-overview">
+          <div className="reading-winter-overview-main">
+            <h2>{winterReadingClass.title}</h2>
+            <ul className="reading-subjects">{winterReadingClass.subjects.map(subject => <li key={subject}>{subject}</li>)}</ul>
+            <Link className="pill filled" href={winterReadingClass.href}>방학 특강 안내 보기</Link>
+          </div>
+          <div className="reading-winter-overview-copy">
+            <h3>{winterReadingClass.introTitle}</h3>
+            <p>{winterReadingClass.intro}</p>
+          </div>
         </div>
       </section>}
 

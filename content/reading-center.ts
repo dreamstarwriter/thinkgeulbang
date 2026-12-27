@@ -11,4 +11,6 @@ export const winterReadingClass = {
   title: "2027 겨울방학 특강",
   subjects: ["한국사", "세계사", "고전인문논술", "중등 국어"],
   href: "/reading/special",
+  introTitle: "새 학년을 준비하는 알찬 방학",
+  intro: "한국사·세계사의 흐름을 이해하고, 고전 읽기와 글쓰기로 사고력과 표현력을 키웁니다. 문법·개념어를 익혀 중등 국어의 기초를 다집니다.",
 };

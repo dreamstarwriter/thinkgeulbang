@@ -39,3 +39,42 @@
   .reading-philosophy { gap: .4rem; }
   .reading-philosophy li { flex-direction: column; font-size: .95rem; }
 }
+
+/* Keep the existing winter-class band padding and left content height. */
+.reading-winter-overview {
+  display: grid;
+  align-items: center;
+  gap: 1.25rem clamp(24px, 4vw, 64px);
+  grid-template-columns: minmax(0, 1fr);
+}
+.reading-winter-overview-copy {
+  min-width: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.reading-winter-overview-copy h3 {
+  margin-bottom: .4rem;
+  color: var(--program-green);
+  font-size: 1.25rem;
+  line-height: 1.4;
+  letter-spacing: -.025em;
+}
+.reading-winter-overview-copy p {
+  max-width: 36rem;
+  line-height: 1.6;
+}
+@media (min-width: 960px) {
+  .reading-winter-overview {
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, 1fr);
+  }
+  .reading-winter-overview-copy {
+    border-inline-start: 1px solid var(--line);
+    padding-inline-start: clamp(20px, 2.5vw, 40px);
+  }
+}
+@media (max-width: 959px) {
+  .reading-winter-overview-copy {
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+  }
+}

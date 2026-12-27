@@ -26,7 +26,7 @@ export const lastModifiedByPath: Record<(typeof indexablePaths)[number], string>
   "/blog/writing-studio": "2026-12-26",
   "/blog/reading-center": "2026-12-26",
   "/bookclub/adult": "2026-12-26",
-  "/reading/about": "2026-12-26",
+  "/reading/about": "2026-12-27",
   "/reading/elementary": "2026-12-26",
   "/reading/middle": "2026-12-26",
   "/reading/special": "2026-12-26",
