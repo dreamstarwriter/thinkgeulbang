@@ -39,7 +39,7 @@ export function ReviewCards({items, programs, filter = false, compare = false, e
         {"images" in item && item.images?.map((image, index) => <button key={compare ? index : image.src} type="button" className="review-photo"
           onClick={()=>{setPhoto(image);dialog.current?.showModal()}} aria-label={image.alt+" 확대"}>
           {compare && <span>{index === 0 ? "지도 전" : "지도 후"}</span>}
-          <Image {...image} unoptimized={image.src.startsWith("https://")} sizes="(max-width: 720px) 90vw, 30vw" />
+          <Image {...image} unoptimized={image.src.startsWith("https://")||image.src.startsWith("/api/review-media/")} sizes="(max-width: 720px) 90vw, 30vw" />
         </button>)}
         {item.body && (item.body.length > 110 ? <details className="review-more"><summary>{item.body.slice(0,105)}… 더 보기</summary><p>{item.body}</p></details> : <p className="review-body">{item.body}</p>)}
         {item.author && <p className="review-author">{item.author}</p>}
@@ -48,7 +48,7 @@ export function ReviewCards({items, programs, filter = false, compare = false, e
     {visible.length > count && <button className="pill" type="button" onClick={()=>setCount(count+pageSize)}>후기 더 보기</button>}
     <dialog ref={dialog} className="review-dialog" aria-label="후기 이미지 확대" onClose={()=>setPhoto(undefined)}>
       <form method="dialog"><button type="submit" className="pill" autoFocus>닫기</button></form>
-      {photo && <Image {...photo} unoptimized={photo.src.startsWith("https://")} sizes="90vw" />}
+      {photo && <Image {...photo} unoptimized={photo.src.startsWith("https://")||photo.src.startsWith("/api/review-media/")} sizes="90vw" />}
     </dialog>
   </div>;
 }

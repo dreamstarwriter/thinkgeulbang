@@ -5,6 +5,8 @@ import { connection } from "next/server";
 import { cache } from "react";
 import { getLocalPublicReviews, type PublicReview } from "./public-reviews";
 import { reviewHeaderStatus, parseReviewRows } from "./review-sheet-rows";
+import { getManagedReviews } from "@/lib/reviews/data";
+import { combineReviews } from "@/lib/reviews/model";
 
 const refreshMs = 5 * 60 * 1000;
 const retryMs = 20 * 1000;
@@ -40,7 +42,7 @@ async function refresh() {
   return items;
 }
 
-export const getPublicReviews = cache(async (): Promise<readonly PublicReview[]> => {
+const getLegacyPublicReviews = cache(async (): Promise<readonly PublicReview[]> => {
   const useSheet = process.env.VERCEL_ENV === "production" || Object.values(configuration()).some(Boolean);
   if (!useSheet) return getLocalPublicReviews();
 
@@ -63,4 +65,10 @@ export const getPublicReviews = cache(async (): Promise<readonly PublicReview[]>
     });
   }
   return pending;
+});
+
+// Existing sheet items are kept. New content is read on request and is never in the legacy cache.
+export const getPublicReviews = cache(async (): Promise<readonly PublicReview[]> => {
+  const [legacy,managed]=await Promise.all([getLegacyPublicReviews(),getManagedReviews()]);
+  return combineReviews(legacy,managed.reviews);
 });
