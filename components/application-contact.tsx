@@ -2,6 +2,8 @@ import Link from "@/components/interaction-feedback";
 import { BookOpen, BookMarked, GraduationCap, PenLine, Sprout, MessagesSquare, Phone, ArrowUpRight } from "lucide-react";
 import { Header } from "./header";
 import { Footer } from "./footer";
+import { ClassPhotoGrid } from "@/components/class-photo-grid";
+import { representativeLecturePhotos } from "@/content/class-photo-archive";
 import { RegistrationButton } from "./program-action";
 import { registrationAction, applicationGroups, applySeasonalInfo } from "@/content/application-catalog";
 import { getApplicationCatalog } from "@/content/application-catalog.server";
@@ -97,6 +99,11 @@ export async function ApplicationContact({lecture}: {lecture: boolean}) {
             {talk ? <a className="pill filled" href={talk.url} target="_blank" rel="noopener noreferrer">네이버 톡톡 문의하기<ArrowUpRight size={17} aria-hidden /></a>
               : <a className="pill filled" href={"tel:" + dial}>전화 문의<Phone size={17} aria-hidden /></a>}
           </div>
+        </section>}
+        {lecture && <section className="application-help application-lecture-gallery">
+          <h2>대표 강의 현장</h2>
+          <ClassPhotoGrid photos={representativeLecturePhotos} />
+          <div className="class-photo-link"><Link className="pill" href="/about/lecture">강의 이력 및 현장 더 보기</Link></div>
         </section>}
         {lecture && <section id="program-inquiry" className="application-help">
           <h2>프로그램 수강 문의</h2>

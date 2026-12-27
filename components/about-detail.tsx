@@ -7,6 +7,8 @@ import { BookTabs, LectureGallery } from "@/components/about-interactive";
 import { activities, authorCareer, authorDirectorships, educationAreas, featuredLectures, lectures, lectureTopics, qualifications } from "@/content/about";
 import { activityStats } from "@/content/activity-stats";
 import { ProgramHighlights } from "@/components/writing-program";
+import { ClassPhotoGrid } from "@/components/class-photo-grid";
+import { legacyClassPhotos } from "@/content/class-photo-archive";
 import "./about.css";
 
 function Institute() {
@@ -110,6 +112,8 @@ function Lectures() {
     <section className="about-section">
       <h2>출강 기관과 강의 주제</h2>
       <dl className="about-lectures">{lectures.map(([org, topic]) => <div key={org + topic}><dt>{org}</dt><dd>{topic}</dd></div>)}</dl>
+      <p className="about-archive-note"><strong>그 밖의 출강 경험</strong> · 경기도교육청, 경기도 평생학습센터, 서울 구로구·동작구·마포구 도서관, 대구·부천 지역 도서관, 경기공유학교</p>
+      <p className="about-archive-note">온라인 1:1 작가 코칭 및 집필 피드백 경험</p>
     </section>
     <section className="about-section">
       <h2>독서·글쓰기 모임</h2>
@@ -118,6 +122,10 @@ function Lectures() {
     <section className="about-section">
       <h2>강의 현장</h2>
       <LectureGallery />
+    </section>
+    <section className="about-section">
+      <h2>수업 현장 스케치</h2>
+      <ClassPhotoGrid photos={legacyClassPhotos} columns={4} />
     </section>
   </>;
 }

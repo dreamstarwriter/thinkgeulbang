@@ -1,5 +1,7 @@
 import { ProgramAction } from "./program-action";
 import { DetailHeroImage } from "@/components/detail-hero-image";
+import Image from "next/image";
+import { legacyClassPhotos } from "@/content/class-photo-archive";
 import { ProgramHighlights } from "@/components/writing-program";
 import Link from "@/components/interaction-feedback";
 import { BookOpen, ClipboardCheck, ImageIcon, Mic, Newspaper } from "lucide-react";
@@ -16,7 +18,7 @@ const activities = [
   { title: "어린이 책 발표회", icon: Mic },
 ];
 
-const gallery = ["아이들이 만든 PPT", "온라인 독서모임", "독서 기록"];
+const gallery = ["온라인 독서모임", "아이들이 만든 PPT", "독서 기록"];
 
 const membership = [
   ["회원 기간", "6개월"],
@@ -67,8 +69,13 @@ export function FamilyReadingClass() {
         <h2>함께 읽고 성장해 온 시간</h2>
         <div className="family-gallery">
           {gallery.map(title => <figure key={title}>
-            <div className="family-photo-placeholder"><ImageIcon aria-hidden="true" /><span>활동 사진 준비 중</span></div>
-            <figcaption>{title}</figcaption>
+            {title === "온라인 독서모임" ? <>
+              <div className="family-photo-archive"><Image src={legacyClassPhotos[2].src} alt={legacyClassPhotos[2].alt} fill unoptimized sizes="(max-width: 720px) 45vw, 30vw" /></div>
+              <figcaption>{legacyClassPhotos[2].caption}</figcaption>
+            </> : <>
+              <div className="family-photo-placeholder"><ImageIcon aria-hidden="true" /><span>활동 사진 준비 중</span></div>
+              <figcaption>{title}</figcaption>
+            </>}
           </figure>)}
         </div>
       </section>
@@ -102,4 +109,4 @@ export function FamilyReadingClass() {
     </main>
     <Footer />
   </>;
-}
+}

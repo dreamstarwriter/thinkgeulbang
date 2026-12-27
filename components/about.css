@@ -110,3 +110,5 @@
 .institute > .writing-class-highlights > .wrap { width: 100%; padding-inline: 1rem; }
 
 .institute > .writing-class-highlights + .institute-section { border-top: 0; }
+
+.about-archive-note { margin-top: .6rem; color: var(--green); font-size: .94rem; line-height: 1.65; }

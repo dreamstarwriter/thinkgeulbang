@@ -6,6 +6,8 @@ import { BookOpen, CalendarClock, CircleCheck, Compass, GraduationCap, HeartHand
 import { ProgramCards, ProgramAudience, ProgramCta, ProgramHero, ProgramHighlights, ProgramProcess } from "@/components/writing-program";
 import { WritingClassFaq } from "@/components/writing-class-faq";
 import { ProgramReviewList } from "@/components/review-page";
+import { ClassPhotoGrid } from "@/components/class-photo-grid";
+import { legacyClassPhotos } from "@/content/class-photo-archive";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { classInformation, courseFaq, curriculum, membershipBenefits, recommendedFor, recruitment } from "@/content/book-writing-class";
@@ -108,6 +110,11 @@ export function BookWritingClass() {
         </div>
       </ProgramProcess>
       <MembershipBenefits />
+      <section className="wrap writing-class-section">
+        <h2>생각글방 온라인 수업 현장</h2>
+        <ClassPhotoGrid photos={legacyClassPhotos.slice(0,2)} columns={2} />
+        <div className="class-photo-link"><Link className="pill" href="/about/lecture">수업 및 강의 현장 더 보기</Link></div>
+      </section>
       <section className="wrap writing-class-section">
         <div className="writing-class-stories">
           <div>

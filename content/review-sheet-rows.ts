@@ -73,6 +73,8 @@ export function parseReviewRows(values: unknown): PublicReview[] {
     const [id, date, category, program, type, cohort, title, body, author, imageUrls, source, consent, visible, featured, rawOrder] =
       columns.map(index => read(row[index]));
     if (consent !== "Y" || visible !== "Y" || !id || idCounts.get(id) !== 1 || !title) continue;
+    // Exact legacy guide/sample row: hide it from public review lists without modifying the owner's Sheet.
+    if (normalize(title) === "실제 후기 내용을 반영한 제목" && normalize(body) === "카카오톡 후기 내용") continue;
 
     const group = reviewGroups.find(group => [group.slug, group.title, ...categoryLabels[group.slug]].some(label => normalize(label) === normalize(category)));
     const programId = group?.programs.find(([id, label]) => id === program || normalize(label) === normalize(program))?.[0];
