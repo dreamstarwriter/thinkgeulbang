@@ -1,5 +1,5 @@
 import { ProgramAction } from "./program-action";
-import { phone, dial } from "@/content/application-channels";
+import { phone } from "@/content/application-channels";
 import { Header } from "./header";
 import { Footer } from "./footer";
 import { ProgramCta } from "./writing-program";
@@ -59,10 +59,6 @@ export function ReadingConsultation() {
               <h3>전화·문자 문의</h3>
               <p>{phone}</p>
               <p>수업 중에는 문자로 문의해 주세요.</p>
-              <div className="reading-consultation-actions">
-                <a href={"tel:" + dial} className="pill">전화하기</a>
-                <a href={"sms:" + dial} className="pill filled">문자 보내기</a>
-              </div>
             </article>
           </div>
         </div>
