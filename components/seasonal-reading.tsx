@@ -7,6 +7,8 @@ import { Footer } from "@/components/footer";
 import { getSeasonalClasses } from "@/content/seasonal-classes.server";
 import { getApplication } from "@/content/application-catalog.server";
 import { RegistrationButton } from "./program-action";
+import { ProgramHero, ProgramHighlights } from "./writing-program";
+import classroom from "../public/images/reading-middle/classroom.webp";
 import type { SeasonalClass } from "@/content/seasonal-classes";
 import "./writing-program.css";
 import "./reading-center.css";
@@ -47,12 +49,18 @@ export async function SeasonalReading() {
   return <>
     <Header reading />
     <main id="main" className="writing-class writing-program reading-center seasonal-reading">
-      <section className="wrap program-section-band seasonal-intro">
-        <p className="eyebrow">SEASONAL CLASS</p>
-        <h1>방학 특강</h1>
-        <p className="writing-class-subtitle">방학, 읽기와 쓰기의 깊이를 더하는 시간</p>
+      <ProgramHero eyebrow="SEASONAL CLASS" title="방학 특강"
+        subtitle="방학, 읽기와 쓰기의 깊이를 더하는 시간"
+        image={classroom} alt="생각글방 독서논술 교습소 수업 공간"
+        action={<a className="pill filled" href="#seasonal-classes">방학 특강 모집 안내</a>}>
         <p>학기 중 미뤄 두었던 공부를 채우고, 다음 학년을 준비하는 생각글방 방학 특강입니다.</p>
-      </section>
+      </ProgramHero>
+      <ProgramHighlights label="방학 특강 학습 영역" items={[
+        ["역사 흐름과 핵심 사건 이해", "한국사"],
+        ["세계 역사와 문화 이해", "세계사"],
+        ["고전 읽기와 생각 글쓰기", "고전인문논술"],
+        ["국어 문법과 교과 개념어", "문법·개념어"],
+      ]} />
 
       {[...seasons].map(([season, classes], index) => <section className="wrap program-section-band seasonal-list" key={season} id={index === 0 ? "seasonal-classes" : undefined}>
         <h2>{season} 모집 안내</h2>
