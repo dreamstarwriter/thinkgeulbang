@@ -200,14 +200,15 @@ export function ResourcesSection() {
       return <Link href={resource.boardPath ?? resource.path} key={resource.path}><Icon aria-hidden />
         <span><strong>{resource.title}</strong><small>{resource.description}</small></span></Link>;
     })}</div>
-    <div className="actions"><Link className="plain-link" href={freeClass}>책쓰기 무료 특강</Link>
-      <Link className="plain-link" href={regular}>책쓰기 정규과정</Link></div>
   </section>;
 }
 
 export function ReadingSection() {
-  return <section className="wrap panel home-feature">
-    <Image className="panel-image" src="/images/reading.png" width={204} height={125} alt="" />
+  return <section className="panel home-link-card">
+    <div className="home-link-image">
+      <Image src="/images/reading.png" alt="" fill
+        sizes="(max-width: 760px) 100vw, (max-width: 1000px) 33vw, 230px" />
+    </div>
     <div className="panel-copy"><Heading label="THINKGEULBANG READING">우리 아이도 함께 성장하는 곳</Heading>
       <p><strong>신도림 생각글방 독서논술</strong> · 정독 · 질문 · 토론 · 쓰기</p>
       <p>초등부터 중등까지 깊이 읽고 스스로 생각하며 자신의 언어로 표현하는 힘을 기릅니다.</p>
@@ -217,8 +218,11 @@ export function ReadingSection() {
 }
 
 export function BlogSection() {
-  return <section className="wrap panel home-feature">
-    <Image className="panel-image" src="/images/blog.png" width={205} height={125} alt="" />
+  return <section className="panel home-link-card">
+    <div className="home-link-image">
+      <Image src="/images/blog.png" alt="" fill
+        sizes="(max-width: 760px) 100vw, (max-width: 1000px) 33vw, 230px" />
+    </div>
     <div className="panel-copy"><Heading label="BLOG & NEWS">생각글방의 새로운 이야기</Heading>
       <p>글쓰기 칼럼, 책쓰기와 독서교육 이야기, 프로그램 모집 소식</p>
       <StoryList items={latestPosts.slice(0, 4)} base="/blog" />

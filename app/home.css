@@ -123,3 +123,49 @@
 }
 .home-page .home-reviews .review-cards > li { min-width: 0; }
 .home-page .home-reviews .panel-copy > .pill { margin-top: .8rem; }
+
+/* Paired home links: keep the established panels, images and CTA styles. */
+.home-page .home-link-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: .8rem;
+  margin-block: .75rem;
+}
+.home-page .home-link-pair .home-link-card {
+  display: grid;
+  grid-template-columns: minmax(0, min(33%, 230px)) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+}
+.home-page .home-link-image {
+  position: relative;
+  min-height: 170px;
+  overflow: hidden;
+}
+.home-page .home-link-image img { object-fit: cover; object-position: center; }
+.home-page .home-link-card .panel-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: .9rem 1rem;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.home-page .home-link-card .home-heading h2 { font-size: clamp(1.25rem, 1.65vw, 1.7rem); }
+.home-page .home-link-card .panel-copy > .pill {
+  margin-top: auto;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+@media (max-width: 1000px) {
+  .home-page .home-link-pair { grid-template-columns: minmax(0, 1fr); }
+  .home-page .home-link-pair .home-link-card { grid-template-columns: minmax(0, 33%) minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .home-page .home-link-pair .home-link-card { grid-template-columns: minmax(0, 1fr); }
+  .home-page .home-link-image { min-height: 0; height: 125px; }
+  .home-page .home-link-card .panel-copy { padding: .75rem; }
+}

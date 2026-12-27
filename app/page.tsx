@@ -23,8 +23,10 @@ export default function Home() {
       <ReviewSection />
       <BookclubSection />
       <ResourcesSection />
-      <ReadingSection />
-      <BlogSection />
+      <div className="wrap home-link-pair">
+        <BlogSection />
+        <ReadingSection />
+      </div>
       <FAQSection />
       <ClosingSection />
     </main>
