@@ -169,3 +169,38 @@
   .home-page .home-link-image { min-height: 0; height: 125px; }
   .home-page .home-link-card .panel-copy { padding: .75rem; }
 }
+
+/* Program first, then equal-size author and student publication panels. */
+.home-page .home-proof-pair .home-proof-author {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding: .9rem 1rem;
+}
+.home-page .home-proof-pair .author-intro {
+  width: 100%;
+  min-width: 0;
+  grid-template-rows: auto auto 1fr;
+}
+.home-page .home-proof-pair .author-profile h2 {
+  font-size: clamp(1.25rem, 1.65vw, 1.7rem);
+}
+.home-page .home-proof-pair .author-description {
+  display: flex;
+  flex-direction: column;
+}
+.home-page .home-proof-pair .author-links {
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 30px;
+  margin-top: auto;
+  padding-top: .4rem;
+}
+.home-page .home-proof-pair .home-proof-published .carousel {
+  max-width: 100%;
+  width: 100%;
+  padding: .4rem 0;
+}
+@media (max-width: 760px) {
+  .home-page .home-proof-pair .home-proof-author { padding: .75rem; }
+}

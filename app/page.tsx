@@ -17,9 +17,11 @@ export default function Home() {
     <main id="main">
       <HeroSection />
       <ActivityStats />
-      <AuthorSection />
       <ProgramSection />
-      <PublishedSection />
+      <div className="wrap home-link-pair home-proof-pair">
+        <AuthorSection />
+        <PublishedSection />
+      </div>
       <ReviewSection />
       <BookclubSection />
       <ResourcesSection />

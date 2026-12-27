@@ -123,13 +123,16 @@ export function RoadmapSection() {
 }
 
 export function PublishedSection() {
-  return <section className="wrap panel published home-feature">
-    <Image className="panel-image" src="/images/published.png" width={294} height={154} alt="책상 위에 놓인 책" />
+  return <section className="panel home-link-card home-proof-published">
+    <div className="home-link-image">
+      <Image src="/images/published.png" alt="책상 위에 놓인 책" fill
+        sizes="(max-width: 760px) 100vw, (max-width: 1000px) 33vw, 230px" />
+    </div>
     <div className="panel-copy"><Heading label="OUR BOOKS">생각글방에서, 이렇게 책을 출간했어요.</Heading>
       <p>평범한 일상의 경험이 한 권의 책으로 완성되는 순간. 생각글방에서 글쓰기를 시작하고 자신의 이야기를 책으로 완성한 사람들을 만나보세요.</p>
+      <BookCarousel items={books} />
       <Button href="/book-writing/published">출간 도서 및 작가 이야기</Button>
     </div>
-    <BookCarousel items={books} />
   </section>;
 }
 
@@ -153,7 +156,7 @@ export function ReviewSection() {
 }
 
 export function AuthorSection() {
-  return <section className="wrap home-author author-profile" aria-labelledby="author-heading">
+  return <section className="panel home-author author-profile home-proof-author" aria-labelledby="author-heading">
     <div className={author.photo ? "author-intro has-portrait" : "author-intro"}>
       {author.photo && <div className="author-portrait">
         <Image src={author.photo} alt={author.name + " 작가"} fill sizes="(max-width: 760px) 90px, 110px" />
