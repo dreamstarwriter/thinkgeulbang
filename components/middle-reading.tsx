@@ -5,8 +5,6 @@ import workbook from "../public/images/reading-middle/workbook.webp";
 import stories from "../public/images/reading-middle/short-stories.webp";
 import korean from "../public/images/reading-middle/korean.webp";
 import grammar from "../public/images/reading-middle/grammar.webp";
-import writing from "../public/images/reading-middle/writing-example.webp";
-import feedback from "../public/images/reading-middle/feedback-example.webp";
 
 export const middleReadingPath = "/reading/middle";
 export const middleReadingMetadata = {
@@ -33,11 +31,6 @@ const books = [
   { title: "한국단편소설 40", image: stories },
   { title: "꿈틀 중학국어", image: korean },
   { title: "빠작 첫 문법", image: grammar },
-];
-
-const examples = [
-  { image: writing, caption: "중등 학생 글쓰기 발췌" },
-  { image: feedback, caption: "문장 표현 개별 첨삭 발췌" },
 ];
 
 const methods = [
@@ -67,7 +60,6 @@ export function MiddleReading() {
     guidanceIntro: "주제에 맞는 글쓰기, 타당한 근거, 논리적인 문단 구성, 자연스러운 문장 표현까지 학생별로 지도합니다.",
     guidance: ["어휘·개념어", "주간 생각글방", "글쓰기", "개별 첨삭"],
     guidanceNote: "주간 생각글방 · 교과 개념어를 복습하고 읽기와 글쓰기 과제를 이어갑니다.",
-    examples,
     closingTitle: "고등 국어까지 이어지는 읽기와 쓰기의 힘",
     closingDescription: "",
     closingConsultationLabel: "중등 독서논술 상담 신청",
