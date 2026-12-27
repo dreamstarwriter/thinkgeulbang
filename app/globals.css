@@ -84,6 +84,8 @@ h3,strong,b{font-weight:750}a:hover{text-decoration:underline;text-underline-off
   .mobile-actions { position: fixed; inset: auto 0 0; z-index: 3; display: grid; grid-template-columns: 1fr 1fr;
     gap: .5rem; padding: .5rem 1rem calc(.5rem + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); }
   .mobile-actions .pill { display: grid; place-items: center; min-height: 44px; }
+  /* The expanded navigation takes precedence over the fixed quick actions. */
+  .home-page:has(.site-header #menu-toggle[aria-expanded="true"]) .mobile-actions { display: none; }
 }
 @media (max-width: 420px) {
   .bookclubs { grid-template-columns: 1fr; }

@@ -197,7 +197,7 @@ export function ResourcesSection() {
     <Heading label="FREE RESOURCES">글쓰기의 첫걸음, 무료로 시작하세요.</Heading>
     <div className="resource-grid">{resources.slice(0, 3).map((resource, index) => {
       const Icon = icons[index];
-      return <Link href={resource.path} key={resource.path}><Icon aria-hidden />
+      return <Link href={resource.boardPath ?? resource.path} key={resource.path}><Icon aria-hidden />
         <span><strong>{resource.title}</strong><small>{resource.description}</small></span></Link>;
     })}</div>
     <div className="actions"><Link className="plain-link" href={freeClass}>책쓰기 무료 특강</Link>

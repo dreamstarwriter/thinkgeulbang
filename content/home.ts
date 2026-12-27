@@ -18,7 +18,7 @@ export const roadmap = [
 type FAQ = { question: string; answer?: string; href: string };
 export const faq: FAQ[] = [
   { question: "글쓰기를 처음 시작해도 참여할 수 있나요?", href: "/book-writing/free-class" },
-  { question: "책을 쓰고 싶은데 주제가 없어도 되나요?", href: "/resources/book-topic" },
+  { question: "책을 쓰고 싶은데 주제가 없어도 되나요?", href: "/news/resources/book-topic" },
   { question: "온라인 수업은 어떻게 진행되나요?", href: "/book-writing/regular" },
   { question: "수업 중 글쓰기 피드백을 받을 수 있나요?", href: "/contact" },
   { question: "수업 신청은 어떻게 하나요?", href: "/apply" },

@@ -3,6 +3,12 @@
 .bookclub-page h2, .bookclub-page h3 { text-align: left; }
 .bookclub-page .pill { display: inline-flex; min-height: 44px; align-items: center; white-space: normal; }
 .bookclub-section, .bookclub-page .review-content { padding-block: clamp(20px, 3vw, 36px); }
+.bookclub-schedule {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(22px, 4vw, 48px);
+}
+.bookclub-session, .bookclub-session-info { min-width: 0; }
 .bookclub-current {
   display: grid;
   grid-template-columns: minmax(110px, 190px) minmax(0, 1fr);
@@ -31,4 +37,13 @@
 @media (max-width: 720px) {
   .bookclub-activities { grid-template-columns: minmax(0, 1fr); }
   .bookclub-archive { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 940px) {
+  .bookclub-schedule { grid-template-columns: minmax(0, 1fr); }
+  .bookclub-session + .bookclub-session { border-top: 1px solid var(--line); padding-top: clamp(20px, 3vw, 30px); }
+}
+@media (max-width: 480px) {
+  .bookclub-current { grid-template-columns: minmax(94px, 35%) minmax(0, 1fr); align-items: start; }
+  .bookclub-session-info { overflow-wrap: anywhere; word-break: keep-all; }
 }

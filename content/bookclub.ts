@@ -12,9 +12,9 @@ type BookClubSession = {
   author: string;
   coverUrl: string;
   fee: number;
-  announcementUrl: string;
+  announcementUrl?: string;
   applicationUrl?: string;
-  status: "open" | "closed";
+  status: "open" | "planned" | "closed";
 };
 
 export const bookClubSessions: readonly BookClubSession[] = [
@@ -27,6 +27,15 @@ export const bookClubSessions: readonly BookClubSession[] = [
     fee: 10000,
     announcementUrl: "https://blog.naver.com/elbehk/224509717008",
     status: "open",
+  },
+  {
+    cohort: 35,
+    startsAt: "2027-01-26T10:00:00+09:00",
+    title: "사피엔스",
+    author: "유발 하라리",
+    coverUrl: "https://image.yes24.com/goods/23030284/xl",
+    fee: 10000,
+    status: "planned",
   },
 ];
 

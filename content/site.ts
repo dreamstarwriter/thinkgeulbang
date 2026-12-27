@@ -50,9 +50,9 @@ export const previewMetrics: Record<MetricKey, string> = {
   graduates:"100+ 명",
   satisfaction:"4.9 / 5.0",
 };
-export const resources: {path:string; title:string; description:string; accessUrl?:string}[] = [
-  {path:"/resources/ebook-guide",title:"전자책 쓰는 법 A to Z",description:"전자책을 기획하고 원고를 준비하는 과정을 살펴봅니다."},
-  {path:"/resources/book-topic",title:"내 책 주제 찾기 워크시트",description:"나의 경험에서 한 권의 책이 될 주제를 찾아봅니다."},
-  {path:"/resources/community",title:"카톡 예비작가방",description:"책쓰기를 준비하는 사람들과 소식을 나누는 공간입니다."},
+export const resources: {path:string; title:string; description:string; accessUrl?:string; boardPath?:string}[] = [
+  {path:"/resources/ebook-guide",boardPath:"/news/resources/ebook-guide",title:"전자책 쓰는 법 A to Z",description:"전자책을 기획하고 원고를 준비하는 과정을 살펴봅니다."},
+  {path:"/resources/book-topic",boardPath:"/news/resources/book-topic",title:"내 책 주제 찾기 워크시트",description:"나의 경험에서 한 권의 책이 될 주제를 찾아봅니다."},
+  {path:"/resources/community",boardPath:"/news/notices/community",title:"카톡 예비작가방",description:"책쓰기를 준비하는 사람들과 소식을 나누는 공간입니다."},
   {path:"/resources/diagnosis",title:"우리 아이 글쓰기 진단",description:"아이의 읽기와 글쓰기 습관을 살펴봅니다."},
 ];
