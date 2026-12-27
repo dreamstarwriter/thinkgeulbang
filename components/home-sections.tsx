@@ -1,6 +1,6 @@
 import { FeaturedReviewList } from "@/components/review-page";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/interaction-feedback";
 import { BookOpen, Lightbulb, Pencil, Users, FileText, NotebookPen, MessageCircle, UserRound } from "lucide-react";
 import type { ReactNode } from "react";
 import { BookCarousel } from "@/components/book-carousel";

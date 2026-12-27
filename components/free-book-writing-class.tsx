@@ -1,6 +1,6 @@
 import { ProgramAction } from "./program-action";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/interaction-feedback";
 import { ProgramCards, ProgramAudience, ProgramCta, ProgramHero, ProgramHighlights, ProgramEnrollment } from "@/components/writing-program";
 import { getPublicReviews } from "@/content/reviews.server";
 import { ProgramReviewList } from "@/components/review-page";

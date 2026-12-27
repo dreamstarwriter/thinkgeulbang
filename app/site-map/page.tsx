@@ -1,6 +1,6 @@
 import { StructuredData } from "@/components/structured-data";
 import { pageStructuredData } from "@/content/structured-data";
-import Link from "next/link";
+import Link from "@/components/interaction-feedback";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { admissions, sections, sectionMenus } from "@/content/routes";

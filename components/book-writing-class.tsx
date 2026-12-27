@@ -1,7 +1,7 @@
 import { ProgramAction } from "./program-action";
 import Image from "next/image";
 import { publishedAuthorBooks } from "@/content/published-authors";
-import Link from "next/link";
+import Link from "@/components/interaction-feedback";
 import { BookOpen, CalendarClock, CircleCheck, Compass, GraduationCap, HeartHandshake, LibraryBig, ListChecks, MessageSquare, NotebookPen, PenLine, Send, Users } from "lucide-react";
 import { ProgramCards, ProgramAudience, ProgramCta, ProgramHero, ProgramHighlights, ProgramProcess } from "@/components/writing-program";
 import { WritingClassFaq } from "@/components/writing-class-faq";

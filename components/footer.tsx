@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/interaction-feedback";
 import { Brand } from "./header";
 import { site } from "@/content/site";
 

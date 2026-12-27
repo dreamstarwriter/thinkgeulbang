@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/interaction-feedback";
 import { Header } from "./header";
 import { Footer } from "./footer";
 import { ReviewCards } from "./review-cards";

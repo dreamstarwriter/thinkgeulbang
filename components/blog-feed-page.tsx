@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link, { PendingButton } from "@/components/interaction-feedback";
 import { StructuredData } from "./structured-data";
 import { canonicalUrl } from "@/content/seo-origin";
 import { connection } from "next/server";
@@ -56,9 +56,9 @@ export async function BlogFeedPage({feedKey, query}: {feedKey: BlogFeedKey; quer
             <a className="pill" href={feed.instagram} target="_blank" rel="noopener noreferrer" aria-label="인스타그램 바로가기"><Instagram size={18} aria-hidden /></a>
           </div>
         </div>
-        {state === "ready" && <form className="blog-feed-search" action={feed.path} role="search">
+        {state === "ready" && <form data-native-feedback className="blog-feed-search" action={feed.path} role="search">
           <label><span className="sr-only">칼럼 검색</span><input name="q" type="search" maxLength={100} defaultValue={search} placeholder="제목이나 요약 검색" /></label>
-          <button className="pill" type="submit">검색</button>
+          <PendingButton pendingLabel="검색 중…" className="pill" type="submit">검색</PendingButton>
           {search && <Link href={feed.path}>검색 초기화</Link>}
         </form>}
         {visible.length ? <ul className="blog-post-list">{visible.map(post =>

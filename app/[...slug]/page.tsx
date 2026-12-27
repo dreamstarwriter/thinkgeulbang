@@ -13,7 +13,7 @@ import { ReadingCenter } from "@/components/reading-center";
 import { readingCenterMetadata, readingCenterPath } from "@/content/reading-center";
 import { ReviewPage, ProgramReviewList } from "@/components/review-page";
 import { reviewGroups } from "@/content/review-groups";
-import Link from "next/link";
+import Link from "@/components/interaction-feedback";
 import Image from "next/image";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Header } from "@/components/header";

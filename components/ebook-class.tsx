@@ -3,7 +3,7 @@ import { DetailHeroImage } from "@/components/detail-hero-image";
 import { ProgramHighlights } from "@/components/writing-program";
 import { ProgramReviewList } from "@/components/review-page";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/interaction-feedback";
 import { Check } from "lucide-react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";

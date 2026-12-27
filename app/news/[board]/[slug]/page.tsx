@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/interaction-feedback";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";

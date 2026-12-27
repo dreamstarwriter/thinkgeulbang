@@ -1,6 +1,6 @@
 import { DetailHeroImage } from "@/components/detail-hero-image";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/interaction-feedback";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { BookTabs, LectureGallery } from "@/components/about-interactive";

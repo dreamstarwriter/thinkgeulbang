@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { PendingButton } from "@/components/interaction-feedback";
 import { useRef, useState } from "react";
 import map from "../public/images/reading-center/directions.png";
 import "./reading-directions.css";
@@ -13,8 +14,11 @@ export function ReadingDirections() {
   const dialog = useRef<HTMLDialogElement>(null);
   const addressField = useRef<HTMLTextAreaElement>(null);
   const [message, setMessage] = useState("");
+  const [copying, setCopying] = useState(false);
 
   async function copyAddress() {
+    if (copying) return;
+    setCopying(true);
     try {
       await navigator.clipboard.writeText(address);
       setMessage("주소를 복사했습니다.");
@@ -22,6 +26,8 @@ export function ReadingDirections() {
       addressField.current?.focus();
       addressField.current?.select();
       setMessage("주소를 선택했습니다. 복사 단축키를 사용해 주세요.");
+    } finally {
+      setCopying(false);
     }
   }
 
@@ -43,7 +49,7 @@ export function ReadingDirections() {
         <div className="reading-directions-actions">
           <a className="pill filled" href={"https://map.naver.com/p/search/" + query} target="_blank" rel="noopener noreferrer">네이버 지도 보기</a>
           <a className="pill" href={"https://map.kakao.com/link/map/" + encodeURIComponent("태영프라자 4층 생각글방 독서논술") + ",37.506411,126.8834157"} target="_blank" rel="noopener noreferrer">카카오맵 보기</a>
-          <button type="button" className="pill" onClick={copyAddress}>주소 복사</button>
+          <PendingButton type="button" className="pill" onClick={copyAddress} busy={copying} pendingLabel="복사 중…">주소 복사</PendingButton>
         </div>
         <p role="status">{message}</p>
       </div>

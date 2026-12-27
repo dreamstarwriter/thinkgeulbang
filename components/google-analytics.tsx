@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/interaction-feedback";
 import Script from "next/script";
 import { indexablePaths } from "@/content/seo-paths";
 

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/interaction-feedback";
 import { BookOpen, BookMarked, GraduationCap, PenLine, Sprout, MessagesSquare, Phone, MessageSquare, ArrowUpRight } from "lucide-react";
 import { Header } from "./header";
 import { Footer } from "./footer";

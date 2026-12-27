@@ -1,5 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
-import Link from "next/link";
+import Link from "@/components/interaction-feedback";
 import type { LucideIcon } from "lucide-react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";

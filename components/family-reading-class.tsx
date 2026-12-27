@@ -1,7 +1,7 @@
 import { ProgramAction } from "./program-action";
 import { DetailHeroImage } from "@/components/detail-hero-image";
 import { ProgramHighlights } from "@/components/writing-program";
-import Link from "next/link";
+import Link from "@/components/interaction-feedback";
 import { BookOpen, ClipboardCheck, ImageIcon, Mic, Newspaper } from "lucide-react";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
