@@ -1,0 +1,42 @@
+/* Only the two shared elementary/middle detail pages use these rules. */
+.reading-program-detail .reading-program-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.7vw, 24px);
+}
+.reading-program-detail .reading-program-grid[data-count="4"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.reading-program-detail .reading-program-grid > .reading-card {
+  min-width: 0;
+  margin: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.reading-program-detail .reading-program-grid h3 {
+  font-size: var(--detail-card-heading, 1.15rem);
+  line-height: 1.35;
+}
+.reading-program-goals { margin-top: .5rem; padding-left: 1.2em; list-style: disc; }
+.reading-program-detail .reading-program-books img {
+  width: 100%; height: clamp(120px, 16vw, 220px); object-fit: contain; margin-bottom: .65rem;
+}
+.reading-program-detail .reading-program-note { margin-top: .9rem; word-break: keep-all; overflow-wrap: anywhere; }
+.reading-program-detail .program-points > li:nth-child(2) { background: var(--program-mint); color: var(--program-green); }
+.reading-program-detail .program-points > li:nth-child(3) { background: var(--program-green); color: #fff; }
+.reading-program-detail .reading-program-progress li { padding: .75rem; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+.reading-program-examples { margin-top: 1.4rem; }
+.reading-program-examples img {
+  width: 100%; height: clamp(240px, 30vw, 420px); object-fit: contain; border-radius: 12px; background: var(--paper);
+}
+.reading-program-examples figcaption { font-size: .9rem; margin-top: .4rem; }
+.reading-program-links { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; }
+.reading-program-links a:not(.pill) { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 900px) {
+  .reading-program-detail .reading-program-grid[data-count] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reading-program-detail .reading-program-progress { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .reading-program-detail .reading-program-curriculum .reading-program-grid[data-count] { grid-template-columns: minmax(0, 1fr); }
+  .reading-program-detail .reading-program-books .reading-card { padding: clamp(12px, 3vw, 20px); }
+}

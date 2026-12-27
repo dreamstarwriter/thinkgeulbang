@@ -1,17 +1,9 @@
-import Image from "next/image";
-import Link from "next/link";
 import { BookOpen, Newspaper, MessagesSquare, PenLine } from "lucide-react";
-import { Header } from "@/components/header";
-import { Footer } from "@/components/footer";
-import { ProgramCards, ProgramCta, ProgramHero, ProgramHighlights } from "@/components/writing-program";
-import { ProgramReviewList } from "@/components/review-page";
-import { readingConsultationPath } from "@/content/reading-center";
+import { ReadingProgramLayout } from "@/components/reading-program-layout";
 import classroom from "../public/images/reading-elementary/lesson.webp";
 import gradeTwo from "../public/images/reading-elementary/grade-2.webp";
 import gradeFour from "../public/images/reading-elementary/grade-4.webp";
 import gradeSix from "../public/images/reading-elementary/grade-6.webp";
-import "./reading-center.css";
-import "./elementary-reading.css";
 
 export const elementaryReadingPath = "/reading/elementary";
 
@@ -43,68 +35,27 @@ const materials = [
 const progress = ["독해력·글쓰기 진단", "학년별 어휘 과제 및 시험", "매주 글쓰기와 개별 첨삭", "학생별 글쓰기 성장 관리"];
 
 export function ElementaryReading() {
-  return <>
-    <Header reading />
-    <main id="main" className="writing-class writing-program reading-center elementary-reading">
-      <ProgramHero eyebrow="ELEMENTARY READING & WRITING" title="초등 독서논술"
-        subtitle="책을 읽는 힘에서 생각을 쓰는 힘까지"
-        image={classroom} alt="학생 얼굴을 가린 생각글방 초등 독서논술 수업 사진"
-        action={<Link className="pill filled" href={readingConsultationPath}>수업 상담 신청</Link>}>
-        <p>책의 특성에 맞게 읽고, 질문하고, 자신의 생각을 글로 표현합니다. 스스로 글을 구성하고 완성하는 힘을 기릅니다.</p>
-      </ProgramHero>
-
-      <ProgramHighlights label="월간 수업 구성" heading="월간 수업 구성" items={[
-        ["필독서 읽기", "월 2회"], ["신문논술", "월 1회"], ["토론 수업", "월 1회"], ["글쓰기 및 개별 첨삭", "매주"],
-      ]} />
-
-      <section className="wrap program-section-band">
-        <h2>학년별로 자라는 읽기와 쓰기의 힘</h2>
-        <p className="program-intro">학년별 교육 목표입니다. 실제 모집 학년은 상담 시 확인해 주세요.</p>
-        <div className="elementary-roadmap">{roadmap.map(({ grade, title, goals }) =>
-          <article className="reading-card" key={grade}>
-            <p className="eyebrow">{grade}</p><h3>{title}</h3>
-            <ul>{goals.map(goal => <li key={goal}>{goal}</li>)}</ul>
-          </article>)}</div>
-      </section>
-
-      <section className="program-section-band program-audience">
-        <div className="wrap">
-          <h2>책의 특성에 맞게 읽고, 목적에 맞게 씁니다.</h2>
-          <p className="program-intro">정독으로 어휘와 핵심 내용을 확인합니다. 질문하고 토론한 뒤 개요를 짜고, 한 편의 글을 쓰며 문장 피드백을 받습니다.</p>
-          <ProgramCards items={methods} prefix="POINT" />
-        </div>
-      </section>
-
-      <section className="wrap program-section-band">
-        <h2>생각글방 자체 제작 교재</h2>
-        <ul className="elementary-roadmap elementary-materials">{materials.map(({ title, image }) =>
-          <li className="reading-card" key={title}>
-            <Image src={image} alt={title + " 표지"} sizes="(max-width: 720px) 45vw, 20vw" />
-            <h3>{title}</h3>
-          </li>)}</ul>
-      </section>
-
-      <section className="program-section-band program-steps">
-        <div className="wrap">
-          <h2>매주 읽고 쓰며 성장합니다.</h2>
-          <ol className="reading-philosophy elementary-four">{progress.map((item, index) =>
-            <li key={item} className={index === 1 ? "elementary-vocabulary-step" : undefined}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{item}</li>)}</ol>
-        </div>
-      </section>
-
-      <section className="wrap program-section-band">
-        <h2>수업 준비 안내</h2>
-        <p>필독서는 3개월 단위로 안내하며, 자체 제작 교재는 매월 첫째 주에 전달합니다. 수업 전 도서를 읽고 어휘 과제를 준비합니다.</p>
-      </section>
-
-      <ProgramReviewList path={elementaryReadingPath} />
-      <ProgramCta title="스스로 읽고, 생각하고, 쓰는 아이" description="생각글방에서 읽기와 쓰기의 힘을 함께 키워 갑니다.">
-        <div className="elementary-links">
-          <Link className="pill" href={readingConsultationPath}>상담 및 체험수업 신청</Link>
-          <Link href="/reading/reviews">수업 후기 및 성장 사례</Link>
-        </div>
-      </ProgramCta>
-    </main>
-    <Footer reading />
-  </>;
+  return <ReadingProgramLayout program={{
+    path: elementaryReadingPath,
+    eyebrow: "ELEMENTARY READING & WRITING", title: "초등 독서논술",
+    subtitle: "책을 읽는 힘에서 생각을 쓰는 힘까지",
+    introduction: "책의 특성에 맞게 읽고, 질문하고, 자신의 생각을 글로 표현합니다. 스스로 글을 구성하고 완성하는 힘을 기릅니다.",
+    classroom, classroomAlt: "학생 얼굴을 가린 생각글방 초등 독서논술 수업 사진",
+    consultationLabel: "수업 상담 신청",
+    highlightsLabel: "월간 수업 구성",
+    highlights: [["필독서 읽기", "월 2회"], ["신문논술", "월 1회"], ["토론 수업", "월 1회"], ["글쓰기 및 개별 첨삭", "매주"]],
+    curriculumTitle: "학년별로 자라는 읽기와 쓰기의 힘",
+    curriculumIntro: "학년별 교육 목표입니다. 실제 모집 학년은 상담 시 확인해 주세요.",
+    curriculum: roadmap.map(({ grade, title, goals }) => ({ label: grade, title, goals })),
+    methodsIntro: "책의 특성에 맞게 읽고, 목적에 맞게 씁니다. 정독으로 어휘와 핵심 내용을 확인합니다. 질문하고 토론한 뒤 개요를 짜고, 한 편의 글을 쓰며 문장 피드백을 받습니다.",
+    methods,
+    materialsIntro: "생각글방 자체 제작 교재",
+    materials,
+    guidanceIntro: "매주 읽고 쓰며 성장합니다.",
+    guidance: progress,
+    guidanceNote: "수업 준비 안내 · 필독서는 3개월 단위로 안내하며, 자체 제작 교재는 매월 첫째 주에 전달합니다. 수업 전 도서를 읽고 어휘 과제를 준비합니다.",
+    closingTitle: "스스로 읽고, 생각하고, 쓰는 아이",
+    closingDescription: "생각글방에서 읽기와 쓰기의 힘을 함께 키워 갑니다.",
+    closingConsultationLabel: "상담 및 체험수업 신청",
+  }} />;
 }
