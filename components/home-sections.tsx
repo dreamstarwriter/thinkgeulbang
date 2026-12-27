@@ -156,25 +156,21 @@ export function ReviewSection() {
 }
 
 export function AuthorSection() {
-  return <section className="panel home-author author-profile home-proof-author" aria-labelledby="author-heading">
-    <div className={author.photo ? "author-intro has-portrait" : "author-intro"}>
-      {author.photo && <div className="author-portrait">
-        <Image src={author.photo} alt={author.name + " 작가"} fill sizes="(max-width: 760px) 90px, 110px" />
-      </div>}
-      <div className="author-title">
+  return <section className="panel home-link-card home-proof-author" aria-labelledby="author-heading">
+    <div className="home-link-image">
+      <Image src={author.photo ?? "/images/about/lee-hyunkyung.jpg"} alt={author.name + " 작가 프로필"} fill
+        sizes="(max-width: 760px) 100vw, (max-width: 1000px) 33vw, 230px" />
+    </div>
+    <div className="panel-copy">
+      <div className="home-heading">
         <p className="eyebrow">FOUNDER &amp; WRITER</p>
-        <h2 id="author-heading">읽고 쓰는 힘으로 삶의 가능성을 넓힙니다.</h2>
+        <h2 id="author-heading">읽고 쓰며 성장하는 삶</h2>
       </div>
-      <div className="author-identity">
-        <p><strong>{author.name} 작가</strong> <span aria-hidden="true">|</span> 글쓰기 강사 · KAC 코치</p>
-        <p>생각글방 글쓰기연구소 대표 · 생각글방 독서논술 대표</p>
-      </div>
-      <div className="author-description">
-        <p>책을 읽으며 생각을 키우고, 글을 쓰며 삶을 발견합니다. 아이부터 어른까지 읽고 쓰는 힘으로 성장하는 공간, 생각글방입니다.</p>
-        <div className="author-links">
-          <Link href="/about/author">작가 소개 <span aria-hidden="true">→</span></Link>
-          <Link href="/book-writing/published">출간 도서 <span aria-hidden="true">→</span></Link>
-        </div>
+      <p><strong>{author.name} 작가</strong> · 글쓰기 강사 · KAC 인증코치</p>
+      <p>생각글방 글쓰기연구소·독서논술 대표</p>
+      <div className="home-proof-author-actions">
+        <Button href="/about/author">작가 소개</Button>
+        <Button href="/book-writing/published">출간 도서</Button>
       </div>
     </div>
   </section>;

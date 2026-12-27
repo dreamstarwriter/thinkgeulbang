@@ -79,29 +79,6 @@
 }
 
 
-/* Home author profile */
-.home-page .author-profile { display: block; padding-block: 16px; }
-.home-page .author-profile p { margin: 0; }
-.author-profile .author-intro { display: grid; gap: 6px 22px; }
-.author-profile .has-portrait { grid-template-columns: 110px minmax(0, 1fr); }
-.author-profile .has-portrait > :not(.author-portrait) { grid-column: 2; }
-.author-profile .author-portrait {
-  position: relative; grid-column: 1; grid-row: 1 / 4; align-self: center;
-  width: 110px; height: 132px; overflow: hidden; border-radius: 4px;
-}
-.author-profile .author-portrait img { object-fit: cover; object-position: center 35%; }
-.author-profile .author-title .eyebrow { color: var(--green); margin-bottom: 3px; }
-.author-profile h2 { color: var(--green); font-size: clamp(1.35rem, 2vw, 1.82rem); }
-.author-profile .author-identity { font-size: .87rem; line-height: 1.48; }
-.author-profile .author-description { font-size: .9rem; word-break: keep-all; overflow-wrap: anywhere; }
-.author-profile .author-links { display: flex; gap: 18px; margin-top: 5px; }
-.author-profile .author-links a { color: var(--green); font-weight: 750; }
-@media (max-width: 760px) {
-  .author-profile .has-portrait { grid-template-columns: 90px minmax(0, 1fr); align-items: center; gap: 8px 12px; }
-  .author-profile .has-portrait .author-title, .author-profile .has-portrait .author-description { grid-column: 1 / -1; }
-  .author-profile .author-portrait { grid-row: 2; width: 90px; height: 108px; }
-}
-
 /* Extend the hit area without shifting the home page layout. */
 @media (max-width: 880px) {
   .home-page main .pill { position: relative; }
@@ -171,30 +148,20 @@
 }
 
 /* Program first, then equal-size author and student publication panels. */
-.home-page .home-proof-pair .home-proof-author {
+.home-page .home-proof-author .home-link-image { background: #d1d1d1; }
+.home-page .home-proof-author .home-link-image img { object-position: center 14%; }
+.home-page .home-proof-author .home-heading h2 { color: var(--green); }
+.home-page .home-proof-author-actions {
   display: flex;
-  align-items: stretch;
-  gap: 0;
-  padding: .9rem 1rem;
-}
-.home-page .home-proof-pair .author-intro {
-  width: 100%;
-  min-width: 0;
-  grid-template-rows: auto auto 1fr;
-}
-.home-page .home-proof-pair .author-profile h2 {
-  font-size: clamp(1.25rem, 1.65vw, 1.7rem);
-}
-.home-page .home-proof-pair .author-description {
-  display: flex;
-  flex-direction: column;
-}
-.home-page .home-proof-pair .author-links {
-  align-items: center;
   flex-wrap: wrap;
-  min-height: 30px;
+  gap: .45rem;
   margin-top: auto;
-  padding-top: .4rem;
+  max-width: 100%;
+}
+.home-page .home-proof-author-actions > .pill {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
 }
 .home-page .home-proof-pair .home-proof-published .carousel {
   max-width: 100%;
@@ -202,5 +169,5 @@
   padding: .4rem 0;
 }
 @media (max-width: 760px) {
-  .home-page .home-proof-pair .home-proof-author { padding: .75rem; }
+  .home-page .home-proof-author .home-link-image img { object-fit: contain; object-position: center; }
 }
