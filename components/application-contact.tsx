@@ -107,8 +107,9 @@ export async function ApplicationContact({lecture}: {lecture: boolean}) {
         </section>}
         {lecture && <section id="program-inquiry" className="application-help">
           <h2>프로그램 수강 문의</h2>
-          <p>관심 있는 프로그램명과 궁금한 점을 아래 번호로 문자 문의해 주세요.</p>
+          <p>관심 있는 프로그램명과 궁금한 점을 상담 신청서 또는 문자로 남겨 주세요.</p>
           <div className="application-channels">
+            <Link className="pill filled" href="/consultation">상담 신청</Link>
             <a className="pill" href={"tel:" + dial}><Phone size={17} aria-hidden />{phone}</a>
           </div>
         </section>}

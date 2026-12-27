@@ -39,12 +39,14 @@ export const sections: Section[] = [
 
 export const applicationMenu: Route[] = [
   { path: "/apply", title: "프로그램 신청" },
+  { path: "/consultation", title: "상담 신청" },
   { path: "/reading/consultation", title: "독서논술 상담" },
   { path: "/contact", title: "강의 및 협업 문의" },
 ];
 
 export const admissions: Route[] = [
   { path: "/apply", title: "프로그램 신청" },
+  { path: "/consultation", title: "상담 신청" },
   { path: "/contact", title: "강의 및 협업 문의" },
   { path: "/faq", title: "자주 묻는 질문" },
   { path: "/refund", title: "교육비 반환 기준" },

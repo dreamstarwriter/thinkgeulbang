@@ -47,7 +47,7 @@ const pathOf = (slug: string[]) => "/" + slug.join("/");
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return routes.filter(route => !route.path.startsWith("/news")).map(route => ({slug:route.path.slice(1).split("/")}));
+  return routes.filter(route => !route.path.startsWith("/news")&&route.path!=="/consultation").map(route => ({slug:route.path.slice(1).split("/")}));
 }
 
 export async function generateMetadata({params}: Props) {

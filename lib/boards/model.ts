@@ -14,3 +14,5 @@ export const pageSize=12;
 export const postPath=(post:Pick<BoardPost,"board_type"|"slug">)=>`/news/${post.board_type}/${post.slug}`;
 export const dateLabel=(date:string|null)=>date?new Intl.DateTimeFormat("ko-KR",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(date)):"–";
 export function safeLink(value:string|null|undefined){ if(!value)return null; if(value.startsWith("/")&&!value.startsWith("//")&&!value.includes("\\"))return value;try{const url=new URL(value);return url.protocol==="https:"&&!url.username&&!url.password?url.href:null;}catch{return null;} }
+
+export const deliveryLabels:Record<string,string>={pending:"발송 대기",sent:"발송 접수 완료",failed:"발송 실패"};

@@ -8,3 +8,26 @@
 .review-admin-media-grid input[type=file]{max-width:100%}
 .board-admin button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:720px){.review-admin-media-grid{grid-template-columns:1fr}}
+
+/* Resource application: always visible, but disabled until file and privacy/delivery checks pass. */
+.resource-library{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1rem,3vw,2rem);align-items:start;margin-top:1.5rem}
+.resource-cards{display:grid;gap:1rem;list-style:none;padding:0;margin:0}
+.resource-card{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:.9rem}
+.resource-card h2{margin:.3rem 0 .5rem}
+.resource-icon{background:#e3ede5;color:#114b3b;padding:.8rem;border-radius:10px;display:grid;place-items:center}
+.resource-card .board-actions{margin:.85rem 0 0;align-items:center}
+.resource-form{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(1rem,2vw,1.5rem);display:grid;gap:.65rem;scroll-margin-top:100px}
+.resource-form h2{color:var(--green);font-size:1.45rem;margin:0}
+.resource-form p{line-height:1.6}
+.resource-form form{display:grid;gap:.8rem}
+.resource-form .consent{font-size:.9rem;line-height:1.55}
+.resource-form .consent input{accent-color:var(--green);margin-right:.35rem}
+.resource-form .resource-notice{white-space:pre-wrap;background:var(--paper);border-radius:8px;padding:.65rem}
+.resource-form .pill{min-height:44px;justify-content:center;width:100%}
+.resource-form :disabled{opacity:.65;cursor:not-allowed}
+@media(max-width:760px){.resource-library{grid-template-columns:minmax(0,1fr)}.resource-card{padding:1rem;gap:.65rem}.resource-form{scroll-margin-top:75px}}
+.consultation-guide{display:grid;gap:.8rem;align-content:start}
+.consultation-guide h2,.consultation-guide h3{color:var(--green);margin:0}
+.consultation-guide p{line-height:1.7}
+.consultation-links{display:grid;gap:.6rem;background:#eeeadf;padding:1rem;border-radius:12px}
+.consultation-links a{text-decoration:underline}
