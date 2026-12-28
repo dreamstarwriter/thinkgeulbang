@@ -51,8 +51,8 @@
 
 /* Keep the two-book cohorts together on the first desktop row. */
 .classics-bookclub-page .classics-bookclub-archive {
-  /* Compact cover grid: four books per row, about 20% smaller on desktop. */
-  max-width: 780px;
+  /* Four books per row; cover width reduced another 20% from the 780px layout. */
+  max-width: 638px;
   scroll-margin-top: 100px;
 }
 .classics-bookclub-page .bookclub-archive {

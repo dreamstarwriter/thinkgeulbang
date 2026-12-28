@@ -9,6 +9,7 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { ProgramReviewList } from "@/components/review-page";
 import readingPhoto from "../public/images/reading.png";
+import { FamilyBookArchive } from "./family-book-archive";
 import "./family-reading-class.css";
 
 const activities = [
@@ -79,6 +80,8 @@ export function FamilyReadingClass() {
           </figure>)}
         </div>
       </section>
+
+      <FamilyBookArchive />
 
       <section className="wrap family-section" id="family-enrollment">
         <h2>회원 모집 안내</h2>
