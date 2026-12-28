@@ -59,6 +59,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   row-gap: clamp(24px, 3vw, 42px);
 }
+.classics-bookclub-page .bookclub-archive img { width: 60%; }
 @media (max-width: 720px) {
   .classics-bookclub-page .bookclub-archive { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
