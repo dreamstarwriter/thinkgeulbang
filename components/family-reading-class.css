@@ -98,7 +98,7 @@
   color: white;
   border-color: var(--green);
 }
-.family-book-years { max-width: 920px; }
+.family-book-years { width: 100%; }
 .family-book-year { border-bottom: 1px solid var(--line); }
 .family-book-year:first-child { border-top: 1px solid var(--line); }
 .family-book-year summary {
@@ -118,7 +118,7 @@
 .family-book-year[open] summary svg { transform: rotate(180deg); }
 .family-book-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   gap: 22px 16px;
   padding: .6rem 0 1.5rem;
   list-style: none;
