@@ -22,11 +22,23 @@ export async function sendResourceEmail(input:{requestId:string;email:string;tit
     "자료 신청을 직접 하지 않으셨다면 이 메일은 무시하셔도 됩니다.",
     "감사합니다. 생각글방 글쓰기연구소"
   ].join("\n");
+  return deliver(config,input.email,`[생각글방] 신청하신 무료 자료 안내 – ${input.title.replace(/[\r\n]/g," ").slice(0,160)}`,text,`resource-request/${input.requestId}`);
+}
+
+/** Only called by the authenticated Production admin action. No customer data or files. */
+export async function sendResourceTestEmail(recipient:string){
+  const config=resourceEmailConfig();
+  if(!config?.replyTo||config.replyTo.toLowerCase()!==recipient.toLowerCase())return false;
+  const bucket=Math.floor(Date.now()/300000);
+  return deliver(config,config.replyTo,"[생각글방] 이메일 발송 연결 테스트","안녕하세요. 생각글방입니다.\n\n홈페이지 서버의 이메일 발송 연결을 확인하기 위한 운영자 전용 테스트 메일입니다.\n고객 신청이나 자료 다운로드는 포함되지 않습니다.\n\n감사합니다. 생각글방 글쓰기연구소",`resource-admin-test/${bucket}`);
+}
+
+async function deliver(config:NonNullable<ReturnType<typeof resourceEmailConfig>>,recipient:string,subject:string,text:string,idempotencyKey:string){
   try{
     const response=await fetch("https://api.resend.com/emails",{
       method:"POST",cache:"no-store",signal:AbortSignal.timeout(12000),
-      headers:{"Authorization":`Bearer ${config.apiKey}`,"Content-Type":"application/json","Idempotency-Key":`resource-request/${input.requestId}`},
-      body:JSON.stringify({from:`생각글방 <${config.from}>`,to:[input.email],subject:`[생각글방] 신청하신 무료 자료 안내 – ${input.title.replace(/[\r\n]/g," ").slice(0,160)}`,text,...(config.replyTo?{reply_to:config.replyTo}:{})})
+      headers:{"Authorization":`Bearer ${config.apiKey}`,"Content-Type":"application/json","Idempotency-Key":idempotencyKey},
+      body:JSON.stringify({from:`생각글방 <${config.from}>`,to:[recipient],subject,text,...(config.replyTo?{reply_to:config.replyTo}:{})})
     });
     if(!response.ok)return false;
     const result=await response.json() as {id?:unknown};
