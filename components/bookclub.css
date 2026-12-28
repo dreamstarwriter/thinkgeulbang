@@ -51,7 +51,9 @@
 
 /* Keep the two-book cohorts together on the first desktop row. */
 .classics-bookclub-page .classics-bookclub-archive {
-  max-width: 1120px;
+  /* At full desktop width: the same cover-card width as the six-column
+     regular book club (1442px container, 22px gaps). */
+  max-width: 954px;
   scroll-margin-top: 100px;
 }
 .classics-bookclub-page .bookclub-archive {

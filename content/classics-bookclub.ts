@@ -21,8 +21,8 @@ export const classicsBookClubArchive: readonly ClassicsBook[] = [
   { cohort: 1, title: "인간실격", author: "다자이 오사무", coverUrl: cover(1387488) },
   { cohort: 2, title: "자기만의 방", author: "버지니아 울프", coverUrl: cover(33631480) },
   { cohort: 2, title: "위대한 개츠비", author: "스콧 피츠제럴드", coverUrl: cover(370331) },
-  { cohort: 3, title: "변신", author: "프란츠 카프카", coverUrl: cover(91323284) },
-  { cohort: 4, title: "노인과 바다", author: "어니스트 헤밍웨이", coverUrl: cover(123688716) },
+  { cohort: 3, title: "변신", author: "프란츠 카프카", coverUrl: cover(17359) },
+  { cohort: 4, title: "노인과 바다", author: "어니스트 헤밍웨이", coverUrl: cover(6157159) },
   { cohort: 5, title: "참을 수 없는 존재의 가벼움", author: "밀란 쿤데라", coverUrl: cover(3657268) },
   { cohort: 6, title: "스토너", author: "존 윌리엄스", coverUrl: cover(15718330) },
 ];
