@@ -34,7 +34,7 @@ export const sections: Section[] = [
     ["consultation", "상담 및 등록 안내"],
   ]),
   group("/blog", "블로그", [["writing","글쓰기 칼럼"],["book-writing","책쓰기 이야기"],["reading","독서교육 이야기"],["news","모집 및 연구소 소식"]]),
-  group("/resources", "무료 자료", [["ebook-guide","전자책 쓰는 법 A to Z"],["book-topic","내 책 주제 찾기 워크시트"],["diagnosis","우리 아이 글쓰기 진단"],["community","카톡 예비작가방"]]),
+  group("/resources", "무료 자료", [["ebook-guide","전자책으로 글쓰기 연습하는 법"],["book-topic","내 책 주제 찾기 워크시트"],["diagnosis","우리 아이 글쓰기 진단"],["community","카톡 예비작가방"]]),
 ];
 
 export const applicationMenu: Route[] = [
