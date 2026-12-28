@@ -47,3 +47,17 @@
   .bookclub-current { grid-template-columns: minmax(94px, 35%) minmax(0, 1fr); align-items: start; }
   .bookclub-session-info { overflow-wrap: anywhere; word-break: keep-all; }
 }
+
+
+/* Keep the two-book cohorts together on the first desktop row. */
+.classics-bookclub-page .classics-bookclub-archive {
+  max-width: 1120px;
+  scroll-margin-top: 100px;
+}
+.classics-bookclub-page .bookclub-archive {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: clamp(24px, 3vw, 42px);
+}
+@media (max-width: 720px) {
+  .classics-bookclub-page .bookclub-archive { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

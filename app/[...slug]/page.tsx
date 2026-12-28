@@ -33,6 +33,8 @@ import { PublishedAuthors } from "@/components/published-authors";
 import { FamilyReadingClass } from "@/components/family-reading-class";
 import { GeulplusClass } from "@/components/geulplus-class";
 import { BookClub } from "@/components/bookclub";
+import { ClassicsBookClub } from "@/components/classics-bookclub";
+import { classicsBookClubMetadata, classicsBookClubPath } from "@/content/classics-bookclub";
 import { bookClubMetadata, bookClubPath } from "@/content/bookclub";
 import { geulplusMetadata } from "@/content/geulplus-class";
 import { geulplusPath, routes, sectionForPath, sections, writingJourneyPath } from "@/content/routes";
@@ -67,6 +69,9 @@ export async function generateMetadata({params}: Props) {
   if (path === middleReadingPath) return metadataFor(path, middleReadingMetadata.title, middleReadingMetadata.description);
   if (path === elementaryReadingPath) return metadataFor(path, elementaryReadingMetadata.title, elementaryReadingMetadata.description);
   if (path === readingCenterPath) return metadataFor(path, readingCenterMetadata.title, readingCenterMetadata.description);
+  if (path === classicsBookClubPath) {
+    return metadataFor(path, classicsBookClubMetadata.title, classicsBookClubMetadata.description);
+  }
   if (path === bookClubPath) {
     return metadataFor(path, bookClubMetadata.title, bookClubMetadata.description);
   }
@@ -133,6 +138,7 @@ export default async function RoutePage({params, searchParams}: Props) {
   if (path === "/book-writing/published") return <PublishedAuthors />;
   if (path === "/bookclub/family") return <FamilyReadingClass />;
   if (path === bookClubPath) return <BookClub />;
+  if (path === classicsBookClubPath) return <ClassicsBookClub />;
   if (path === geulplusPath) return <GeulplusClass />;
   if (path === writingJourneyPath) return <WritingJourney />;
   if (path === "/writing/one-sentence") return <OneSentence />;

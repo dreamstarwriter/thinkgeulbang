@@ -3,6 +3,7 @@ import { boardPaths } from "@/lib/boards/model";
 import { aboutNavigation } from "./about";
 import { reviewGroups } from "./review-groups";
 import { programGroups } from "./site";
+import { classicsBookClubPath } from "./classics-bookclub";
 
 export const writingJourneyPath = "/writing/21-day";
 export const geulplusPath = "/reading/online";
@@ -24,6 +25,7 @@ export const sections: Section[] = [
     { path: "/bookclub/family", title: "엄마와 아이 독서클래스" },
     { path: geulplusPath, title: "글플러스 온라인 독서논술" },
     { path: "/bookclub/adult", title: "생각글방 북클럽" },
+    { path: classicsBookClubPath, title: "북적북적 북클럽" },
   ] },
   group("/reading", "독서논술", [
     ["about", "생각글방 독서논술 소개"],
