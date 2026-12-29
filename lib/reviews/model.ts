@@ -27,7 +27,7 @@ export function toPublicReview(row:ManagedReviewWithMedia):PublicReview|null{
   if(row.kind==="case"&&(files.length!==2||files[0].slot!==1||files[1].slot!==2))return null;
   if(row.kind==="report"&&(files.length!==1||files[0].slot!==1))return null;
   const images=files.map(file=>({src:`/api/review-media/${file.id}`,alt:`${row.title} · ${slotLabel(row.kind,file.slot)}`,width:file.width,height:file.height}));
-  const programPath=row.category==="bookclub"&&row.program==="online"?"/reading/online":row.category==="published"?"/book-writing/published":row.category==="book-writing"&&row.program==="coauthor"?"/writing/coauthor":`/${row.category}/${row.program}`;
+  const programPath=row.category==="bookclub"&&row.program==="online"?"/reading/online":row.category==="published"?"/book-writing/published":row.category==="book-writing"&&row.program==="coauthor"?"/book-writing/coauthor":`/${row.category}/${row.program}`;
   const base={id:`managed-${row.id}`,category:row.category,program:row.program,programPath,title:row.title,body:row.body,author:row.author_label,cohort:row.cohort,featured:row.featured,order:row.display_order,date:row.published_at??row.created_at};
   if(row.kind==="case")return {...base,program:"",programPath:"/reading/reviews",cohort:row.grade,body:[row.growth_point&&"성장 포인트\n"+row.growth_point,row.teacher_note&&"원장 지도 의견\n"+row.teacher_note].filter(Boolean).join("\n\n"),type:"image",images};
   if(row.kind==="report")return {...base,program:"",programPath:"/reading/reviews",cohort:row.grade,type:"image",images};

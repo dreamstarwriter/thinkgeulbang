@@ -11,7 +11,7 @@ export const values = ["깊이 읽기", "깊이 생각하기", "나만의 글쓰
 export const roadmap = [
   { title: "글쓰기 시작", paths: ["/writing/one-sentence", "/writing/challenge"] },
   { title: "나만의 이야기 발견", paths: ["/writing/brunch"] },
-  { title: "글을 책으로 만들기", paths: ["/writing/coauthor", "/writing/ebook"] },
+  { title: "글을 책으로 만들기", paths: ["/book-writing/coauthor", "/writing/ebook"] },
   { title: "나의 책 완성하기", paths: ["/book-writing/regular"] },
 ];
 

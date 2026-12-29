@@ -33,7 +33,7 @@ function publicUrl(value: string, allowLocal = false) {
 function programPath(category: string, program: string) {
   if (category === "bookclub" && program === "online") return "/reading/online";
   if (category === "published") return "/book-writing/published";
-  if (category === "book-writing" && program === "coauthor") return "/writing/coauthor";
+  if (category === "book-writing" && program === "coauthor") return "/book-writing/coauthor";
   return "/" + category + "/" + program;
 }
 

@@ -75,7 +75,7 @@ export function PhilosophySection() {
   </section>;
 }
 
-const featuredPaths = [regular, freeClass, "/writing/coauthor"];
+const featuredPaths = [regular, freeClass, "/book-writing/coauthor"];
 
 export function ProgramSection() {
   const featuredPrograms = featuredPaths.flatMap(path => {

@@ -3,6 +3,7 @@ export default {
   redirects() {
     return [
       { source: "/programs", destination: "/apply", permanent: true },
+      { source: "/writing/coauthor", destination: "/book-writing/coauthor", permanent: true },
       { source: "/resources/ebook-guide", destination: "/news/resources/ebook-guide", permanent: true },
       { source: "/resources/book-topic", destination: "/news/resources/book-topic", permanent: true },
       { source: "/resources/community", destination: "/news/notices/community", permanent: true },

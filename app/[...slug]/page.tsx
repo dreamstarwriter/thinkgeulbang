@@ -30,6 +30,8 @@ import { AboutDetail } from "@/components/about-detail";
 import { BookWritingClass } from "@/components/book-writing-class";
 import { FreeBookWritingClass } from "@/components/free-book-writing-class";
 import { PublishedAuthors } from "@/components/published-authors";
+import { CoauthorProject } from "@/components/coauthor-project";
+import { coauthorDescription, coauthorPath, coauthorTitle } from "@/content/coauthor-project";
 import { FamilyReadingClass } from "@/components/family-reading-class";
 import { GeulplusClass } from "@/components/geulplus-class";
 import { BookClub } from "@/components/bookclub";
@@ -56,6 +58,7 @@ export async function generateMetadata({params}: Props) {
   const path = pathOf((await params).slug);
   const route = routes.find(item => item.path === path);
   if (!route) return {};
+  if (path === coauthorPath) return metadataFor(path, coauthorTitle + " | " + site.name, coauthorDescription);
   if (path === "/privacy") return metadataFor(path, "개인정보처리방침 | " + site.name, "생각글방 홈페이지의 개인정보 및 방문 통계 처리 안내");
   if (path === "/apply") return metadataFor(path, "신청 및 문의 | " + site.name, "생각글방의 책쓰기·글쓰기·독서 클래스 모집 일정, 프로그램 신청 및 독서논술 상담 방법을 안내합니다.");
   if (path === "/contact") return metadataFor(path, "강의 및 협업 문의 | " + site.name, "이현경 대표의 기관 출강, 학부모 교육, 글쓰기 강의 및 협업 제안 연락 방법을 안내합니다.");
@@ -133,6 +136,7 @@ export default async function RoutePage({params, searchParams}: Props) {
   if (path === "/about" || path.startsWith("/about/")) return <AboutDetail path={path} />;
 
   const program = programs.find(item => item.path === path);
+  if (path === coauthorPath) return <CoauthorProject />;
   if (path === "/book-writing/regular") return <BookWritingClass />;
   if (path === "/book-writing/free-class") return <FreeBookWritingClass />;
   if (path === "/book-writing/published") return <PublishedAuthors />;
@@ -179,7 +183,7 @@ export default async function RoutePage({params, searchParams}: Props) {
 
       {!program && !resource && !childLinks.length && path !== "/reading/about" && <p className="notice">이 페이지의 상세 안내를 준비하고 있습니다.</p>}
       {childLinks.length > 0 && <div className="route-grid">{childLinks.map(child => <Link className="route-card" href={child.path} key={child.path}>{child.title}</Link>)}</div>}
-      {/^(?:\/book-writing\/|\/bookclub\/|\/reading\/|\/writing\/coauthor$)/.test(path) && <ProgramReviewList path={path} />}
+      {/^(?:\/book-writing\/|\/bookclub\/|\/reading\/)/.test(path) && <ProgramReviewList path={path} />}
       <Link href={reading ? "/reading" : "/"} className="plain-link">{reading ? "독서논술 홈" : "홈페이지"}</Link>
     </div>
   </main><Footer reading={reading}/></>;

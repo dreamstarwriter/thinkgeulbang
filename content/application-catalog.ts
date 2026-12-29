@@ -9,6 +9,7 @@ import { programs } from "./site";
 import { challenges } from "./writing-challenge";
 import { journeyApplicationUrl } from "./writing-journey";
 import { consultationForm } from "./application-channels";
+import { coauthorApplicationUrl, coauthorPath } from "./coauthor-project";
 
 export const applicationGroups = ["책쓰기 클래스", "글쓰기 프로그램", "성장 클래스", "독서 클래스", "생각글방 독서논술"] as const;
 export type ApplicationGroup = typeof applicationGroups[number];
@@ -48,6 +49,7 @@ function entry(id: string, group: ApplicationGroup, name: string, path: string, 
 export const applicationDefaults: Registration[] = [
   entry("free-class", books, "책쓰기 무료 특강", "/book-writing/free-class", classApplicationLinks.freeClass),
   entry("regular", books, "책쓰기 정규과정", "/book-writing/regular", classApplicationLinks.regular),
+  {...entry("coauthor", books, "공저 프로젝트", coauthorPath), status: "모집 예정" as const, inquiry: coauthorApplicationUrl},
   entry("journey", writing, "쓰다 보면 작가", writingJourneyPath, journeyApplicationUrl),
   entry("ebook", writing, "전자책 출간 과정", "/writing/ebook", ebookClassTerms.applicationUrl),
   entry("brunch", writing, "브런치 작가 도전", "/writing/brunch", programs.find(p => p.path === "/writing/brunch")?.applicationUrl),

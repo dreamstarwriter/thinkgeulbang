@@ -13,7 +13,7 @@ export type Program = {
 export const programs: Program[] = [
   {path:"/book-writing/regular",title:"책쓰기 정규과정",image:"regular",description:"기획부터 집필, 출간까지. 내 책을 완성하는 정규 클래스"},
   {path:"/book-writing/free-class",title:"책쓰기 무료 특강",image:"workshop",description:"책쓰기의 첫걸음. 무료로 시작해 보세요."},
-  {path:"/writing/coauthor",title:"공저 프로젝트",image:"coauthor",description:"함께 쓰고, 함께 출간하는 공동 저자 프로젝트"},
+  {path:"/book-writing/coauthor",title:"공저 프로젝트",image:"coauthor",description:"함께 쓰고, 함께 출간하는 공동 저자 프로젝트"},
   {path:"/writing/one-sentence",title:"1일 1문장",image:"sentence",description:"매일 한 문장으로 꾸준히 쓰는 글쓰기 습관"},
   {path:"/writing/challenge",title:"글쓰기 챌린지",image:"challenge",description:"주제에 맞게 쓰며 꾸준함을 키우는 실전 챌린지"},
   {path:"/writing/ebook",title:"전자책 출간 과정",image:"ebook",description:"내 경험과 지식을 전자책으로 출간하기"},
@@ -24,7 +24,7 @@ export const programGroups = [
   {path:"/writing/publishing",title:"전자책, 브런치",image:"ebook",description:"전자책 출간부터 브런치 작가 도전까지.",courses:["/writing/ebook","/writing/brunch"]},
 ];
 
-const featuredProgramPaths = ["/book-writing/regular","/book-writing/free-class","/writing/coauthor"];
+const featuredProgramPaths = ["/book-writing/regular","/book-writing/free-class","/book-writing/coauthor"];
 export const homePrograms = [
   ...featuredProgramPaths.map(path => programs.find(program => program.path === path)!),
   ...programGroups,
