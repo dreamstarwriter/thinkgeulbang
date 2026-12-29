@@ -182,7 +182,7 @@ export function GoogleAnalytics({measurementId}: {measurementId:string}) {
     scriptRef.current = tag;
     tag.async = true;
     tag.referrerPolicy = "no-referrer";
-    tag.src = "https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(measurementId);
+    tag.src = "/ga-consent-qa-mock.js";
     // No Google code or consent-mode pings until both choices are explicitly made.
     w.dataLayer ??= [];
     w.gtag = function() { w.dataLayer!.push(arguments); };

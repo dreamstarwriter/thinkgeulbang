@@ -13,8 +13,8 @@ import "./interaction-feedback.css";
 export const metadata: Metadata = metadataFor("/", site.name, site.description);
 
 export default function RootLayout({children}: {children:ReactNode}) {
-  const id = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
+  const id = "G-TESTLOCAL";
   // No telemetry in previews or before the owner completes privacy review.
-  const analytics = privacyPolicyApproved && process.env.VERCEL_ENV === "production" && process.env.GA4_PRIVACY_REVIEWED === "true" && id && /^G-[A-Z0-9]+$/.test(id);
-  return <html lang="ko"><body><a className="skip" href="#main">본문 바로가기</a>{children}<NativeInteractionFeedback />{analytics && id && <Suspense fallback={null}><GoogleAnalytics measurementId={id} /></Suspense>}</body></html>;
+  const analytics = process.env.VERCEL_ENV === "preview";
+  return <html lang="ko"><body><a className="skip" href="#main">본문 바로가기</a>{children}{analytics && <output id="ga-qa-status" style={{position:"fixed",top:"5px",left:"5px",zIndex:10001,background:"#fff",color:"#174943",border:"2px solid #174943",padding:"6px",fontSize:"13px",pointerEvents:"none"}}>GA4 모의 검수 · 태그 미로드 · 실제 Google 전송 없음</output>}<NativeInteractionFeedback />{analytics && id && <Suspense fallback={null}><GoogleAnalytics measurementId={id} /></Suspense>}</body></html>;
 }
