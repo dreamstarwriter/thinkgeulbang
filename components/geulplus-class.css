@@ -84,7 +84,7 @@
 .geulplus-offering dl div + div { margin-top: .45rem; }
 .geulplus-offering dt { font-weight: 750; }
 .geulplus-offering .pill { align-self: flex-start; margin-top: auto; }
-.geulplus-cases img { width: 100%; height: auto; border-radius: 8px; }
+.geulplus-cases img { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 646; object-fit: cover; border-radius: 8px; }
 .geulplus-cases figcaption { margin-top: .35rem; font-weight: 750; }
 .geulplus-page .review-content, .geulplus-page .geulplus-section:last-child { padding-block: clamp(20px, 3vw, 38px); }
 .geulplus-closing { flex-wrap: wrap; }
