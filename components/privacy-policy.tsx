@@ -55,6 +55,16 @@ export function PrivacyPolicy() {
       <section><h2>5. 방문 통계와 쿠키</h2>
         <p>Google Analytics 4(GA4)는 홈페이지 이용 현황을 파악하고 콘텐츠를 개선하기 위한 선택적 방문 통계 기능으로 준비 중입니다. 현재 통계 수집은 활성화하지 않았습니다.</p>
         <p>향후 활성화하는 경우 일부 공개 성인 대상·소개 페이지에서 만 14세 이상 확인, 선택적 방문 통계 및 별도 국외 이전 동의를 모두 받은 경우에만 태그를 불러오도록 설계했습니다. 아동·학생 대상 페이지와 신청·문의·자료실·관리자 페이지 등은 수집 대상에 포함하지 않습니다. GA4는 페이지 조회와 방문 현황, 쿠키 식별자, 브라우저·기기 정보, 대략적인 위치 등 기본 통계 정보를 처리할 수 있습니다. 신청·문의 정보와 검색어, URL의 입력값은 수집하지 않도록 구성하고 광고 개인 최적화는 사용하지 않을 예정입니다. 2026년 12월 29일 확인한 GA4 관리 설정은 사용자·이벤트 수준 데이터 보관 각 2개월, 새 사용자 활동 시 보관 기간 재설정 해제, 향상된 측정·Google 신호·사용자 제공 데이터·세부 위치 및 기기 데이터·광고 개인 최적화 비활성화입니다. 집계 통계와 방문자 브라우저의 쿠키 보유 기간은 이 2개월 보관 설정과 구분합니다. 홈페이지 동의 설정과 GA 쿠키는 최대 60일을 목표로 설정하고, 동의 철회 시 홈페이지의 GA 쿠키 삭제 및 추가 수집 차단을 수행합니다. 이미 전송된 기록이 즉시 삭제되는 것은 아닙니다. 실제 처리 항목, 쿠키, 국외 이전 상세 안내 및 동의 절차를 확정하고 전송 검증을 마친 뒤 활성화합니다.</p>
+        <h3>GA4 국외 이전 검토 안내</h3>
+        <dl>
+          <div><dt>이전받는 자 및 문의</dt><dd>Google LLC(미국 소재). <a href="https://support.google.com/analytics/" target="_blank" rel="noopener noreferrer">Google Analytics 고객센터</a>, <a href="https://privacy.google.com/businesses/processorsupport" target="_blank" rel="noopener noreferrer">Google 데이터 처리 관련 문의</a></dd></div>
+          <div><dt>이전 항목</dt><dd>방문·세션 통계, 허용된 페이지의 경로, 쿠키 식별자, 브라우저·기기 정보, 대략적 위치를 생성하기 위한 접속 정보 등 기본 통계 항목. 신청서에 입력한 정보, 이름·이메일·전화번호 등 직접 식별 정보는 보내지 않도록 설계합니다.</dd></div>
+          <div><dt>이전 목적과 시기·방법</dt><dd>웹사이트 방문 통계 작성 및 콘텐츠 개선. 선택적 수집 및 국외 이전에 동의한 방문자의 허용된 페이지 이용 시 브라우저에서 암호화된 통신으로 Google에 전달하도록 준비 중입니다.</dd></div>
+          <div><dt>처리 국가</dt><dd>Google의 데이터 처리 약관은 Google 및 재수탁자의 시설이 있는 국가에서 처리할 수 있도록 규정합니다. 미국 외의 국가도 포함될 수 있으며, <a href="https://datacenters.google/locations/" target="_blank" rel="noopener noreferrer">Google 데이터센터 소재지</a> 및 <a href="https://business.safety.google/adssubprocessors/" target="_blank" rel="noopener noreferrer">공개 재수탁자 소재지</a> 목록을 참고합니다. 목록에 포함된 모든 국가가 이 홈페이지의 데이터 실제 이전 국가라는 뜻은 아닙니다. 실제 적용 국가 및 범위는 최종 확인 대상입니다.</dd></div>
+          <div><dt>보유 기간</dt><dd>GA4 사용자·이벤트 수준 데이터 2개월(새 활동으로 연장하지 않음). 집계 보고서, 서비스 유지에 필요한 처리와 쿠키 보존 기간은 이 설정과 동일하지 않습니다.</dd></div>
+          <div><dt>거부 및 철회</dt><dd>통계 수집에 동의하지 않거나 방문 통계 설정에서 동의를 철회해도 홈페이지 이용 및 신청에 불이익이 없습니다. 철회 이후 신규 수집을 중단하도록 설계합니다.</dd></div>
+        </dl>
+        <p>2026년 12월 26일 Google 데이터 처리 약관에 동의한 사실을 운영자 화면에서 확인했습니다. <a href="https://marketingplatform.google.com/about/analytics/terms/kr/" target="_blank" rel="noopener noreferrer">Google Analytics 서비스 약관</a> 및 <a href="https://business.safety.google/adsprocessorterms/" target="_blank" rel="noopener noreferrer">Google 데이터 처리 약관</a>을 참고했습니다. 국외 이전 세부사항과 실제 수집 동작 검토 전에는 통계 수집을 활성화하지 않습니다.</p>
         <p>브라우저에서 쿠키를 차단하거나 저장된 쿠키를 삭제할 수 있습니다. 통계 기능 활성화 이후에는 홈페이지의 방문 통계 설정에서 동의를 철회할 수 있도록 제공할 예정입니다.</p>
         <p><a href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a> · <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener noreferrer">Google 서비스 이용 사이트의 데이터 처리 안내</a></p>
       </section>
