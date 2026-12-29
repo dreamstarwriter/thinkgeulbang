@@ -387,3 +387,8 @@ insert into public.board_admins(user_id) values ('운영자-계정의-실제-UUI
 - GA4 한국 이용약관상 계약 주체 Google LLC: https://marketingplatform.google.com/about/analytics/terms/kr/ . Google DPA 제10.1항은 Google/재수탁자 시설이 있는 국가에서 처리할 수 있다고 설명하고, 제10.2항 데이터센터 소재지/제12항 문의 방법을 제공. https://business.safety.google/adsprocessorterms/ ; https://datacenters.google/locations/ ; https://business.safety.google/adssubprocessors/ . 실제 이 계정의 처리 국가가 미국에 한정된다고 단정하지 않으며 공개 시설 목록을 실제 이전 국가 목록으로 간주하지 않는다.
 - GA 증빙 및 검토용 고지(수신자, 항목, 시기·방법, 목적, 사용자/이벤트 보유 설정, 거부·철회, 담당자 확인, 처리국가 범위 미확정)를 /privacy에 보강. GA 기능 승인 analyticsPrivacyApproved와 일반 개인정보 방침/신청서 privacyPolicyApproved를 분리해 다른 수집 기능을 켜지 않고 GA부터 검토할 수 있게 함. 두 플래그 모두 false 유지; 실제 국가 범위 및 법적 고지, 운영 실제 전송 검수 후 GA만 별도 승인.
 - 실제 브라우저 검수용 별도 preview-ga-consent-qa-20261229 브랜치를 만들었다. 허구 ID와 사이트 내부 모의 태그만 사용하며 실제 Google에 통계 요청을 보내지 않는다. Vercel 보호된 미리보기는 정상 빌드됐으나 연결 브라우저가 로그인 화면으로 이동하여 조작 검증은 보류. 새 공개 공유 링크 생성은 승인되지 않았으므로 생성하거나 보호를 해제하지 않았다. 테스트 브랜치는 main 및 개인정보 검토 브랜치에 병합 금지.
+
+### GA4 모의 브라우저 동작 검수 (2026-12-29)
+- 운영자 승인 후 별도 보호 미리보기(preview-ga-consent-qa-20261229, 커밋 35f67e38995e67c88c67fe9e070816eb93e7a26d)의 23시간 임시 접근 링크를 생성해 실제 브라우저에서 검수함. 인증 링크는 저장소에 기록하지 않으며 보호 정책과 운영 도메인을 변경하지 않음.
+- 실제 관찰: 최초 미동의 시 태그 미로드/허용 버튼 비활성, 연령 확인 하나만 선택 시 허용 불가, 거부 후 새로고침해도 태그 미로드, 두 체크 후 통계 수집 허용 시 모의 페이지뷰 1, /about 이동 시 모의 페이지뷰 2. /apply 이동 및 /news/resources, /bookclub/family, /reading/consultation, /consultation, 쿼리·해시 URL 접속 시 모의 태그 미로드. 동의 철회 직후 및 새로고침 후 태그 미로드 확인. 모든 태그는 내부 모의 스크립트, 실제 Google 전송 없음. 테스트는 PC 브라우저에서 수행했으며 모바일 실기기, Google 실제 전송 및 실시간 보고서, 실 GA 쿠키 삭제·다른 탭 철회 동작은 별도 검수 필요.
+- QA 브랜치만 모의 설정이 포함되어 있고 실제 검토 브랜치/운영 소스는 analyticsPrivacyApproved=false, privacyPolicyApproved=false 유지. 실제 처리 국가·고지 검토 및 승인 이후 별도 실 GA 시험과 운영 활성화를 진행할 것.
