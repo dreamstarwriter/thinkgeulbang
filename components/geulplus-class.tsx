@@ -2,7 +2,6 @@ import { ProgramAction } from "./program-action";
 import Image from "next/image";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
-import { GeulplusMaterials } from "@/components/geulplus-materials";
 import { ProgramReviewList } from "@/components/review-page";
 import { ProgramHero, ProgramHighlights } from "@/components/writing-program";
 import { geulplusOfferings, monthlyTopics } from "@/content/geulplus-class";
@@ -10,27 +9,12 @@ import { geulplusPath } from "@/content/routes";
 import mayClass from "../public/images/geulplus/class-may-week-2.webp";
 import mayHero from "../public/images/geulplus/class-may-week-1-redacted.png";
 import novemberClass from "../public/images/geulplus/class-nov-week-1.webp";
-import cover from "../public/images/geulplus/dec-cover.webp";
-import contents from "../public/images/geulplus/dec-contents.webp";
-import vocabulary from "../public/images/geulplus/dec-vocabulary.webp";
-import writing from "../public/images/geulplus/dec-writing.webp";
-import news from "../public/images/geulplus/dec-news.webp";
-import debate from "../public/images/geulplus/dec-debate.webp";
 import "./geulplus-class.css";
 
 const curriculum = [
   { title: "문학·비문학", text: "어휘와 핵심 내용을 짚으며 책을 깊이 읽습니다." },
   { title: "신문논술", text: "신문을 읽고 사회 이슈에 관한 질문과 의견을 정리합니다." },
   { title: "토론·글쓰기", text: "근거를 들어 토론하고, 내 생각을 글로 쓰고 다듬습니다." },
-];
-
-const materials = [
-  { title: "표지", image: cover },
-  { title: "차례", image: contents },
-  { title: "어휘·문해력", image: vocabulary },
-  { title: "글쓰기 방법", image: writing },
-  { title: "신문논술", image: news },
-  { title: "토론 준비", image: debate },
 ];
 
 const classSteps = [
@@ -66,8 +50,6 @@ export function GeulplusClass() {
           <ol>{monthlyTopics.map((topic, index) => <li key={topic}><strong>{index + 1}차시</strong> {topic}</li>)}</ol>
           <p><strong>이달의 글쓰기 기술</strong> · 반론 예상과 재반박</p>
         </div>
-        <h3 className="geulplus-material-title">생각글방 자체 제작 교재</h3>
-        <GeulplusMaterials items={materials} />
       </section>
 
       <section className="wrap geulplus-section">
