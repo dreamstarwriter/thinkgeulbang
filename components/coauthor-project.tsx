@@ -8,7 +8,7 @@ import { ReviewCards } from "@/components/review-cards";
 import { getPublicReviews } from "@/content/reviews.server";
 import { publishedAuthorBooks, publishingPhotos } from "@/content/published-authors";
 import { coauthorApplicationUrl, coauthorAudience, coauthorDescription, coauthorPath, coauthorSteps, coauthorSubtitle, coauthorTitle } from "@/content/coauthor-project";
-import heroPhoto from "../public/images/published/hanok-group.webp";
+import heroPhoto from "../public/images/published/coauthor-contract-hero.webp";
 import "./book-writing-class.css";
 import "./book-class-standard.css";
 import "./coauthor-project.css";
@@ -35,7 +35,7 @@ export async function CoauthorProject() {
     <Header />
     <main id="main" className="writing-class writing-program book-class-standard coauthor-project">
       <ProgramHero eyebrow="공저 프로젝트" title={coauthorTitle} subtitle={coauthorSubtitle}
-        image={heroPhoto} alt="생각글방 출간기념회에서 책을 들고 함께한 참여자들"
+        image={heroPhoto} alt="생각글방 공저 출간 계약 기념 사진"
         action={<CoauthorActions />}>
         <p>{coauthorDescription}</p>
       </ProgramHero>
