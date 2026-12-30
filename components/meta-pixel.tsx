@@ -15,10 +15,10 @@ const ConsultationLeadContext = createContext<(token: string) => void>(() => {})
 export function useConsultationLead() { return useContext(ConsultationLeadContext); }
 const expiryMs = META_ADS_CONSENT_DAYS * 24 * 60 * 60 * 1000;
 
-function storedChoice(): Choice {
+function storedChoice(disclosureVersion: string): Choice {
   try {
     const record = JSON.parse(localStorage.getItem(META_ADS_CONSENT_KEY) || "null");
-    if (!record || !Number.isFinite(record.expiresAt) || record.expiresAt <= Date.now()) return "unknown";
+    if (!record || record.disclosureVersion !== disclosureVersion || !Number.isFinite(record.expiresAt) || record.expiresAt <= Date.now()) return "unknown";
     return record.choice === "granted" || record.choice === "denied" ? record.choice : "unknown";
   } catch { return "unknown"; }
 }
@@ -34,6 +34,8 @@ export function MetaPublicPage() {
 
 export function MetaPixel({ children, disclosure }: { children: ReactNode; disclosure: MetaPrivacyDisclosure }) {
   const pathname = usePathname();
+  // Re-consent if any published disclosure field changes. This contains only public notice text.
+  const disclosureVersion = JSON.stringify(disclosure);
   const [choice, setChoice] = useState<Choice>("unknown");
   const [ready, setReady] = useState(false);
   const [renderedPath, setRenderedPath] = useState<string | null>(null);
@@ -51,7 +53,7 @@ export function MetaPixel({ children, disclosure }: { children: ReactNode; discl
     if (window.location.origin !== META_PIXEL_ORIGIN) return;
     const sync = () => {
       if (sessionOnly.current) return;
-      currentChoice.current = storedChoice();
+      currentChoice.current = storedChoice(disclosureVersion);
       setChoice(currentChoice.current);
     };
     sync();
@@ -70,7 +72,7 @@ export function MetaPixel({ children, disclosure }: { children: ReactNode; discl
       window.removeEventListener("pageshow", sync);
       window.removeEventListener("focus", sync);
     };
-  }, []);
+  }, [disclosureVersion]);
 
   useEffect(() => {
     // Returning after another route counts as a new visit, but Strict Mode,
@@ -90,8 +92,8 @@ export function MetaPixel({ children, disclosure }: { children: ReactNode; discl
 
     // Recheck persistence at send time, including consent expiry or another
     // tab's withdrawal. A storage-blocked visitor may consent for this tab only.
-    if (!sessionOnly.current && storedChoice() !== "granted") {
-      currentChoice.current = storedChoice();
+    if (!sessionOnly.current && storedChoice(disclosureVersion) !== "granted") {
+      currentChoice.current = storedChoice(disclosureVersion);
       setChoice(currentChoice.current);
       return false;
     }
@@ -134,7 +136,7 @@ export function MetaPixel({ children, disclosure }: { children: ReactNode; discl
     currentChoice.current = next;
     try {
       localStorage.setItem(META_ADS_CONSENT_KEY, JSON.stringify({
-        choice: next, expiresAt: Date.now() + expiryMs,
+        choice: next, expiresAt: Date.now() + expiryMs, disclosureVersion,
       }));
       sessionOnly.current = false;
     } catch { sessionOnly.current = true; }
@@ -150,7 +152,7 @@ export function MetaPixel({ children, disclosure }: { children: ReactNode; discl
     {eligible && (choice === "unknown" || settingsOpen ? (
       <aside className="meta-ad-choice" aria-label="Meta 광고 측정 동의">
         <h2>광고 측정 쿠키 및 데이터 전송 설정</h2>
-        <p>선택 동의 시 성인 대상 책쓰기 클래스의 페이지 조회(PageView), 픽셀 ID, 시각 및 접속 정보(IP, 브라우저 정보, 브라우저가 허용한 Meta 쿠키)가 Meta로 전송될 수 있습니다. 신청 완료 이벤트와 신청서 입력값은 전송하지 않습니다. 거부하거나 철회해도 홈페이지 이용과 수강 신청에 영향이 없습니다.</p>
+        <p>선택 동의 시 홈·소개 및 성인 대상 책쓰기·글쓰기·성장 프로그램 등 측정 대상 공개 페이지 조회(PageView), 픽셀 ID, 시각 및 접속 정보(IP, 브라우저 정보, 브라우저가 허용한 Meta 쿠키)가 Meta로 전송될 수 있습니다. 신청 완료 이벤트와 신청서 입력값은 전송하지 않습니다. 거부하거나 철회해도 홈페이지 이용과 수강 신청에 영향이 없습니다.</p>
         <dl className="meta-ad-disclosure">
           <dt>이전받는 자 및 연락처</dt><dd>{disclosure.recipient} · {disclosure.contact}</dd>
           <dt>이전 국가</dt><dd>{disclosure.countries}</dd>
