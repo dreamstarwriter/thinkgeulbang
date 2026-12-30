@@ -4,11 +4,13 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { usePathname } from "next/navigation";
 import {
   META_ADS_CONSENT_DAYS, META_ADS_CONSENT_KEY, META_PIXEL_ORIGIN,
-  metaPageViewUrl, metaPublicPath,
+  metaPageViewUrl, metaConsultationLeadUrl, metaPublicPath,
 } from "@/content/meta-pixel";
 
 type Choice = "granted" | "denied" | "unknown";
 const PublicPageContext = createContext<(path: string) => void>(() => {});
+const ConsultationLeadContext = createContext<(token: string) => void>(() => {});
+export function useConsultationLead() { return useContext(ConsultationLeadContext); }
 const expiryMs = META_ADS_CONSENT_DAYS * 24 * 60 * 60 * 1000;
 
 function storedChoice(): Choice {
@@ -38,6 +40,7 @@ export function MetaPixel({ children }: { children: ReactNode }) {
   const [transferConfirmed, setTransferConfirmed] = useState(false);
   const lastVisit = useRef<string | null>(null);
   const lastTimestamp = useRef(0);
+  const consumedLeads = useRef(new Set<string>());
   const currentChoice = useRef<Choice>("unknown");
   const sessionOnly = useRef(false);
 
@@ -77,29 +80,50 @@ export function MetaPixel({ children }: { children: ReactNode }) {
   }, [pathname]);
 
   const eligible = ready && renderedPath === pathname && metaPublicPath(pathname) !== null;
-  useEffect(() => {
+  function canSend() {
     if (!eligible || choice !== "granted" || currentChoice.current !== "granted" ||
-        window.location.origin !== META_PIXEL_ORIGIN || window.location.pathname !== pathname ||
-        lastVisit.current === pathname) return;
+        window.location.origin !== META_PIXEL_ORIGIN || window.location.pathname !== pathname) return false;
 
     // Recheck persistence at send time, including consent expiry or another
     // tab's withdrawal. A storage-blocked visitor may consent for this tab only.
     if (!sessionOnly.current && storedChoice() !== "granted") {
       currentChoice.current = storedChoice();
       setChoice(currentChoice.current);
-      return;
+      return false;
     }
+    return true;
+  }
+
+  function send(url: string, timestamp: number) {
+    lastTimestamp.current = timestamp;
+    // No Meta SDK, form listeners, cookies created by our code, advanced match,
+    // noscript markup, form values or other user-supplied values.
+    const pixel = new window.Image(1, 1);
+    pixel.referrerPolicy = "no-referrer";
+    pixel.src = url;
+  }
+
+  useEffect(() => {
+    if (lastVisit.current === pathname || !canSend()) return;
     const timestamp = Math.max(Date.now(), lastTimestamp.current + 1);
     const url = metaPageViewUrl(pathname, timestamp);
     if (!url) return;
     lastVisit.current = pathname;
-    lastTimestamp.current = timestamp;
-    // No Meta SDK, form listeners, cookies created by our code, advanced match,
-    // noscript markup, additional events, or user-supplied values.
-    const pixel = new window.Image(1, 1);
-    pixel.referrerPolicy = "no-referrer";
-    pixel.src = url;
+    send(url, timestamp);
   }, [choice, eligible, pathname]);
+
+  function reportConsultationLead(token: string) {
+    // Only the verified consultation server action returns this random token.
+    // Consume it even when consent is absent, so later consent never backfills
+    // a prior submission. Keep tokens solely in memory, never send them to Meta.
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(token) ||
+        consumedLeads.current.has(token)) return;
+    consumedLeads.current.add(token);
+    if (pathname !== "/consultation" || !canSend()) return;
+    const timestamp = Math.max(Date.now(), lastTimestamp.current + 1);
+    const url = metaConsultationLeadUrl(timestamp);
+    if (url) send(url, timestamp);
+  }
 
   function decide(next: "granted" | "denied") {
     if (next === "granted" && (!adultConfirmed || !transferConfirmed)) return;
@@ -117,11 +141,11 @@ export function MetaPixel({ children }: { children: ReactNode }) {
   }
 
   return <PublicPageContext.Provider value={setRenderedPath}>
-    {children}
+    <ConsultationLeadContext.Provider value={reportConsultationLead}>{children}</ConsultationLeadContext.Provider>
     {eligible && (choice === "unknown" || settingsOpen ? (
       <aside className="meta-ad-choice" aria-label="Meta 광고 측정 동의">
         <h2>광고 측정 쿠키 및 데이터 전송 설정</h2>
-        <p>선택 동의 시 Meta에 공개 페이지 방문 정보와 접속 환경 정보(IP, 브라우저 등)가 전송될 수 있습니다. 신청서에 작성한 개인정보는 전송하지 않습니다. 거부해도 홈페이지 이용과 수강 신청에 영향이 없습니다. 아동 보호를 위해 성인 방문자만 동의할 수 있습니다.</p>
+        <p>선택 동의 시 Meta에 공개 페이지 방문, 홈페이지 자체 상담 신청 접수 완료 여부 및 접속 환경 정보(IP, 브라우저 등)가 전송될 수 있습니다. 신청서에 작성한 개인정보는 전송하지 않습니다. 거부해도 홈페이지 이용과 수강 신청에 영향이 없습니다. 아동 보호를 위해 성인 방문자만 동의할 수 있습니다.</p>
         <a href="/privacy">개인정보처리방침</a>
         <div className="meta-ad-checks">
           <label><input type="checkbox" checked={adultConfirmed} onChange={e => setAdultConfirmed(e.target.checked)} /> 만 19세 이상 성인입니다.</label>

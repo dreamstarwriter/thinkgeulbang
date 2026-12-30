@@ -5,7 +5,7 @@ import { routes } from "./routes";
 
 export const META_PIXEL_ID = "2060226957979335";
 export const META_PIXEL_ORIGIN = "https://www.thinkgeulbang.com";
-export const META_ADS_CONSENT_KEY = "thinkgeulbang.meta-ads-consent.v1";
+export const META_ADS_CONSENT_KEY = "thinkgeulbang.meta-ads-consent.v2";
 export const META_ADS_CONSENT_DAYS = 180;
 
 const publicPaths = new Set<string>(["/", "/site-map", ...routes.map(route => route.path)]);
@@ -20,16 +20,26 @@ export function metaPublicPath(pathname: string): string | null {
   return board ? "/news/" + board[1] : null;
 }
 
-export function metaPageViewUrl(pathname: string, timestamp: number): string | null {
+function metaEventUrl(event: "PageView" | "Lead", pathname: string, timestamp: number): string | null {
   const path = metaPublicPath(pathname);
   if (!path || !Number.isFinite(timestamp)) return null;
   // Meta documents the IMG tag as an alternative installation to its JS SDK.
-  // This minimal PageView request cannot inspect the page or observe form inputs.
+  // This minimal event request cannot inspect the page or observe form inputs.
   const url = new URL("https://www.facebook.com/tr");
   url.searchParams.set("id", META_PIXEL_ID);
-  url.searchParams.set("ev", "PageView");
+  url.searchParams.set("ev", event);
   url.searchParams.set("dl", META_PIXEL_ORIGIN + path);
   url.searchParams.set("noscript", "1");
   url.searchParams.set("ts", String(timestamp));
   return url.href;
+}
+
+export function metaPageViewUrl(pathname: string, timestamp: number): string | null {
+  return metaEventUrl("PageView", pathname, timestamp);
+}
+
+// No form values, application IDs or deduplication tokens in the Meta payload.
+// Only the native consultation form has a verified success response.
+export function metaConsultationLeadUrl(timestamp: number): string | null {
+  return metaEventUrl("Lead", "/consultation", timestamp);
 }

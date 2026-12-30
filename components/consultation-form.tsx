@@ -1,10 +1,15 @@
 "use client";
-import {useActionState} from "react";
+import {useActionState,useEffect} from "react";
+import {useConsultationLead} from "@/components/meta-pixel";
 import Link,{PendingButton} from "@/components/interaction-feedback";
 import {requestConsultation} from "@/app/consultation/actions";
 import {consultationTopics} from "@/content/consultation";
 export function ConsultationForm({enabled,notice,version}:{enabled:boolean;notice:string;version:string}){
   const [state,action,pending]=useActionState(requestConsultation,{message:"",success:false});
+  const reportLead=useConsultationLead();
+  useEffect(()=>{
+    if(state.success&&state.leadToken)reportLead(state.leadToken);
+  },[state.success,state.leadToken,reportLead]);
   return <section className="resource-form" aria-labelledby="consultation-form-title">
     <h2 id="consultation-form-title">상담 신청서</h2>
     {!enabled&&<p className="board-alert">온라인 상담 신청 기능을 준비 중입니다. 현재는 안내된 전화 또는 네이버 톡톡으로 문의해 주세요. 입력 정보를 수집하지 않습니다.</p>}

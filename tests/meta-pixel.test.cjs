@@ -112,9 +112,10 @@ function harness({initialPath="/", initialOrigin=origin, stored=null, storageBlo
   function click(label){const btn=findButton(label);assert(btn,`missing button ${label}`);btn.props.onClick();flush();}
   function go(path,header=true){pathname=path;location.pathname=path;visible=header;if(!header)markedPath=undefined;dirty=true;flush();}
   function cleanup(){global.window=prevWindow;Object.defineProperty(global,"localStorage",{configurable:true,value:prevStorage});}
+  function reportLead(token){output.props.children[0].props.value(token);flush();}
   function externalDeny(){store.set(key,JSON.stringify({choice:"denied",expiresAt:Date.now()+1e8}));listeners.get("storage")?.({key});flush();}
   flush();
-  return {requests,click,checkConsent,go,findButton,cleanup,externalDeny,location};
+  return {requests,click,checkConsent,go,findButton,cleanup,externalDeny,location,reportLead};
 }
 
 test("default deny, explicit consent, SPA dedup, return visit, withdrawal and clean payload",()=>{
@@ -155,4 +156,77 @@ test("storage blocked: no implicit consent; explicit permission only for the cur
     h.go("/apply");assert.equal(h.requests.length,2);
     h.click("광고 추적 설정");h.click("거부");h.go("/");assert.equal(h.requests.length,2);
   }finally{h.cleanup();}
+});
+
+test("Lead payload only contains event type and fixed consultation path, never a submission token",()=>{
+  const u=new URL(core.metaConsultationLeadUrl(456));
+  assert.equal(u.origin,"https://www.facebook.com");
+  assert.equal(u.pathname,"/tr");
+  assert.deepEqual(Object.fromEntries(u.searchParams),{
+    id:"2060226957979335",ev:"Lead",dl:origin+"/consultation",noscript:"1",ts:"456"
+  });
+});
+
+const uuid=n=>`a1b2c3d4-1122-4333-8abc-${String(n).padStart(12,"0")}`;
+test("Lead only with consent on consultation; duplicates, invalid tokens, external links and late consent excluded",()=>{
+  const h=harness({initialPath:"/consultation"});
+  try{
+    h.reportLead(uuid(1));assert.equal(h.requests.length,0);
+    h.checkConsent();h.click("동의");assert.equal(h.requests.length,1);
+    h.reportLead(uuid(1));assert.equal(h.requests.length,1);
+    h.reportLead("invalid");assert.equal(h.requests.length,1);
+    h.reportLead(uuid(2));h.reportLead(uuid(2));assert.equal(h.requests.length,2);
+    assert.equal(new URL(h.requests[1].value).searchParams.get("ev"),"Lead");
+    assert(!h.requests[1].value.includes(uuid(2)));
+    assert.equal(h.requests[1].referrerPolicy,"no-referrer");
+    h.go("/book-writing/free-class");assert.equal(h.requests.length,3);
+    h.reportLead(uuid(3));assert.equal(h.requests.length,3);
+    h.go("/admin",false);h.reportLead(uuid(4));assert.equal(h.requests.length,3);
+    h.go("/consultation");assert.equal(h.requests.length,4);
+    h.reportLead(uuid(3));h.reportLead(uuid(4));assert.equal(h.requests.length,4);
+    h.externalDeny();h.reportLead(uuid(5));assert.equal(h.requests.length,4);
+    h.click("광고 추적 설정");h.checkConsent();h.click("동의");
+    h.reportLead(uuid(5));assert.equal(h.requests.length,4);
+    h.reportLead(uuid(6));assert.equal(h.requests.length,5);
+  }finally{h.cleanup();}
+});
+test("server issues opaque Lead token only after an accepted consultation insert",async()=>{
+  let enabled=true,configured=true,rateAllowed=true,insertError=null,throwInsert=false,inserts=0;
+  const topic=loadTs("content/consultation.ts").consultationTopics[0];
+  const {requestConsultation}=loadTs("app/consultation/actions.ts",{
+    "@/lib/boards/consultation-settings":{consultationSettings:()=>({enabled,version:"test-v",days:30})},
+    "@/lib/boards/supabase":{boardConfig:()=>configured?{url:"https://test.invalid"}:null},
+    "@/lib/boards/form-rate":{allowFormRequest:async()=>rateAllowed},
+    "@supabase/supabase-js":{createClient:()=>({from:table=>{
+      assert.equal(table,"board_consultations");
+      return {insert:async row=>{inserts++;assert.equal(row.name,"Test User");assert(!Object.hasOwn(row,"leadToken"));if(throwInsert)throw Error("mock");return {error:insertError};}};
+    }})}
+  });
+  const form=()=>{const f=new FormData();for(const [k,v] of Object.entries({
+    name:"Test User",phone:"010-0000-0000",email:"test@example.invalid",topic,message:"test only",consent:"on",noticeVersion:"test-v"
+  }))f.set(k,v);return f;};
+  const prior={message:"",success:false};
+  function fail(result){assert.equal(result.success,false);assert.equal(result.leadToken,undefined);}
+  enabled=false;fail(await requestConsultation(prior,form()));assert.equal(inserts,0);
+  enabled=true;configured=false;fail(await requestConsultation(prior,form()));assert.equal(inserts,0);
+  configured=true;const invalid=form();invalid.delete("consent");fail(await requestConsultation(prior,invalid));assert.equal(inserts,0);
+  rateAllowed=false;fail(await requestConsultation(prior,form()));assert.equal(inserts,0);
+  rateAllowed=true;insertError={code:"mock"};fail(await requestConsultation(prior,form()));assert.equal(inserts,1);
+  insertError=null;throwInsert=true;fail(await requestConsultation(prior,form()));assert.equal(inserts,2);
+  throwInsert=false;const result=await requestConsultation(prior,form());assert.equal(inserts,3);
+  assert.equal(result.success,true);assert.match(result.leadToken,/^[a-f0-9-]{36}$/);
+  const another=await requestConsultation(prior,form());assert.notEqual(another.leadToken,result.leadToken);
+});
+test("consultation form reports only a success response with opaque token",()=>{
+  let state={message:"",success:false},reported=[];
+  const {ConsultationForm}=loadTs("components/consultation-form.tsx",{
+    react:{useActionState:()=>[state,()=>{},false],useEffect:fn=>fn()},
+    "@/components/meta-pixel":{useConsultationLead:()=>token=>reported.push(token)},
+    "@/components/interaction-feedback":{default:()=>null,PendingButton:()=>null},
+    "@/app/consultation/actions":{requestConsultation:()=>{}}
+  });
+  const render=()=>ConsultationForm({enabled:true,notice:"mock",version:"test-v"});
+  render();state={message:"fail",success:false,leadToken:uuid(1)};render();
+  state={message:"success",success:true};render();assert.deepEqual(reported,[]);
+  state={message:"success",success:true,leadToken:uuid(2)};render();assert.deepEqual(reported,[uuid(2)]);
 });
