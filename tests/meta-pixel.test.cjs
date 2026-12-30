@@ -114,9 +114,10 @@ function harness({initialPath="/book-writing/free-class", initialOrigin=origin, 
   function go(path,header=true){pathname=path;location.pathname=path;visible=header;if(!header)markedPath=undefined;dirty=true;flush();}
   function cleanup(){global.window=prevWindow;Object.defineProperty(global,"localStorage",{configurable:true,value:prevStorage});}
   function reportLead(token){output.props.children[0].props.value(token);flush();}
+  function focusAfterExternalForm(){listeners.get("focus")?.();flush();}
   function externalDeny(){store.set(key,JSON.stringify({choice:"denied",expiresAt:Date.now()+1e8}));listeners.get("storage")?.({key});flush();}
   flush();
-  return {requests,click,checkConsent,go,findButton,cleanup,externalDeny,location,reportLead};
+  return {requests,click,checkConsent,go,findButton,cleanup,externalDeny,focusAfterExternalForm,location,reportLead};
 }
 
 test("default deny, separate consent, adult pages only, SPA dedup and withdrawal",()=>{
@@ -210,4 +211,32 @@ test("consultation form reports only a success response with opaque token",()=>{
   render();state={message:"fail",success:false,leadToken:uuid(1)};render();
   state={message:"success",success:true};render();assert.deepEqual(reported,[]);
   state={message:"success",success:true,leadToken:uuid(2)};render();assert.deepEqual(reported,[uuid(2)]);
+});
+
+test("free class external Google Form links never report a submission or duplicate PageView on return",async()=>{
+  const catalog=loadTs("content/application-catalog.ts");
+  const program=catalog.applicationDefaults.find(p=>p.id==="free-class");
+  assert(program);
+  const {ProgramAction,RegistrationButton}=loadTs("components/program-action.tsx",{
+    "./registration-info.css":{},
+    "@/content/application-catalog.server":{getApplication:async id=>{assert.equal(id,"free-class");return program;}},
+    "@/content/application-catalog":catalog,
+  });
+  const anchor=RegistrationButton({...(await ProgramAction({id:"free-class",directory:true})).props});
+  assert.equal(anchor.type,"a");
+  assert.equal(anchor.props.href,"https://forms.gle/nhR1LcbBoJvCojku6");
+  assert.equal(anchor.props.target,"_blank");
+  assert.equal(anchor.props.rel,"noopener noreferrer");
+  assert.equal(anchor.props.onClick,undefined);
+  assert.equal(anchor.props.onSubmit,undefined);
+  const h=harness();
+  try{
+    h.checkConsent();h.click("동의");
+    assert.equal(h.requests.length,1);
+    // Closing the separate tab or returning after an unsuccessful/unknown
+    // submission cannot be considered a verified completion.
+    h.focusAfterExternalForm();h.focusAfterExternalForm();
+    assert.equal(h.requests.length,1);
+    assert.equal(new URL(h.requests[0].value).searchParams.get("ev"),"PageView");
+  }finally{h.cleanup();}
 });
