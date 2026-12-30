@@ -2,8 +2,10 @@ import Link from "@/components/interaction-feedback";
 import { Header } from "./header";
 import { Footer } from "./footer";
 import { phone, dial } from "@/content/application-channels";
+import { reviewedMetaDisclosure } from "@/content/meta-privacy-review";
 
 export function PrivacyPolicy() {
+  const metaDisclosure = reviewedMetaDisclosure();
   return <><Header /><main id="main">
     <section className="inner-hero"><div className="wrap">
       <p className="eyebrow">PRIVACY POLICY</p>
@@ -11,7 +13,7 @@ export function PrivacyPolicy() {
       <p>생각글방 홈페이지 이용 시의 개인정보 처리 안내</p>
     </div></section>
     <div className="wrap inner privacy-policy">
-      <p className="notice" role="note">운영자 검토용 초안입니다. 주요 신청서 6종의 문구 검수 및 운영자가 보고한 수정 내용을 바탕으로 통합했습니다. 실제 신청서 설정, 보유·파기 절차, 외부 서비스의 처리 방식 및 국외 이전 세부사항 확인 후 최종 시행합니다. 방문 통계와 Meta 광고 측정은 아직 활성화하지 않았습니다.</p>
+      <p className="notice" role="note">운영자 검토용 초안입니다. 주요 신청서 6종의 문구 검수 및 운영자가 보고한 수정 내용을 바탕으로 통합했습니다. 실제 신청서 설정, 보유·파기 절차, 외부 서비스의 처리 방식 및 국외 이전 세부사항 확인 후 최종 시행합니다. 방문 통계는 아직 활성화하지 않았습니다. {metaDisclosure ? "아래 별도 Meta 광고 측정 고지를 확인해 주세요." : "Meta 광고 측정도 비활성 상태입니다."}</p>
       <section><h2>1. 개인정보 처리 목적 및 수집 경로</h2>
         <p>생각글방 글쓰기연구소 및 생각글방 독서논술은 프로그램 신청, 상담, 수업 안내와 운영, 기관 강의·협업 문의에 필요한 정보를 처리할 수 있습니다. 홈페이지는 신청서 및 전화·문자 문의 경로를 안내합니다. 외부 신청서는 실제 신청 화면에서 수집 항목 및 이용 목적을 확인해 주세요.</p>
         <p>다음은 신청서별로 확인하거나 수정하기로 한 최소 수집 기준입니다. 실제 필수·선택 설정과 자동 수집 여부는 최종 대조가 필요하며, 수업에 필요하지 않은 선택 항목의 미제공을 이유로 기본 서비스 이용을 제한하지 않습니다.</p>
@@ -55,11 +57,17 @@ export function PrivacyPolicy() {
         <p>향후 활성화하는 경우 방문자가 명시적으로 동의한 경우에만 태그를 불러오도록 설계했습니다. GA4는 페이지 조회와 방문 현황, 쿠키 식별자, 브라우저·기기 정보, 대략적인 위치 등 기본 통계 정보를 처리할 수 있습니다. 신청·문의 정보와 검색어, URL의 입력값은 수집하지 않도록 구성하고 광고 개인 최적화는 사용하지 않을 예정입니다. 실제 처리 항목, 쿠키, 보유 기간 및 국외 이전 안내와 Google Analytics 속성 설정을 확정하고 전송 검증을 마친 뒤 활성화합니다.</p>
         <p>브라우저에서 쿠키를 차단하거나 저장된 쿠키를 삭제할 수 있습니다. 통계 기능 활성화 이후에는 홈페이지의 방문 통계 설정에서 동의를 철회할 수 있도록 제공할 예정입니다.</p>
         <p><a href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a> · <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener noreferrer">Google 서비스 이용 사이트의 데이터 처리 안내</a></p>
-        <h3>Meta 광고 측정 (검토용·비활성)</h3>
-        <p>Facebook·Instagram 광고의 홈페이지 방문 측정을 위해 Meta 픽셀의 이미지 태그 방식으로 페이지 조회(PageView)와 홈페이지 자체 상담 신청의 접수 완료(Lead)를 전송하는 기능을 준비하고 있습니다. 개인정보처리방침과 서비스 제공·국외 이전 세부사항을 확정하고 운영자가 승인한 후, 성인 방문자가 별도로 광고 측정 및 국외 이전에 명시적 동의를 한 경우에만 작동하도록 설계했습니다. 미성년 방문자는 광고 측정에 동의할 수 없도록 안내하고 성인 여부 확인값 자체는 Meta에 전송하지 않습니다. 방문 통계 동의 및 프로그램 신청 동의와는 별개이며, 거부 시 서비스 이용에 불이익이 없습니다.</p>
-        <p>전송 대상은 정해진 공개 페이지 주소와 조회 또는 일반 프로그램 상담 접수 완료 이벤트, 픽셀 식별자·발생 시각입니다. 통신 과정에서 IP 주소, 브라우저 정보 및 브라우저가 허용한 Meta 측 쿠키가 처리될 수 있습니다. 학생 이름·학년, 연락처, 이메일, 상담 내용 등 입력값, 검색어, 주소의 쿼리·해시, 글 상세 주소 및 관리자 페이지는 전송하지 않습니다. Meta 스크립트, 자동 고급 매칭 및 자동 이벤트를 사용하지 않습니다. 상담 접수 완료는 홈페이지 자체 신청이 정상 저장되었을 때만 기록하며, 외부 신청서 이동이나 버튼 클릭은 접수 완료로 기록하지 않습니다.</p>
-        <p>광고 추적 동의 선택은 브라우저에 최대 180일간 저장하며, 활성화 후 공개 페이지의 “광고 추적 설정”에서 거부 또는 동의 철회를 할 수 있습니다. 철회 이후의 새로운 PageView 및 Lead 전송은 중단됩니다. 기존 전송 정보의 삭제, Meta 측 자체 쿠키 관리는 해당 서비스의 개인정보처리방침과 브라우저 설정을 확인해 주세요.</p>
-        <p>Meta 수신 주체, 국외 이전 국가·시기·방법, 이전 항목, 법적 근거, 보유 기간, 처리 목적, 거부 방법 및 영향, 연락처와 철회 절차는 실제 사업자 설정과 약관을 확인하여 활성화 전에 확정하고 동의 화면에서 확인할 수 있도록 안내합니다. <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Meta 개인정보처리방침</a></p>
+        <h3>Meta 광고 측정 {metaDisclosure ? "(선택 동의)" : "(검토용·비활성)"}</h3>
+        <p>Facebook·Instagram 광고의 방문 측정을 위해 홈·소개, 성인 대상 책쓰기·글쓰기·성장 클래스, 성인 독서모임, 관련 후기 및 글쓰기 블로그 등 확인된 공개 안내 페이지에서 페이지 조회(PageView)를 측정할 수 있습니다. 아동·청소년 독서논술, 글플러스, 엄마와 아이 독서클래스, 개인 신청·상담, 관리자 페이지 및 기타 확인되지 않은 경로는 제외합니다. 아래 Meta 전용 국외 이전 고지를 확정한 후 성인 확인, 광고 측정 선택 동의, 별도 국외 이전 선택 동의를 모두 받은 경우에만 전송합니다. 성인 확인값 자체는 Meta에 제공하지 않습니다.</p>
+        <p>전송 항목은 측정 대상 페이지의 고정 주소, PageView 이벤트명, 픽셀 ID, 시각이며, 통신 과정에서 IP 주소, 브라우저 정보 및 브라우저가 허용한 Meta 측 쿠키가 처리될 수 있습니다. 신청서 입력값, URL 쿼리와 해시, 검색어, 개인 식별 정보, 상담 내용은 전송하지 않습니다. Meta 스크립트, 자동 고급 매칭 및 자동 이벤트는 사용하지 않으며 이번 광고 측정에서는 신청 완료(Lead)를 전송하지 않습니다.</p>
+        <p>별도 동의 후 페이지 방문 시 HTTPS 이미지 요청으로 전송하는 방식입니다. 동의 선택은 브라우저에 최대 180일 저장합니다. 측정 대상 페이지의 “광고 추적 설정”에서 거부 또는 철회를 할 수 있으며 철회 이후 새로운 요청은 중단됩니다. 거부 또는 철회하더라도 홈페이지 이용과 수강 신청에 불이익이 없습니다. 이미 전송된 데이터 및 Meta 측 쿠키의 처리는 Meta의 안내를 확인해 주세요.</p>
+        {metaDisclosure ? <dl>
+          <dt>이전받는 자 및 연락처</dt><dd>{metaDisclosure.recipient} · {metaDisclosure.contact}</dd>
+          <dt>이전 국가</dt><dd>{metaDisclosure.countries}</dd>
+          <dt>이전 목적</dt><dd>{metaDisclosure.purpose}</dd>
+          <dt>보유 및 이용 기간</dt><dd>{metaDisclosure.retention}</dd>
+          <dt>고지 기준일 및 처리 안내</dt><dd>{metaDisclosure.effectiveDate} · <a href={metaDisclosure.source} target="_blank" rel="noopener noreferrer">Meta 처리 안내</a></dd>
+        </dl> : <p>현재 Meta 수신 법인·연락처, 국외 이전 국가, 실제 처리 목적과 보유·이용 기간이 최종 확인되지 않아 광고 측정을 비활성화하고 있습니다. 이 사항은 확정 후 동의 화면과 처리방침에 함께 반영하며 확정 전에는 전송하지 않습니다. <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Meta 개인정보처리방침</a></p>}
       </section>
       <section><h2>6. 정보주체의 권리 및 문의</h2>
         <p>정보주체 및 법정대리인은 개인정보 열람, 정정·삭제, 처리정지, 동의 철회를 요청할 수 있습니다. 공개된 상담 연락처로 문의해 주세요. 권리행사의 구체적인 처리 절차는 운영자 확인 후 확정합니다.</p>

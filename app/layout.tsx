@@ -1,6 +1,7 @@
 import { NativeInteractionFeedback } from "@/components/interaction-feedback";
 import { GoogleAnalytics } from "@/components/google-analytics";
 import { MetaPixel } from "@/components/meta-pixel";
+import { reviewedMetaDisclosure } from "@/content/meta-privacy-review";
 import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import { metadataFor } from "@/content/metadata";
@@ -23,8 +24,8 @@ export default function RootLayout({children}: {children:ReactNode}) {
   const id = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
   // No telemetry in previews or before the owner completes privacy review.
   const analytics = privacyPolicyApproved && process.env.VERCEL_ENV === "production" && process.env.GA4_PRIVACY_REVIEWED === "true" && id && /^G-[A-Z0-9]+$/.test(id);
-  // Keep existing analytics and all form approval flags unchanged. Meta requests
-  // are possible only on the approved production domain after privacy review.
-  const meta = privacyPolicyApproved && process.env.VERCEL_ENV === "production" && process.env.META_PIXEL_PRIVACY_REVIEWED === "true";
-  return <html lang="ko"><body><a className="skip" href="#main">본문 바로가기</a>{meta ? <Suspense fallback={children}><MetaPixel>{children}</MetaPixel></Suspense> : children}<NativeInteractionFeedback />{analytics && id && <Suspense fallback={null}><GoogleAnalytics measurementId={id} /></Suspense>}</body></html>;
+  // A separate, completed Meta disclosure enables only Meta. The site-wide
+  // policy flag still gates GA4 and unrelated forms exactly as before.
+  const meta = reviewedMetaDisclosure();
+  return <html lang="ko"><body><a className="skip" href="#main">본문 바로가기</a>{meta ? <Suspense fallback={children}><MetaPixel disclosure={meta}>{children}</MetaPixel></Suspense> : children}<NativeInteractionFeedback />{analytics && id && <Suspense fallback={null}><GoogleAnalytics measurementId={id} /></Suspense>}</body></html>;
 }
