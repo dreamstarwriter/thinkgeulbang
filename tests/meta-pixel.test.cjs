@@ -260,3 +260,50 @@ test("initial homepage respects consent, excluded youth routes never send, and c
     h.go("/reading/elementary");assert.equal(h.requests.length,2);
   }finally{h.cleanup();}
 });
+
+test("free class lead is disabled until both separate reviews and credentials exist",()=>{
+  const core=loadTs("lib/meta/free-class-lead.ts");
+  assert.equal(core.leadSettings({META_FREE_CLASS_LEAD_REVIEWED:"true"}),null);
+  const env={VERCEL_ENV:"production",META_PIXEL_PRIVACY_REVIEWED:"true",META_PIXEL_RECIPIENT:"Mock entity",META_PIXEL_RECIPIENT_CONTACT:"contact@example.invalid",META_PIXEL_TRANSFER_COUNTRIES:"Mock country",META_PIXEL_PROCESSING_PURPOSE:"Mock purpose",META_PIXEL_RETENTION:"Mock period",META_PIXEL_DISCLOSURE_DATE:"2026-12-31",META_PIXEL_DISCLOSURE_SOURCE:"https://www.facebook.com/privacy/policy/",META_FREE_CLASS_LEAD_REVIEWED:"true",META_FREE_CLASS_LEAD_TOKEN_KEY:Buffer.alloc(32,1).toString("base64url"),META_FREE_CLASS_LEAD_WEBHOOK_SECRET:"A".repeat(43),META_FREE_CLASS_LEAD_FORM_VERSION:"2026-12-31-v1",META_CAPI_ACCESS_TOKEN:"MOCK".repeat(12),META_CAPI_GRAPH_VERSION:"v25.0"};
+  assert(core.leadSettings(env));
+  for(const k of Object.keys(env)) assert.equal(core.leadSettings({...env,[k]:""}),null,k);
+});
+
+test("encrypted prefill code; valid lead only from completed event with exact consent and no form PII",async()=>{
+  const core=loadTs("lib/meta/free-class-lead.ts");
+  const settings={key:Buffer.alloc(32,1),secret:"A".repeat(43),accessToken:"MOCK",version:"2026-12-31-v1",graph:"v25.0"};
+  const now=Date.now(),click="TESTCLICK"+"A".repeat(40),ua="Mozilla/5.0 (test)";
+  const code=core.issueCode(click,ua,settings,now);assert(code);
+  assert(!code.includes(click));assert(!code.includes(ua));
+  const u=new URL(core.prefillUrl(code));assert.equal(u.searchParams.get("entry.1507652360"),code);
+  assert.equal(core.issueCode("name@example.com",ua,settings,now),null);
+  assert(!core.validWebhookSecret("bad",settings.secret));
+  assert(core.validWebhookSecret(settings.secret,settings.secret));
+  const body={code,consentVersion:settings.version,submittedAt:now+1000};
+  const event=core.leadEvent(body,settings,now+2000);
+  assert(event);assert.equal(event.event_name,"Lead");
+  assert.equal(event.event_source_url,core.FORM_PUBLIC);
+  assert.deepEqual(Object.keys(event.user_data).sort(),["client_user_agent","fbc"]);
+  assert.equal(event.event_id,core.leadEvent(body,settings,now+3000).event_id);
+  assert.equal(core.leadEvent({...body,consentVersion:"old"},settings,now+2000),null);
+  assert.equal(core.leadEvent({...body,email:"a@example.com"},settings,now+2000),null);
+  assert.equal(core.leadEvent({...body,code:"fake"},settings,now+2000),null);
+  assert.equal(core.leadEvent({...body,code:code.replace(/.$/,code.endsWith("A")?"B":"A")},settings,now+2000),null);
+  assert.equal(core.leadEvent({...body,submittedAt:now+7200001},settings,now+7200002),null);
+  const mock=async(url,init)=>{assert(url.includes("/2060226957979335/events"));assert.deepEqual(JSON.parse(init.body),{data:[event]});return {ok:true,json:async()=>({events_received:1})};};
+  assert(await core.sendLead(event,settings,mock));
+});
+
+test("Google trigger sends only approved actual submission once and never reads other fields",()=>{
+  const config=new Map([["LEAD_ENABLED","true"],["LEAD_CONSENT_VERSION","2026-12-31-v1"],["LEAD_WEBHOOK_SECRET","mock"],["LEAD_CONSENT_TITLE","consent"],["LEAD_CONSENT_ANSWER","yes"],["LEAD_CODE_TITLE","code"]]);
+  const payloads=[],now=Date.now(),code="TGB1."+"A".repeat(16)+"."+"B".repeat(64)+"."+"C".repeat(22);
+  const props={getProperty:k=>config.get(k),getProperties:()=>Object.fromEntries(config),setProperty:(k,v)=>config.set(k,v),deleteProperty:k=>config.delete(k)};
+  const sandbox={PropertiesService:{getScriptProperties:()=>props},Utilities:{DigestAlgorithm:{SHA_256:1},Charset:{UTF_8:1},computeDigest:()=>[1],base64EncodeWebSafe:()=>"mockdedup"},LockService:{getScriptLock:()=>({tryLock:()=>true,releaseLock:()=>{}})},UrlFetchApp:{fetch:(_url,options)=>payloads.push(JSON.parse(options.payload))},Date};
+  vm.createContext(sandbox);vm.runInContext(fs.readFileSync(path.join(project,"google-apps-script/free-class-lead.gs"),"utf8"),sandbox);
+  const item=(title,value)=>({getItem:()=>({getTitle:()=>title}),getResponse:()=>{if(title==="PII")throw Error("PII accessed");return value;}});
+  const event=(consent,token)=>({source:{getId:()=>"13EGIL807LHCmUXyElbmUs0j7V6YJqjdL2JfEYcHi6Nc"},response:{getTimestamp:()=>new Date(now),getItemResponses:()=>[item("PII","do not read"),item("consent",consent),item("code",token)]}});
+  sandbox.thinkgeulbangFreeClassLead();sandbox.thinkgeulbangFreeClassLead(event("no",code));sandbox.thinkgeulbangFreeClassLead(event("yes","fake"));assert.equal(payloads.length,0);
+  config.set("LEAD_ENABLED","false");sandbox.thinkgeulbangFreeClassLead(event("yes",code));assert.equal(payloads.length,0);
+  config.set("LEAD_ENABLED","true");sandbox.thinkgeulbangFreeClassLead(event("yes",code));sandbox.thinkgeulbangFreeClassLead(event("yes",code));assert.equal(payloads.length,1);
+  assert.deepEqual(payloads[0],{code,consentVersion:"2026-12-31-v1",submittedAt:now});
+});

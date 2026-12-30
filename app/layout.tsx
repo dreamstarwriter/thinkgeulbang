@@ -1,6 +1,7 @@
 import { NativeInteractionFeedback } from "@/components/interaction-feedback";
 import { GoogleAnalytics } from "@/components/google-analytics";
 import { MetaPixel } from "@/components/meta-pixel";
+import { leadSettings } from "@/lib/meta/free-class-lead";
 import { reviewedMetaDisclosure } from "@/content/meta-privacy-review";
 import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
@@ -27,5 +28,5 @@ export default function RootLayout({children}: {children:ReactNode}) {
   // A separate, completed Meta disclosure enables only Meta. The site-wide
   // policy flag still gates GA4 and unrelated forms exactly as before.
   const meta = reviewedMetaDisclosure();
-  return <html lang="ko"><body><a className="skip" href="#main">본문 바로가기</a>{meta ? <Suspense fallback={children}><MetaPixel disclosure={meta}>{children}</MetaPixel></Suspense> : children}<NativeInteractionFeedback />{analytics && id && <Suspense fallback={null}><GoogleAnalytics measurementId={id} /></Suspense>}</body></html>;
+  return <html lang="ko"><body><a className="skip" href="#main">본문 바로가기</a>{meta ? <Suspense fallback={children}><MetaPixel disclosure={meta} freeClassLeadVersion={leadSettings()?.version}>{children}</MetaPixel></Suspense> : children}<NativeInteractionFeedback />{analytics && id && <Suspense fallback={null}><GoogleAnalytics measurementId={id} /></Suspense>}</body></html>;
 }
