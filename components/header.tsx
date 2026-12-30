@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { MetaPublicPage } from "@/components/meta-pixel";
 import Link from "@/components/interaction-feedback";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
@@ -65,6 +66,7 @@ export function Header({reading = false}: {reading?: boolean}) {
       setMobile(false);
     }
   }}>
+    <MetaPublicPage />
     <div className="header-inner">
       <Brand reading={reading} />
       <button id="menu-toggle" className="hamburger" type="button" aria-expanded={mobile} aria-controls="main-nav" onClick={() => {setMobile(!mobile);setExpanded("");}}>
