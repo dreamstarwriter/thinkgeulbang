@@ -1,23 +1,22 @@
 // Advertising tracking is independent of Google Analytics and application forms.
 // Only fixed public routes can be sent to Meta; never send query strings, hashes,
 // search text, article slugs, referrers, field values or data from the database.
-import { routes } from "./routes";
 
 export const META_PIXEL_ID = "2060226957979335";
 export const META_PIXEL_ORIGIN = "https://www.thinkgeulbang.com";
-export const META_ADS_CONSENT_KEY = "thinkgeulbang.meta-ads-consent.v2";
+export const META_ADS_CONSENT_KEY = "thinkgeulbang.meta-ads-consent.v3";
 export const META_ADS_CONSENT_DAYS = 180;
 
-const publicPaths = new Set<string>(["/", "/site-map", ...routes.map(route => route.path)]);
+// Initial advertising pilot: only adult book-writing program detail pages.
+const publicPaths = new Set<string>([
+  "/book-writing/regular",
+  "/book-writing/free-class",
+  "/book-writing/coauthor",
+  "/book-writing/published",
+]);
 
 export function metaPublicPath(pathname: string): string | null {
-  if (pathname === "/admin" || pathname.startsWith("/admin/") ||
-      pathname === "/api" || pathname.startsWith("/api/")) return null;
-  if (publicPaths.has(pathname)) return pathname;
-  // Published post pages are marked by the public Header, not admin pages or 404s.
-  // Group article detail views under the board URL rather than expose arbitrary slugs.
-  const board = /^\/news\/(notices|resources)\/[a-z0-9][a-z0-9-]{0,99}$/.exec(pathname);
-  return board ? "/news/" + board[1] : null;
+  return publicPaths.has(pathname) ? pathname : null;
 }
 
 function metaEventUrl(event: "PageView" | "Lead", pathname: string, timestamp: number): string | null {
@@ -39,7 +38,8 @@ export function metaPageViewUrl(pathname: string, timestamp: number): string | n
 }
 
 // No form values, application IDs or deduplication tokens in the Meta payload.
-// Only the native consultation form has a verified success response.
+// The mixed-audience consultation page is excluded from this adult pilot.
+// Preserve the integration for future review, but no Lead is currently emitted.
 export function metaConsultationLeadUrl(timestamp: number): string | null {
   return metaEventUrl("Lead", "/consultation", timestamp);
 }

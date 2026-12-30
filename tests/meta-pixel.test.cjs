@@ -34,27 +34,28 @@ function loadTs(relative, deps={}, cache=new Map()){
 const core=loadTs("content/meta-pixel.ts");
 const origin=core.META_PIXEL_ORIGIN;
 const key=core.META_ADS_CONSENT_KEY;
-test("approved public URLs only, including noindex coauthor and public consultation",()=>{
-  for(const p of ["/","/book-writing/coauthor","/apply","/consultation","/news/resources","/reviews/book-writing","/privacy","/bookclub/classics"])
+test("only the four adult book-writing pages are eligible",()=>{
+  for(const p of ["/book-writing/free-class","/book-writing/regular","/book-writing/coauthor","/book-writing/published"])
     assert.equal(core.metaPublicPath(p),p);
-  for(const p of ["/admin","/admin/reviews","/api/board-files/x","/does-not-exist","/book-writing/coauthor?email=x","/apply#private","https://example.invalid","/news/resources/a/b"])
+  for(const p of ["/","/apply","/consultation","/reading/online","/reading/elementary","/bookclub/family","/admin","/api","/news/resources","/reviews/book-writing","/privacy","/book-writing/coauthor?email=x","/book-writing/free-class#private","/book-writing/unknown"])
     assert.equal(core.metaPublicPath(p),null,p);
-  assert.equal(core.metaPublicPath("/news/notices/notice-123"),"/news/notices");
 });
-test("PageView payload contains only pixel ID, event, safe address, timestamp and image mode",()=>{
-  const u=new URL(core.metaPageViewUrl("/news/resources/student-name-123",123));
-  assert.equal(u.origin,"https://www.facebook.com");
-  assert.equal(u.pathname,"/tr");
+test("PageView payload only contains fixed fields",()=>{
+  const u=new URL(core.metaPageViewUrl("/book-writing/free-class",123));
   assert.deepEqual(Object.fromEntries(u.searchParams),{
-    id:"2060226957979335",ev:"PageView",dl:origin+"/news/resources",noscript:"1",ts:"123"
+    id:"2060226957979335",ev:"PageView",dl:origin+"/book-writing/free-class",noscript:"1",ts:"123"
   });
-  assert.equal(core.metaPageViewUrl("/admin",123),null);
-  assert.equal(core.metaPageViewUrl("/apply?name=DENY",123),null);
+  assert.equal(u.origin,"https://www.facebook.com");assert.equal(u.pathname,"/tr");
+  assert.equal(core.metaPageViewUrl("/reading/online",123),null);
+  assert.equal(core.metaPageViewUrl("/book-writing/free-class?name=DENY",123),null);
+});
+test("unconfirmed disclosure cannot activate pixel",()=>{
+  assert.equal(loadTs("content/meta-privacy-review.ts").reviewedMetaDisclosure(),null);
 });
 
 // Deterministically exercise the actual consent component with fake hooks and
 // transport. This is a unit test, not a replacement for browser hydration tests.
-function harness({initialPath="/", initialOrigin=origin, stored=null, storageBlocked=false}={}){
+function harness({initialPath="/book-writing/free-class", initialOrigin=origin, stored=null, storageBlocked=false}={}){
   const hooks=[],effects=[],listeners=new Map(),requests=[];
   let index=0,dirty=true,pathname=initialPath,visible=true,output;
   const location={origin:initialOrigin,pathname,search:"",hash:""};
@@ -86,7 +87,7 @@ function harness({initialPath="/", initialOrigin=origin, stored=null, storageBlo
     let guard=0;
     while(dirty){
       assert(++guard<30,"render did not settle");dirty=false;index=0;
-      output=mod.MetaPixel({children:null});
+      output=mod.MetaPixel({children:null,disclosure:{recipient:"Mock recipient",contact:"Mock contact",countries:"Mock country",purpose:"Mock purpose",retention:"Mock period",effectiveDate:"Test only",source:"https://example.invalid"}});
       // Mark only a public Header actually rendered on this route. Child passive
       // effect runs before parent effects; the real Header calls this same setter.
       if(visible&&markedPath!==pathname){markedPath=pathname;output.props.value(pathname);}
@@ -106,7 +107,7 @@ function harness({initialPath="/", initialOrigin=origin, stored=null, storageBlo
       if(Array.isArray(node))return node.flatMap(collect);
       return node.type==="input"&&node.props.type==="checkbox"?[node]:collect(node.props?.children);
     }
-    const fields=collect(output);assert.equal(fields.length,2);
+    const fields=collect(output);assert.equal(fields.length,3);
     fields.forEach(field=>field.props.onChange({target:{checked:true}}));flush();
   }
   function click(label){const btn=findButton(label);assert(btn,`missing button ${label}`);btn.props.onClick();flush();}
@@ -118,26 +119,27 @@ function harness({initialPath="/", initialOrigin=origin, stored=null, storageBlo
   return {requests,click,checkConsent,go,findButton,cleanup,externalDeny,location,reportLead};
 }
 
-test("default deny, explicit consent, SPA dedup, return visit, withdrawal and clean payload",()=>{
+test("default deny, separate consent, adult pages only, SPA dedup and withdrawal",()=>{
   const h=harness();
   try{
     assert.equal(h.requests.length,0);
     h.click("거부");assert.equal(h.requests.length,0);
-    h.click("광고 추적 설정");h.click("동의");assert.equal(h.requests.length,0);h.checkConsent();h.click("동의");assert.equal(h.requests.length,1);
-    h.go("/book-writing/free-class");assert.equal(h.requests.length,2);
+    h.click("광고 추적 설정");h.click("동의");assert.equal(h.requests.length,0);
+    h.checkConsent();h.click("동의");assert.equal(h.requests.length,1);
+    h.go("/book-writing/regular");assert.equal(h.requests.length,2);
     h.location.search="?email=private@example.invalid";h.location.hash="#private";
-    h.go("/book-writing/free-class");assert.equal(h.requests.length,2);
-    h.click("광고 추적 설정");h.click("거부");assert.equal(h.requests.length,2);
-    h.click("광고 추적 설정");h.checkConsent();h.click("동의");assert.equal(h.requests.length,2);
-    h.go("/consultation");assert.equal(h.requests.length,3);
-    h.go("/admin",false);assert.equal(h.requests.length,3);assert(!h.findButton("광고 추적 설정"));
-    h.go("/news/resources/missing",false);assert.equal(h.requests.length,3);
-    h.go("/book-writing/free-class");assert.equal(h.requests.length,4);
-    h.go("/news/resources/student-identifier-123");assert.equal(h.requests.length,5);
-    h.externalDeny();h.go("/");assert.equal(h.requests.length,5);
+    h.go("/book-writing/regular");assert.equal(h.requests.length,2);
+    for(const p of ["/","/reading/online","/bookclub/family","/consultation","/apply","/news/resources","/admin"]){
+      h.go(p);assert.equal(h.requests.length,2);assert(!h.findButton("광고 추적 설정"));
+    }
+    h.go("/book-writing/free-class");assert.equal(h.requests.length,3);
+    h.click("광고 추적 설정");h.click("거부");assert.equal(h.requests.length,3);
+    h.go("/book-writing/coauthor");assert.equal(h.requests.length,3);
+    h.click("광고 추적 설정");h.checkConsent();h.click("동의");assert.equal(h.requests.length,4);
+    h.externalDeny();h.go("/book-writing/published");assert.equal(h.requests.length,4);
     for(const r of h.requests){
       assert.equal(r.referrerPolicy,"no-referrer");
-      assert(!r.value.includes("private")&&!r.value.includes("student-identifier"));
+      assert(!r.value.includes("private"));
       assert.equal(new URL(r.value).searchParams.get("ev"),"PageView");
     }
   }finally{h.cleanup();}
@@ -153,41 +155,20 @@ test("storage blocked: no implicit consent; explicit permission only for the cur
   try{
     assert.equal(h.requests.length,0);
     h.checkConsent();h.click("동의");assert.equal(h.requests.length,1);
-    h.go("/apply");assert.equal(h.requests.length,2);
+    h.go("/book-writing/regular");assert.equal(h.requests.length,2);
     h.click("광고 추적 설정");h.click("거부");h.go("/");assert.equal(h.requests.length,2);
   }finally{h.cleanup();}
 });
 
-test("Lead payload only contains event type and fixed consultation path, never a submission token",()=>{
-  const u=new URL(core.metaConsultationLeadUrl(456));
-  assert.equal(u.origin,"https://www.facebook.com");
-  assert.equal(u.pathname,"/tr");
-  assert.deepEqual(Object.fromEntries(u.searchParams),{
-    id:"2060226957979335",ev:"Lead",dl:origin+"/consultation",noscript:"1",ts:"456"
-  });
-});
-
 const uuid=n=>`a1b2c3d4-1122-4333-8abc-${String(n).padStart(12,"0")}`;
-test("Lead only with consent on consultation; duplicates, invalid tokens, external links and late consent excluded",()=>{
-  const h=harness({initialPath:"/consultation"});
+test("Lead disabled for mixed-audience consultation and external application links",()=>{
+  assert.equal(core.metaConsultationLeadUrl(456),null);
+  const h=harness();
   try{
-    h.reportLead(uuid(1));assert.equal(h.requests.length,0);
     h.checkConsent();h.click("동의");assert.equal(h.requests.length,1);
     h.reportLead(uuid(1));assert.equal(h.requests.length,1);
-    h.reportLead("invalid");assert.equal(h.requests.length,1);
-    h.reportLead(uuid(2));h.reportLead(uuid(2));assert.equal(h.requests.length,2);
-    assert.equal(new URL(h.requests[1].value).searchParams.get("ev"),"Lead");
-    assert(!h.requests[1].value.includes(uuid(2)));
-    assert.equal(h.requests[1].referrerPolicy,"no-referrer");
-    h.go("/book-writing/free-class");assert.equal(h.requests.length,3);
-    h.reportLead(uuid(3));assert.equal(h.requests.length,3);
-    h.go("/admin",false);h.reportLead(uuid(4));assert.equal(h.requests.length,3);
-    h.go("/consultation");assert.equal(h.requests.length,4);
-    h.reportLead(uuid(3));h.reportLead(uuid(4));assert.equal(h.requests.length,4);
-    h.externalDeny();h.reportLead(uuid(5));assert.equal(h.requests.length,4);
-    h.click("광고 추적 설정");h.checkConsent();h.click("동의");
-    h.reportLead(uuid(5));assert.equal(h.requests.length,4);
-    h.reportLead(uuid(6));assert.equal(h.requests.length,5);
+    h.go("/consultation");h.reportLead(uuid(2));assert.equal(h.requests.length,1);
+    h.go("/apply");h.reportLead(uuid(3));assert.equal(h.requests.length,1);
   }finally{h.cleanup();}
 });
 test("server issues opaque Lead token only after an accepted consultation insert",async()=>{
