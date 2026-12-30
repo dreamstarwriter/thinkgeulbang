@@ -3,9 +3,11 @@ import { Header } from "./header";
 import { Footer } from "./footer";
 import { phone, dial } from "@/content/application-channels";
 import { reviewedMetaDisclosure } from "@/content/meta-privacy-review";
+import { leadSettings } from "@/lib/meta/free-class-lead";
 
 export function PrivacyPolicy() {
   const metaDisclosure = reviewedMetaDisclosure();
+  const leadEnabled = Boolean(leadSettings());
   return <><Header /><main id="main">
     <section className="inner-hero"><div className="wrap">
       <p className="eyebrow">PRIVACY POLICY</p>
@@ -59,7 +61,7 @@ export function PrivacyPolicy() {
         <p><a href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a> · <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener noreferrer">Google 서비스 이용 사이트의 데이터 처리 안내</a></p>
         <h3>Meta 광고 측정 {metaDisclosure ? "(선택 동의)" : "(검토용·비활성)"}</h3>
         <p>Facebook·Instagram 광고의 방문 측정을 위해 홈·소개, 성인 대상 책쓰기·글쓰기·성장 클래스, 성인 독서모임, 관련 후기 및 글쓰기 블로그 등 확인된 공개 안내 페이지에서 페이지 조회(PageView)를 측정할 수 있습니다. 아동·청소년 독서논술, 글플러스, 엄마와 아이 독서클래스, 개인 신청·상담, 관리자 페이지 및 기타 확인되지 않은 경로는 제외합니다. 아래 Meta 전용 국외 이전 고지를 확정한 후 성인 확인, 광고 측정 선택 동의, 별도 국외 이전 선택 동의를 모두 받은 경우에만 전송합니다. 성인 확인값 자체는 Meta에 제공하지 않습니다.</p>
-        <p>전송 항목은 측정 대상 페이지의 고정 주소, PageView 이벤트명, 픽셀 ID, 시각이며, 통신 과정에서 IP 주소, 브라우저 정보 및 브라우저가 허용한 Meta 측 쿠키가 처리될 수 있습니다. 신청서 입력값, URL 쿼리와 해시, 검색어, 개인 식별 정보, 상담 내용은 전송하지 않습니다. Meta 스크립트, 자동 고급 매칭 및 자동 이벤트는 사용하지 않으며 이번 광고 측정에서는 신청 완료(Lead)를 전송하지 않습니다.</p>
+        <p>전송 항목은 측정 대상 페이지의 고정 주소, PageView 이벤트명, 픽셀 ID, 시각이며, 통신 과정에서 IP 주소, 브라우저 정보 및 브라우저가 허용한 Meta 측 쿠키가 처리될 수 있습니다. 신청서 입력값, URL 쿼리와 해시, 검색어, 개인 식별 정보, 상담 내용은 전송하지 않습니다. Meta 스크립트, 자동 고급 매칭 및 자동 이벤트는 사용하지 않으며 {leadEnabled ? "무료 특강의 실제 Google 설문 제출 성공 시 별도 선택 동의가 확인된 경우에만 Lead 이벤트를 전송합니다. 광고 클릭 식별자, 브라우저 정보, 제출 시각, 고정 설문지 주소 및 중복 방지 이벤트 ID를 사용하며, 신청서 입력값 및 이름·전화·이메일의 해시 값은 전송하지 않습니다. 암호화된 연결 코드는 최대 2시간 유효하며, 설문 응답에 포함될 수 있습니다. 거부는 신청에 영향을 주지 않습니다." : "현재 신청 완료(Lead)는 전송하지 않습니다."}</p>
         <p>별도 동의 후 페이지 방문 시 HTTPS 이미지 요청으로 전송하는 방식입니다. 동의 선택은 브라우저에 최대 180일 저장합니다. 측정 대상 페이지의 “광고 추적 설정”에서 거부 또는 철회를 할 수 있으며 철회 이후 새로운 요청은 중단됩니다. 거부 또는 철회하더라도 홈페이지 이용과 수강 신청에 불이익이 없습니다. 이미 전송된 데이터 및 Meta 측 쿠키의 처리는 Meta의 안내를 확인해 주세요.</p>
         {metaDisclosure ? <dl>
           <dt>이전받는 자 및 연락처</dt><dd>{metaDisclosure.recipient} · {metaDisclosure.contact}</dd>

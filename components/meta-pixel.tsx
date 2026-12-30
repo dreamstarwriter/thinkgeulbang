@@ -32,10 +32,10 @@ export function MetaPublicPage() {
   return null;
 }
 
-export function MetaPixel({ children, disclosure }: { children: ReactNode; disclosure: MetaPrivacyDisclosure }) {
+export function MetaPixel({ children, disclosure, freeClassLeadVersion }: { children: ReactNode; disclosure: MetaPrivacyDisclosure; freeClassLeadVersion?: string }) {
   const pathname = usePathname();
   // Re-consent if any published disclosure field changes. This contains only public notice text.
-  const disclosureVersion = JSON.stringify(disclosure);
+  const disclosureVersion = JSON.stringify(disclosure) + (freeClassLeadVersion ? ":"+freeClassLeadVersion : "");
   const [choice, setChoice] = useState<Choice>("unknown");
   const [ready, setReady] = useState(false);
   const [renderedPath, setRenderedPath] = useState<string | null>(null);
@@ -141,6 +141,7 @@ export function MetaPixel({ children, disclosure }: { children: ReactNode; discl
       sessionOnly.current = false;
     } catch { sessionOnly.current = true; }
     setChoice(next);
+    if (freeClassLeadVersion) window.dispatchEvent(new Event("tgb-meta-consent"));
     setSettingsOpen(false);
     setAdultConfirmed(false);
     setTransferConfirmed(false);
@@ -152,7 +153,7 @@ export function MetaPixel({ children, disclosure }: { children: ReactNode; discl
     {eligible && (choice === "unknown" || settingsOpen ? (
       <aside className="meta-ad-choice" aria-label="Meta 광고 측정 동의">
         <h2>광고 측정 쿠키 및 데이터 전송 설정</h2>
-        <p>선택 동의 시 홈·소개 및 성인 대상 책쓰기·글쓰기·성장 프로그램 등 측정 대상 공개 페이지 조회(PageView), 픽셀 ID, 시각 및 접속 정보(IP, 브라우저 정보, 브라우저가 허용한 Meta 쿠키)가 Meta로 전송될 수 있습니다. 신청 완료 이벤트와 신청서 입력값은 전송하지 않습니다. 거부하거나 철회해도 홈페이지 이용과 수강 신청에 영향이 없습니다.</p>
+        <p>선택 동의 시 홈·소개 및 성인 대상 책쓰기·글쓰기·성장 프로그램 등 측정 대상 공개 페이지 조회(PageView), 픽셀 ID, 시각 및 접속 정보(IP, 브라우저 정보, 브라우저가 허용한 Meta 쿠키)가 Meta로 전송될 수 있습니다. {freeClassLeadVersion ? "책쓰기 무료 특강은 광고 클릭 식별자와 브라우저 정보가 암호화된 단기 연결 코드로 Google 설문지에 연결되며, 별도 선택 동의 후 실제 제출 성공 시에만 Meta에 Lead 이벤트와 광고 클릭 식별자·브라우저 정보·제출 시각을 전송합니다. 이름·이메일·전화번호 등 신청서 입력값은 보내지 않습니다." : "신청 완료 이벤트와 신청서 입력값은 전송하지 않습니다."} 거부하거나 철회해도 홈페이지 이용과 수강 신청에 영향이 없습니다.</p>
         <dl className="meta-ad-disclosure">
           <dt>이전받는 자 및 연락처</dt><dd>{disclosure.recipient} · {disclosure.contact}</dd>
           <dt>이전 국가</dt><dd>{disclosure.countries}</dd>
