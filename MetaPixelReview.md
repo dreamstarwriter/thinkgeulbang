@@ -62,3 +62,11 @@ Vercel Production의 `META_PIXEL_PRIVACY_REVIEWED`를 false로 변경하고 재�
 - Meta Pixel 개발자 문서: https://developers.facebook.com/docs/meta-pixel/get-started/
 - Meta 개인정보처리방침: https://www.facebook.com/privacy/policy/
 - 개인정보 보호법 제28조의8: https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029332483
+
+
+## Meta 도메인 소유권 확인 (2026-12-30)
+
+- 인증 대상: `thinkgeulbang.com`. 제공된 Meta 도메인 인증 토큰은 루트 레이아웃의 정적 Metadata API `verification.other`에 추가합니다.
+- 이 태그는 최초 HTML의 head에 출력되며 JavaScript 실행, 쿠키, 광고 추적 요청과는 별개입니다. 기존 title, description, canonical, robots, Open Graph, Twitter 메타데이터와 DNS/검색엔진 인증 설정은 그대로 둡니다.
+- 운영 소스에서 인증 태그가 확인되면 Meta 비즈니스 설정에서 해당 도메인의 메타태그 인증을 실행합니다. 실제 Meta 소유권 인증 완료 여부는 Meta 관리자 화면에서 확인합니다.
+- 도메인 태그와 비활성 픽셀 코드를 함께 배포해도 개인정보 검토가 완료되기 전에는 기존 `privacyPolicyApproved=false` 및 Meta 승인 조건을 유지합니다. 도메인 인증만으로 PageView/Lead가 활성화되지 않습니다.

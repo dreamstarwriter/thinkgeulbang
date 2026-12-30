@@ -11,7 +11,13 @@ import "@/components/reviews.css";
 import "./detail-design.css";
 import "./interaction-feedback.css";
 
-export const metadata: Metadata = metadataFor("/", site.name, site.description);
+export const metadata: Metadata = {
+  ...metadataFor("/", site.name, site.description),
+  // Domain ownership verification is static metadata, not an advertising tracker.
+  verification: {
+    other: { "facebook-domain-verification": "d0yq9sh068cqj9jzgketr8octd0i82" },
+  },
+};
 
 export default function RootLayout({children}: {children:ReactNode}) {
   const id = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
